@@ -30,7 +30,8 @@ export async function create(req, res) {
     if (status && !STATUSES.includes(status)) return res.status(400).json({ error: "Status inválido." });
     const companyId = req.companyId;
 
-    const numInstallments = parseInt(installments) || 1;
+    // Number, igual à validação: parseInt leria "1000000e-4" (100 para o zod) como 1000000.
+    const numInstallments = Number(installments) || 1;
     const baseDate = new Date(date);
     const parsedAmount = parseMoney(amount);
     if (parsedAmount === null)
