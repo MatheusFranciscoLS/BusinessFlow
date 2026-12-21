@@ -1,6 +1,7 @@
 import path from "path";
 import prisma from "../config/prisma.js";
-import { saveUploadedFile } from "../services/file.service.js";
+import { saveUploadedFile, deleteStoredFile } from "../services/file.service.js";
+import { isIncome } from "../utils/transactionType.js";
 import { registerLog } from "../services/audit.service.js";
 import { findPendingItemForClient, pendingForClient } from "../services/documentRequest.service.js";
 
@@ -8,6 +9,47 @@ export const CLIENT_UPLOAD_CATEGORY = "Enviado pelo cliente";
 
 // Só tipos de arquivo comuns de contabilidade (nada que rode script, como HTML ou SVG).
 const ALLOWED_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".xml", ".ofx", ".csv", ".xlsx", ".xls", ".docx", ".doc", ".txt"];
+
+// Comprovante de pagamento é imagem ou PDF.
+const RECEIPT_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg"];
+const RECEIVABLE_STATUS = ["PENDENTE", "ATRASADO", "EM ANÁLISE"];
+
+// O cliente avisa que pagou uma cobrança: anexa o comprovante e a cobrança passa para "Em análise",
+// até o escritório conferir e dar baixa. O cliente não altera valor, título nem data: só o anexo e o status.
+export async function sendReceipt(req, res) {
+  try {
+    if (!req.portal?.clientId) {
+      return res.status(403).json({ error: "Seu acesso não está vinculado a um cadastro de cliente." });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: "Anexe o comprovante (PDF ou imagem)." });
+    }
+    const extension = path.extname(req.file.originalname || "").toLowerCase();
+    if (!RECEIPT_EXTENSIONS.includes(extension)) {
+      return res.status(400).json({ error: `Comprovante deve ser ${RECEIPT_EXTENSIONS.join(", ")}.` });
+    }
+
+    const transaction = await prisma.transaction.findFirst({
+      where: { id: String(req.body.transactionId || ""), companyId: req.companyId, clientId: req.portal.clientId },
+    });
+    if (!transaction || !isIncome(transaction.type) || !RECEIVABLE_STATUS.includes(transaction.status)) {
+      return res.status(404).json({ error: "Cobrança não encontrada ou já paga." });
+    }
+
+    const fileUrl = await saveUploadedFile(req.companyId, req.file);
+    const updated = await prisma.transaction.update({
+      where: { id: transaction.id },
+      data: { fileUrl, status: "EM ANÁLISE" },
+      select: { id: true, status: true },
+    });
+    await deleteStoredFile(transaction.fileUrl); // reenvio troca o comprovante anterior
+
+    registerLog(req.companyId, req.actor, "UPDATE", "FINANCEIRO", `Cliente enviou o comprovante de: ${transaction.title}`);
+    return res.json(updated);
+  } catch (err) {
+    return res.status(500).json({ error: "Erro ao enviar o comprovante." });
+  }
+}
 
 // O cliente do portal envia um documento para o escritório. O dono do documento
 // (cliente) e a categoria são definidos pelo servidor, não pelo que veio na requisição.

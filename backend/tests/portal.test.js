@@ -120,3 +120,39 @@ describe("o que falta resolver (portal)", () => {
     expect(res.status).toBe(403);
   });
 });
+
+describe("cliente envia comprovante de pagamento (BUG-002)", () => {
+  const send = (user, transactionId, filename = "comprovante.pdf") =>
+    api()
+      .post("/api/portal/receipts")
+      .set(authHeaders(user, office.company.id))
+      .field("transactionId", transactionId)
+      .attach("file", Buffer.from("pago"), filename);
+
+  it("anexa o comprovante e passa a cobrança para Em análise", async () => {
+    const fee = await createTransaction(office.company.id, { clientId: office.client.id, status: "PENDENTE" });
+    const res = await send(portal, fee.id);
+
+    expect(res.status).toBe(200);
+    const saved = await prisma.transaction.findUnique({ where: { id: fee.id } });
+    expect(saved.status).toBe("EM ANÁLISE");
+    expect(saved.fileUrl).toBeTruthy();
+    expect(saved.amount).toBe(fee.amount);
+  });
+
+  it("não aceita cobrança de outro cliente, cobrança já paga nem arquivo que não seja comprovante", async () => {
+    const others = await createTransaction(office.company.id, { clientId: otherClient.id, status: "PENDENTE" });
+    const paid = await createTransaction(office.company.id, { clientId: office.client.id, status: "PAGO" });
+    const open = await createTransaction(office.company.id, { clientId: office.client.id, status: "PENDENTE" });
+
+    expect((await send(portal, others.id)).status).toBe(404);
+    expect((await send(portal, paid.id)).status).toBe(404);
+    expect((await send(portal, open.id, "virus.html")).status).toBe(400);
+    expect((await prisma.transaction.findUnique({ where: { id: others.id } })).status).toBe("PENDENTE");
+  });
+
+  it("o gestor não usa a rota do portal", async () => {
+    const fee = await createTransaction(office.company.id, { clientId: office.client.id, status: "PENDENTE" });
+    expect((await send(office.admin, fee.id)).status).toBe(403);
+  });
+});

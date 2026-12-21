@@ -61,6 +61,19 @@ describe("financeiro", () => {
     expect(titles).not.toContain("Lançamento B");
   });
 
+  it("não vincula lançamento a cliente de outra empresa (nem ao criar, nem ao editar)", async () => {
+    const mine = await createTransaction(a.company.id, { title: "Meu" });
+    const body = { title: "Cobrança", amount: 10, type: "entrada", category: "Serviços", date: new Date().toISOString() };
+
+    const created = await api().post("/api/transactions").set(asA).send({ ...body, clientId: b.client.id });
+    const moved = await api().put(`/api/transactions/${mine.id}`).set(asA).send({ clientId: b.client.id });
+
+    expect(created.status).toBe(400);
+    expect(moved.status).toBe(400);
+    expect((await prisma.transaction.findUnique({ where: { id: mine.id } })).clientId).toBeNull();
+    expect((await api().get("/api/transactions").set(asA)).body.map((t) => t.client?.fullName)).not.toContain("Cliente B");
+  });
+
   it("não consegue abrir, alterar ou apagar o lançamento de outra empresa", async () => {
     const read = await api().get(`/api/transactions/${txB.id}`).set(asA);
     const update = await api().put(`/api/transactions/${txB.id}`).set(asA).send({ title: "Invadido" });

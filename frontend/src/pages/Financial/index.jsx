@@ -213,17 +213,9 @@ function toggleSelectAll() {
             const formData = new FormData();
             formData.append('file', uploadedFile);
             
-            // 🔥 CORREÇÃO: Reenviamos os dados básicos para o Back-end aceitar a atualização sem perder nada
-            formData.append('title', pixTransaction.title || pixTransaction.description);
-            formData.append('amount', pixTransaction.amount || pixTransaction.price);
-            formData.append('category', pixTransaction.category || 'Geral');
-            formData.append('type', pixTransaction.type === 'income' || pixTransaction.type === 'entrada' ? 'entrada' : 'saida');
-            formData.append('date', new Date(pixTransaction.date).toISOString());
-            
-            // 🔥 MÁGICA DE UX: Muda o status para avisar o Gestor que o cliente já pagou!
-            formData.append('status', 'EM ANÁLISE'); 
-
-            await api.put(`/transactions/${pixTransaction.id}`, formData);
+            // O servidor decide o resto: o cliente só anexa o comprovante e a cobrança vai para "Em análise".
+            formData.append('transactionId', pixTransaction.id);
+            await api.post('/portal/receipts', formData);
             
             toast.success("Comprovante enviado! O escritório irá analisar.", { id: toastId });
             setPixTransaction(null); 
