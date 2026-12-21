@@ -39,6 +39,7 @@ O **BusinessFlow** é um SaaS multiempresa para escritórios de contabilidade. O
 
 Ele centraliza:
 - **Clientes (CRM):** status, documentos e histórico por empresa.
+- **Pedido de documentos:** o escritório lista o que precisa receber de cada cliente na competência (tela Pedidos). O cliente vê o que foi pedido no portal e envia o arquivo direto no item; o escritório também pode marcar como recebido (por e-mail, por exemplo) ou dispensar. O que está pendente aparece no Mapa da competência e conta como atrasado depois do prazo.
 - **Financeiro:** lançamentos, faturas pendentes e atrasadas, DRE, importação de extrato OFX e relatórios em PDF e CSV.
 - **Tarefas e prazos** por cliente e por empresa.
 - **Chamados (helpdesk)** entre o escritório e o cliente, com troca de mensagens.

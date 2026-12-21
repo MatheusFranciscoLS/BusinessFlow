@@ -9,6 +9,7 @@ import {
   Image as ImageIcon, Clock
 } from 'lucide-react';
 
+import RequestedDocuments from '../../components/RequestedDocuments';
 import {
   Container, Header, ActionButton, SearchBar, SelectFilter, FilterContainer,
   DocsGrid, DocCard, ModalOverlay, ModalContent, FormGroup, ModalActions
@@ -119,6 +120,8 @@ export default function Documents() {
           <UploadCloud size={18} /> {isClient ? 'Enviar ao escritório' : 'Novo Documento'}
         </ActionButton>
       </Header>
+
+      {isClient && <RequestedDocuments onUploaded={() => mutate()} />}
 
       {/* 🔥 FILTROS QUE ESTICAM NO MOBILE */}
       <FilterContainer>

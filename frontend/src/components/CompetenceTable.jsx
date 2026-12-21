@@ -27,6 +27,20 @@ const Table = styled.table`
   th:first-child, td:first-child { padding-left: 20px; }
   .client { font-weight: 600; color: #0f172a; white-space: normal; }
   .client small { display: block; font-weight: 400; color: #64748b; font-size: 12.5px; }
+
+  /* Celular: cada cliente vira um cartão, sem rolar para o lado. */
+  @media (max-width: 640px) {
+    min-width: 0;
+    thead { position: absolute; left: -9999px; }
+    tbody, tr { display: block; }
+    tr { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; }
+    th.client { display: block; padding: 0 0 6px; border: 0 !important; font-size: 15px; }
+    td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; border: 0; white-space: normal; font-size: 13.5px; }
+    td::before { content: attr(data-label); color: #64748b; font-size: 12.5px; }
+    td.skip { display: none; }
+    td:first-child { padding-left: 0; }
+    tbody tr:hover td { background: transparent; }
+  }
 `;
 
 function obligationCell(cell) {
@@ -60,6 +74,10 @@ function feeCell(cell) {
 }
 
 function documentsCell(cell) {
+  if (cell.requested) {
+    const done = cell.received === cell.requested;
+    return <StatusChip tone={done ? 'ok' : 'pendente'}>{cell.received} de {cell.requested} recebidos</StatusChip>;
+  }
   if (!cell.count) return <Muted>nenhum</Muted>;
   return <StatusChip tone="aviso">{cell.count === 1 ? '1 documento' : `${cell.count} documentos`}</StatusChip>;
 }
@@ -98,7 +116,7 @@ export default function CompetenceTable({ data, limit }) {
                 <small>{row.client.regime || 'Regime não informado'}</small>
               </th>
               {data.columns.map((col) => (
-                <td key={col.key}>{RENDER[col.key](row.cells[col.key])}</td>
+                <td key={col.key} data-label={col.label} className={row.cells[col.key].status === 'na' && col.key !== 'fechamento' ? 'skip' : undefined}>{RENDER[col.key](row.cells[col.key])}</td>
               ))}
             </tr>
           ))}

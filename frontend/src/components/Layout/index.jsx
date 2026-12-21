@@ -5,7 +5,7 @@ import api from '../../services/api';
 import useSWR from 'swr';
 import {
   LayoutDashboard, Users, DollarSign, LogOut, Calendar, Menu, X,
-  Settings, CircleUser, Building2, PieChart, LifeBuoy, FolderLock, ShieldAlert, ShieldCheck, UsersRound, Grid3x3
+  Settings, CircleUser, Building2, PieChart, LifeBuoy, FolderLock, ShieldAlert, ShieldCheck, UsersRound, Grid3x3, FileInput
 } from 'lucide-react';
 
 import {
@@ -87,6 +87,12 @@ export default function Layout() {
             {!isClient && (
               <StyledNavLink to="/app/competencia" onClick={closeMenu}>
                 <Grid3x3 size={20} /> Competência do mês
+              </StyledNavLink>
+            )}
+
+            {!isClient && (
+              <StyledNavLink to="/app/pedidos" onClick={closeMenu}>
+                <FileInput size={20} /> Pedidos de documentos
               </StyledNavLink>
             )}
 

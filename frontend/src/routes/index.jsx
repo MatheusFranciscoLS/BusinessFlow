@@ -26,6 +26,7 @@ const Privacy = lazy(() => import('../pages/Privacy'));
 const Team = lazy(() => import('../pages/Team'));
 const Home = lazy(() => import('../pages/Home'));
 const Competence = lazy(() => import('../pages/Competence'));
+const DocumentRequests = lazy(() => import('../pages/DocumentRequests'));
 
 // --- COMPONENTES DE PROTEÇÃO ---
 
@@ -84,6 +85,7 @@ const AppRoutes = () => {
           }>
             <Route index element={<StartPage />} />
             <Route path="competencia" element={<Competence />} />
+            <Route path="pedidos" element={<DocumentRequests />} />
             <Route path="apikeys" element={<ApiKeys />} />
             <Route path="clientes" element={<Customers />} />
             <Route path="servicos" element={<Dre />} />

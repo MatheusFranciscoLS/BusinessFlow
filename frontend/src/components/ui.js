@@ -20,6 +20,13 @@ export const PageHeader = styled.header`
   .kicker { color: #64748b; font-size: 14px; }
   h1 { margin: 2px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; color: #0f172a; }
   p { margin: 4px 0 0; color: #475569; font-size: 15px; }
+
+  @media (max-width: 640px) {
+    margin-bottom: 16px;
+    .kicker { font-size: 13px; }
+    h1 { font-size: 22px; }
+    p { font-size: 13.5px; }
+  }
 `;
 
 export const Card = styled.section`
@@ -31,6 +38,11 @@ export const Card = styled.section`
   overflow: ${(p) => (p.$flush ? "hidden" : "visible")};
 
   h2 { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; }
+
+  @media (max-width: 640px) {
+    padding: ${(p) => (p.$flush ? "0" : "14px")};
+    h2 { font-size: 16px; }
+  }
 `;
 
 export const Row = styled.div`
@@ -74,6 +86,27 @@ export const SecondaryButton = styled.button`
   &:hover:not(:disabled) { background: #f8fafc; }
 `;
 
+// Filtros em fila: rótulos curtos e diretos, dividem a largura no celular.
+export const FilterGroup = styled.div`
+  display: flex;
+  gap: 6px;
+  @media (max-width: 640px) { width: 100%; > button { flex: 1 1 0; padding: 0 8px; } }
+`;
+
+export const FilterButton = styled.button`
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid ${(p) => (p["aria-pressed"] ? "#0f172a" : "#cbd5e1")};
+  background: ${(p) => (p["aria-pressed"] ? "#0f172a" : "#ffffff")};
+  color: ${(p) => (p["aria-pressed"] ? "#ffffff" : "#0f172a")};
+  &:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+`;
+
 export const Money = styled.span`
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -96,6 +129,7 @@ const Chip = styled.span`
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+  @media (max-width: 640px) { font-size: 12.5px; }
   background: ${(p) => STATUS[p.$tone].bg};
   color: ${(p) => STATUS[p.$tone].fg};
 `;

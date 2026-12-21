@@ -129,7 +129,7 @@ export async function competence(companyId, month, year, now = new Date()) {
   });
   const ids = clients.map((c) => c.id);
 
-  const [tasks, fees, uploads] = await Promise.all([
+  const [tasks, fees, uploads, requests] = await Promise.all([
     prisma.task.findMany({
       where: { companyId, clientId: { in: ids }, obligationKey: { in: OBLIGATION_COLUMNS.map((c) => `${c.key}:${dueKey}`) } },
       select: { id: true, clientId: true, obligationKey: true, status: true, dueDate: true },
@@ -142,6 +142,10 @@ export async function competence(companyId, month, year, now = new Date()) {
       by: ["clientId"],
       where: { companyId, clientId: { in: ids }, category: CLIENT_UPLOAD_CATEGORY, createdAt: monthRange(y, m) },
       _count: { _all: true },
+    }),
+    prisma.documentRequest.findMany({
+      where: { companyId, clientId: { in: ids }, reference: `${y}-${pad(m)}` },
+      select: { clientId: true, items: { select: { status: true } } },
     }),
   ]);
 
@@ -156,7 +160,9 @@ export async function competence(companyId, month, year, now = new Date()) {
     }
     cells.fechamento = closingStatus(cells);
     cells.honorario = feeStatus(fees.find((f) => f.clientId === client.id), client, today);
-    cells.documentos = { status: "info", count: uploadsOf(client.id) };
+    // Pedido de documentos da competência: quantos itens foram pedidos e quantos já chegaram.
+    const asked = (requests.find((r) => r.clientId === client.id)?.items ?? []).filter((i) => i.status !== "DISPENSADO");
+    cells.documentos = { status: "info", count: uploadsOf(client.id), requested: asked.length, received: asked.filter((i) => i.status === "RECEBIDO").length };
     return { client: { id: client.id, name: client.fullName, regime: client.taxRegime, status: client.status }, cells };
   });
 
@@ -179,7 +185,7 @@ export async function competence(companyId, month, year, now = new Date()) {
       { key: "das", label: "DAS e PGDAS-D", due: "dia 20 do mês seguinte" },
       { key: "dctfweb", label: "DCTFWeb", due: "último dia útil do mês seguinte" },
       { key: "honorario", label: "Honorário", due: "cobrança" },
-      { key: "documentos", label: "Enviados pelo cliente" },
+      { key: "documentos", label: "Documentos", due: "pedidos ao cliente" },
     ],
     rows,
     summary,

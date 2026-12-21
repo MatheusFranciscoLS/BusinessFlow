@@ -80,7 +80,7 @@ export async function removeDemo() {
 // Versão do conteúdo da demo. Aumente quando mudar os dados de exemplo: demos carregadas com
 // outra versão são recarregadas na próxima entrada. A versão fica nos dois últimos dígitos do
 // CNPJ fictício da empresa (sem mudar o banco, e sem depender de relógio).
-const DEMO_REVISION = 1;
+const DEMO_REVISION = 2;
 const DEMO_DOCUMENT = `00.000.000/0001-${String(DEMO_REVISION).padStart(2, "0")}`;
 
 let reloading = null;
@@ -236,6 +236,27 @@ export async function seedDemo(now = new Date()) {
         signedAt: d.signed ? noon(year, month, 3) : null,
         signedByIp: d.signed ? "203.0.113.10" : null, // faixa de endereços reservada para exemplos
         signatureHash: d.signed ? crypto.createHash("sha256").update(`demo-${d.file}`).digest("hex") : null,
+      },
+    });
+  }
+
+  // ----- pedidos de documentos da competência anterior (a que o escritório fecha agora) -----
+  const prev = month === 1 ? { y: year - 1, m: 12 } : { y: year, m: month - 1 };
+  const reference = `${prev.y}-${pad(prev.m)}`;
+  const requestsToCreate = [
+    { client: 0, items: [["Extrato bancário", true], ["Notas fiscais de saída", true], ["Folha de pagamento", false]] },
+    { client: 1, items: [["Extrato bancário", true], ["Notas fiscais de entrada", true]] },
+    { client: 3, items: [["Extrato bancário", false], ["Notas fiscais de entrada", false], ["Notas fiscais de saída", false]] },
+    { client: 7, items: [["Extrato bancário", true], ["Notas fiscais de saída", false]] },
+  ];
+  for (const r of requestsToCreate) {
+    await prisma.documentRequest.create({
+      data: {
+        reference,
+        dueDate: noon(year, month, Math.max(now.getUTCDate() - 3, 1)),
+        clientId: clients[r.client].id,
+        companyId: company.id,
+        items: { create: r.items.map(([label, received]) => ({ label, companyId: company.id, status: received ? "RECEBIDO" : "PENDENTE", receivedAt: received ? noon(year, month, 2) : null })) },
       },
     });
   }
