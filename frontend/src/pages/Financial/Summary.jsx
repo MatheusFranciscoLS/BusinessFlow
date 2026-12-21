@@ -1,0 +1,83 @@
+import React from 'react';
+import { AlertTriangle, ArrowDownCircle, ArrowUpCircle, CheckCircle, Clock, DollarSign } from 'lucide-react';
+import { SummaryContainer, SummaryCard } from './styles';
+import { formatCurrency } from './format';
+
+export default function Summary({ filteredSummary, isClient, hasRows }) {
+    return (
+        <>
+            <SummaryContainer>
+                                    {isClient ? (
+                                        /* 🔥 OS CARTÕES EXCLUSIVOS PARA O CLIENTE (Painel de Dívidas) */
+                                        <>
+                                            <SummaryCard>
+                                                <header><span>A Pagar (Pendentes)</span><Clock size={24} color="#d69e2e" /></header>
+                                                <strong style={{ color: '#d69e2e' }}>{formatCurrency(filteredSummary.clientPendente)}</strong>
+                                            </SummaryCard>
+                                            <SummaryCard>
+                                                <header><span>Em Atraso</span><AlertTriangle size={24} color="#e53e3e" /></header>
+                                                <strong style={{ color: '#e53e3e' }}>{formatCurrency(filteredSummary.clientAtrasado)}</strong>
+                                            </SummaryCard>
+                                            <SummaryCard $highlight={true}>
+                                                <header><span>Total Pago (Realizado)</span><CheckCircle size={24} color="#48bb78" /></header>
+                                                <strong>{formatCurrency(filteredSummary.clientPago)}</strong>
+                                            </SummaryCard>
+                                        </>
+                                    ) : (
+                                        /* OS CARTÕES DE FLUXO DE CAIXA PARA O ESCRITÓRIO */
+                                        <>
+                                            <SummaryCard>
+                                                <header><span>Entradas (Realizado)</span><ArrowUpCircle size={24} color="#12a454" /></header>
+                                                <strong style={{ color: '#12a454' }}>{formatCurrency(filteredSummary.entradas)}</strong>
+                                            </SummaryCard>
+                                            <SummaryCard>
+                                                <header><span>Saídas (Realizado)</span><ArrowDownCircle size={24} color="#e52e4d" /></header>
+                                                <strong style={{ color: '#e52e4d' }}>{formatCurrency(filteredSummary.saidas)}</strong>
+                                            </SummaryCard>
+                                            <SummaryCard $highlight={true}>
+                                                <header><span>Saldo Disponível</span><DollarSign size={24} color="white" /></header>
+                                                <strong>{formatCurrency(filteredSummary.total)}</strong>
+                                            </SummaryCard>
+                                        </>
+                                    )}
+                                </SummaryContainer>
+
+            {/* 🔥 MINI-GRÁFICO DE FLUXO DE CAIXA (DESIGN PREMIUM) */}
+                                {hasRows && (
+                                    <div style={{ background: 'white', padding: '20px 24px', borderRadius: 16, border: '1px solid #edf2f7', marginBottom: 32, boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
+                                            <span style={{ fontWeight: 800, color: '#2d3748', display: 'flex', alignItems: 'center', gap: 8 }}>
+                                                Fluxo de Caixa (Visão do Período)
+                                            </span>
+                                            <span style={{ fontSize: 13, color: '#718096', fontWeight: 600, background: '#f7fafc', padding: '4px 12px', borderRadius: 20 }}>
+                                                Volume: {formatCurrency(filteredSummary.entradas + filteredSummary.saidas)}
+                                            </span>
+                                        </div>
+
+                                        {/* Barra de Progresso Slim e Arredondada */}
+                                        <div style={{ display: 'flex', height: 12, borderRadius: 6, overflow: 'hidden', gap: 4, background: '#edf2f7' }}>
+                                            <div 
+                                              style={{ width: `${(filteredSummary.entradas + filteredSummary.saidas) === 0 ? 50 : (filteredSummary.entradas / (filteredSummary.entradas + filteredSummary.saidas)) * 100}%`, background: '#48bb78', transition: 'width 0.8s ease', borderRadius: '6px 0 0 6px' }} 
+                                              title="Proporção de Entradas" 
+                                            />
+                                            <div 
+                                              style={{ width: `${(filteredSummary.entradas + filteredSummary.saidas) === 0 ? 50 : (filteredSummary.saidas / (filteredSummary.entradas + filteredSummary.saidas)) * 100}%`, background: '#f56565', transition: 'width 0.8s ease', borderRadius: '0 6px 6px 0' }} 
+                                              title="Proporção de Saídas" 
+                                            />
+                                        </div>
+
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, fontSize: 12, fontWeight: 700 }}>
+                                            <span style={{ color: '#38a169', display: 'flex', alignItems: 'center', gap: 6 }}>
+                                              <div style={{width: 8, height: 8, borderRadius: 4, background: '#48bb78'}}></div>
+                                              {((filteredSummary.entradas + filteredSummary.saidas) === 0 ? 0 : Math.round((filteredSummary.entradas / (filteredSummary.entradas + filteredSummary.saidas)) * 100))}% Receitas
+                                            </span>
+                                            <span style={{ color: '#e53e3e', display: 'flex', alignItems: 'center', gap: 6 }}>
+                                              <div style={{width: 8, height: 8, borderRadius: 4, background: '#f56565'}}></div>
+                                              {((filteredSummary.entradas + filteredSummary.saidas) === 0 ? 0 : Math.round((filteredSummary.saidas / (filteredSummary.entradas + filteredSummary.saidas)) * 100))}% Despesas
+                                            </span>
+                                        </div>
+                                    </div>
+                                )}
+        </>
+    );
+}
