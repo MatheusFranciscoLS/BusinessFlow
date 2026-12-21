@@ -39,3 +39,11 @@ describe("validação", () => {
     expect(await prisma.task.count({ where: { companyId: office.company.id } })).toBe(3);
   });
 });
+
+describe("teto de parcelas", () => {
+  it('não deixa "1000000e-4" passar como 100 e virar um milhão de linhas', async () => {
+    const res = await post("/api/transactions", { title: "Truque", amount: 1, type: "entrada", category: "c", date: "2026-03-01", installments: "1000000e-4" });
+    expect(res.status).toBe(201);
+    expect(await prisma.transaction.count({ where: { title: { startsWith: "Truque" } } })).toBe(100);
+  });
+});
