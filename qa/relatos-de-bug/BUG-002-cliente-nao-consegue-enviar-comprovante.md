@@ -6,7 +6,7 @@
 | Severidade | Média (função do portal que nunca funciona; o cliente paga, mas não consegue avisar o escritório) |
 | Prioridade sugerida | Alta (é o passo seguinte ao Pix) |
 | Caso de teste | CT-38 |
-| Status | **Aberto** (não corrigido neste PR; fica para a reformulação) |
+| Status | **Corrigido** (etapa 1 da reformulação: rota `POST /api/portal/receipts`, com teste automático) |
 
 ## Passos para reproduzir
 1. Entrar no portal como cliente que tem uma cobrança em aberto.

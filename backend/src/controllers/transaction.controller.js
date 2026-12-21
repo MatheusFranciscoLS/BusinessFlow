@@ -4,10 +4,20 @@ import prisma from "../config/prisma.js";
 import { registerLog } from "../services/audit.service.js";
 import { parseMoney } from "../utils/money.js";
 import { buildPixPayload } from "../utils/pix.js";
+import { isIncome } from "../utils/transactionType.js";
 
 
 const DEFAULT_PAGE_SIZE = 50;
 const MAX_PAGE_SIZE = 5000;
+
+// O cliente informado precisa ser desta empresa: sem isso, um lançamento poderia
+// apontar para o cliente de outra empresa e mostrar o nome dele na lista.
+async function clientOutsideCompany(companyId, clientId) {
+  if (!clientId) return false;
+  const client = await prisma.client.findFirst({ where: { id: String(clientId), companyId }, select: { id: true } });
+  return !client;
+}
+const CLIENT_NOT_FOUND = { error: "Cliente não encontrado nesta empresa." };
 
 export async function create(req, res) {
   try {
@@ -29,6 +39,8 @@ export async function create(req, res) {
     const parsedAmount = parseMoney(amount);
     if (parsedAmount === null)
       return res.status(400).json({ error: "Valor inválido." });
+
+    if (await clientOutsideCompany(companyId, clientId)) return res.status(400).json(CLIENT_NOT_FOUND);
 
     const fileUrl = req.file ? await saveUploadedFile(companyId, req.file) : null;
 
@@ -179,6 +191,8 @@ export async function update(req, res) {
     if (parsedAmount === null && req.body.amount !== undefined && req.body.amount !== "")
       return res.status(400).json({ error: "Valor inválido." });
 
+    if (await clientOutsideCompany(companyId, req.body.clientId)) return res.status(400).json(CLIENT_NOT_FOUND);
+
     const fileUrl = req.file
       ? await saveUploadedFile(companyId, req.file)
       : existingTx.fileUrl;
@@ -285,7 +299,7 @@ export async function pix(req, res) {
   try {
     const t = await findVisibleTransaction(req);
     if (!t) return res.status(404).json({ error: "Transação não encontrada." });
-    if (!["entrada", "income"].includes(String(t.type).toLowerCase()) || t.status === "PAGO") {
+    if (!isIncome(t.type) || t.status === "PAGO") {
       return res.status(409).json({ error: "Só há Pix para cobranças em aberto." });
     }
     const company = await prisma.company.findUnique({ where: { id: req.companyId }, select: { name: true, pixKey: true } });

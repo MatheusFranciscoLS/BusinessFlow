@@ -19,5 +19,6 @@ router.use(authMiddleware, companyMiddleware, portalScope, onlyPortalClient);
 
 router.get("/pending", portalController.pending);
 router.post("/documents", upload.single("file"), portalController.uploadDocument);
+router.post("/receipts", upload.single("file"), portalController.sendReceipt);
 
 export default router;

@@ -5,7 +5,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import routes from "./routes/index.js";
 import helmet from "helmet";
-import rateLimit from "express-rate-limit";
+import { apiLimiter } from "./middlewares/rateLimit.js";
 import apiKeyRoutes from "./routes/apiKey.routes.js";
 import publicRoutes from "./routes/public.routes.js";
 
@@ -27,17 +27,8 @@ app.set("trust proxy", 1);
 // Oculta a tecnologia do servidor e protege contra injeções XSS
 app.use(helmet());
 
-// Proteção Anti-DDoS e Força Bruta (Máximo 300 requisições a cada 15 min)
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 300,
-  message: {
-    error: "Muitas requisições desta rede. Tente novamente em 15 minutos.",
-  },
-  standardHeaders: true,
-  legacyHeaders: false,
-});
-app.use("/api", limiter);
+// Proteção contra abuso: 1.500 requisições por usuário logado e 300 por IP sem login, a cada 15 min.
+app.use("/api", apiLimiter);
 
 // CORS Restrito (Só o seu Front-end pode falar com este Back-end)
 const corsOptions = {
