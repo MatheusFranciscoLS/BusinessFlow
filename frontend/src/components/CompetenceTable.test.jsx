@@ -47,3 +47,8 @@ test('o resumo conta clientes fechados, em aberto e atrasados', () => {
   expect(text).toBe('8 de 11 clientes fechados, 2 em aberto, 1 atrasado, 1 sem obrigação acompanhada');
   expect(competenceSummaryText({ closing: { fechado: 0, aberto: 0, atrasado: 0, na: 0 } })).toBe('Nenhum cliente ativo');
 });
+
+test('com um único cliente, o resumo fica no singular', () => {
+  expect(competenceSummaryText({ closing: { fechado: 1, aberto: 0, atrasado: 0, na: 0 } })).toBe('1 de 1 cliente fechado');
+  expect(competenceSummaryText({ closing: { fechado: 0, aberto: 1, atrasado: 0, na: 0 } })).toBe('0 de 1 cliente fechado, 1 em aberto');
+});

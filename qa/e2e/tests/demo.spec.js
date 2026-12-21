@@ -37,3 +37,42 @@ test("cliente do portal não vê Equipe nem Segurança (Logs)", async ({ page })
   await expect(page.getByText("Equipe", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Segurança (Logs)", { exact: true })).toHaveCount(0);
 });
+
+// CT-E2E-04: o mapa da competência abre pelo menu e mostra o resumo de fechamento e as colunas combinadas.
+test("gestor abre o Mapa da competência e vê o resumo de fechamento", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Como gestor do escritório" }).click();
+  await expect(page.getByText(/Modo demonstração/)).toBeVisible();
+
+  await page.getByText("Competência do mês", { exact: true }).click();
+  await expect(page).toHaveURL(/#\/app\/competencia/);
+  await expect(page.getByText(/clientes? fechados?/).first()).toBeVisible();
+  for (const coluna of ["Fechamento", "Honorário", "Documentos"]) {
+    await expect(page.getByRole("columnheader", { name: new RegExp(`^${coluna}`) })).toBeVisible();
+  }
+});
+
+// CT-E2E-05: a tela Pedidos de documentos abre e mostra a competência.
+test("gestor abre Pedidos de documentos", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Como gestor do escritório" }).click();
+  await expect(page.getByText(/Modo demonstração/)).toBeVisible();
+
+  await page.getByText("Pedidos de documentos", { exact: true }).first().click();
+  await expect(page).toHaveURL(/#\/app\/pedidos/);
+  await expect(page.getByRole("button", { name: "Competência anterior" })).toBeVisible();
+});
+
+// CT-E2E-06: numa cobrança em aberto, o Pix copia e cola aparece com o botão de copiar e o QR.
+test("gestor abre o Pix de uma cobrança em aberto", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Como gestor do escritório" }).click();
+  await expect(page.getByText(/Modo demonstração/)).toBeVisible();
+
+  await page.getByText("Financeiro", { exact: true }).first().click();
+  await page.getByRole("button", { name: "Pix copia e cola" }).first().click();
+
+  await expect(page.getByRole("button", { name: "Copiar código Pix" })).toBeVisible();
+  await expect(page.getByLabel("Pix copia e cola")).toHaveValue(/^000201.*6304[0-9A-F]{4}$/);
+  await expect(page.getByAltText("QR Code Pix")).toBeVisible();
+});

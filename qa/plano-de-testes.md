@@ -4,7 +4,7 @@
 Verificar que a demonstração do BusinessFlow funciona como prometido: entra sem senha, mostra dados coerentes, respeita permissões por perfil e **não altera nada** (somente leitura).
 
 ## 2. Escopo
-**Dentro:** entrada na demonstração (gestor e cliente), painel, clientes, financeiro e DRE, documentos, chamados, tarefas, auditoria, permissões por perfil, respostas de erro da API.
+**Dentro:** entrada na demonstração (gestor e cliente), painel, Início do gestor e Mapa da competência, pedidos de documentos, Pix copia e cola, clientes, financeiro e DRE, documentos, chamados, tarefas, auditoria, permissões por perfil, respostas de erro da API.
 **Fora:** criar, editar e excluir dados (a demonstração bloqueia; isso é coberto pelos ~25 arquivos de teste do back-end, que rodam no CI contra PostgreSQL), envio de e-mails, desempenho sob carga.
 
 ## 3. Ambientes
@@ -19,7 +19,7 @@ Verificar que a demonstração do BusinessFlow funciona como prometido: entra se
 |---|---|---|
 | Manual exploratório | Percorrer cada módulo como gestor e como cliente, anotando o que parece estranho | `casos-de-teste.md` |
 | API | Coleção Postman com verificações automáticas (status, formato, regra de negócio) | `postman/` |
-| E2E | Playwright nos 3 fluxos mais importantes | `e2e/` |
+| E2E | Playwright nos 6 fluxos mais importantes | `e2e/` |
 | Regressão | Cada bug corrigido ganha um teste que o pegaria de novo | `backend/tests/` |
 
 ## 5. Riscos e prioridades
@@ -30,6 +30,9 @@ Verificar que a demonstração do BusinessFlow funciona como prometido: entra se
 | Servidor "dormindo" e a demo parecer quebrada | Médio (primeira impressão) | CT-02 |
 | Valores financeiros incoerentes (saldo ≠ entradas − saídas) | Alto | CT-11, Postman |
 | Erros da API fora do padrão (HTML em vez de JSON) | Baixo/médio | CT-24, BUG-001 |
+| Código Pix inválido ou com valor errado (o cliente paga errado) | Alto (dinheiro) | CT-35 a CT-39 |
+| "Fechado" no mapa não bater com a realidade das obrigações | Alto (decisão do escritório) | CT-28, CT-29 |
+| Cliente do portal sem conseguir avisar que pagou | Médio | CT-38, BUG-002 |
 
 ## 6. Critérios
 **Entrada:** demonstração no ar e API respondendo em `/api/auth/config`.

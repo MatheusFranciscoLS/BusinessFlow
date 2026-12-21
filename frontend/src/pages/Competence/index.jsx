@@ -21,6 +21,8 @@ const FILTERS = [
 ];
 
 const hasStatus = (row, statuses) => Object.values(row.cells).some((cell) => statuses.includes(cell.status));
+// Busca sem diferenciar maiúscula nem acento: quem digita "acougue" acha "Açougue".
+const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export default function Competence() {
   const { selectedCompany } = useAuth();
@@ -40,9 +42,9 @@ export default function Competence() {
 
   const view = useMemo(() => {
     if (!data) return null;
-    const term = search.trim().toLowerCase();
+    const term = plain(search.trim());
     const rows = data.rows.filter((row) => {
-      if (term && !row.client.name.toLowerCase().includes(term)) return false;
+      if (term && !plain(row.client.name).includes(term)) return false;
       if (filter === 'atraso') return hasStatus(row, ['atrasado']);
       if (filter === 'pendencia') return hasStatus(row, ['pendente', 'atrasado', 'sem_tarefa', 'sem_cobranca']);
       return true;
