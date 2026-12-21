@@ -125,7 +125,7 @@ model Client {
   fullName          String
   document          String?
   taxRegime         String?
-  monthlyFee        Float         @default(0)
+  monthlyFee        Decimal         @default(0) @db.Decimal(12, 2)
   status            String        @default("ATIVO") 
   email             String?
   phone             String?       
@@ -154,13 +154,15 @@ model Transaction {
   id            String   @id @default(uuid())
   title         String   
   description   String?
-  amount        Float
+  amount        Decimal  @db.Decimal(12, 2)
   type          String   
   category      String   
   date          DateTime
   status        String   @default("PAGO") 
   paymentMethod String?
   fileUrl       String?
+  // Comprovante enviado pelo cliente (separado do anexo do escritório).
+  receiptUrl    String?
   installments  Int      @default(1) // 🔥 MELHORIA 4: Registra se é mensalidade
 
   // Conciliação bancária: qual movimento do extrato pagou este lançamento.

@@ -36,16 +36,13 @@ export async function sendReceipt(req, res) {
       return res.status(404).json({ error: "Cobrança não encontrada ou já paga." });
     }
 
-    const fileUrl = await saveUploadedFile(req.companyId, req.file);
+    const receiptUrl = await saveUploadedFile(req.companyId, req.file);
     const updated = await prisma.transaction.update({
       where: { id: transaction.id },
-      data: { fileUrl, status: "EM ANÁLISE" },
+      data: { receiptUrl, status: "EM ANÁLISE" },
       select: { id: true, status: true },
     });
-    // Só apaga o arquivo anterior se ele era um comprovante do próprio cliente ("Em análise"):
-    // um anexo do escritório (ex.: boleto) nunca é apagado por esta rota.
-    // shortcut: o anexo do escritório perde o vínculo com a cobrança (o arquivo fica guardado); campo próprio na etapa do banco.
-    if (transaction.status === "EM ANÁLISE") await deleteStoredFile(transaction.fileUrl);
+    await deleteStoredFile(transaction.receiptUrl); // reenvio troca o comprovante anterior
 
     registerLog(req.companyId, req.actor, "UPDATE", "FINANCEIRO", `Cliente enviou o comprovante de: ${transaction.title}`);
     return res.json(updated);

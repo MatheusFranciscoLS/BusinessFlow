@@ -109,7 +109,7 @@ EMAIL_PASS=""
 Crie as tabelas, carregue os dados de exemplo e inicie:
 
 ```bash
-npx prisma db push
+npx prisma migrate deploy
 npx prisma db seed
 npm run dev
 ```
@@ -124,13 +124,7 @@ O histórico do banco fica em `backend/prisma/migrations` (a primeira é `0_init
 npx prisma migrate dev --name o-que-mudou
 ```
 
-**Banco que já existe (criado antes com `db push`):** rode uma única vez, para dizer ao Prisma que o `0_init` já está aplicado, sem mexer nos dados:
-
-```bash
-npx prisma migrate resolve --applied 0_init
-```
-
-Depois disso, o deploy pode usar `npx prisma migrate deploy` no lugar de `db push`.
+No deploy, `npm run build` roda `prisma/deploy.js`, que aplica as migrações. Um banco criado antes com `db push` é reconhecido na primeira vez e tem o histórico marcado sozinho.
 
 ### 2. Front-end
 
@@ -210,7 +204,7 @@ Use um banco **só de testes** (o nome precisa ter `test`; os testes apagam os d
 ```bash
 cd backend
 export DATABASE_URL="postgresql://usuario:senha@localhost:5432/businessflow_test"
-npx prisma db push
+npx prisma migrate deploy
 npm test
 ```
 
@@ -221,7 +215,6 @@ npm test
 Pontos que eu melhoraria, olhando o código hoje:
 
 - **Ampliar os testes do front-end** para as telas grandes (Financeiro, Perfil, Clientes); hoje cobrem o Início, a Competência, os Pedidos, o Pix e a entrada.
-- **Migrações versionadas do Prisma** no lugar do `db push`, para controlar as mudanças do banco com histórico.
 - **Origens permitidas do CORS por variável de ambiente**, em vez de listadas no código.
 - **Uma só biblioteca de hash de senha** (hoje há duas instaladas) e senhas de exemplo geradas, não fixas, no `seed`.
 

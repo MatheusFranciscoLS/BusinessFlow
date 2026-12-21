@@ -90,7 +90,7 @@ export function createTransaction(companyId, overrides = {}) {
     data: {
       title: "Honorários",
       amount: 100,
-      type: "ENTRADA",
+      type: "entrada",
       category: "Serviços",
       date: new Date(),
       companyId,

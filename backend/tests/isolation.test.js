@@ -87,6 +87,16 @@ describe("financeiro", () => {
     expect(unchanged.title).toBe("Lançamento B");
   });
 
+  it("recusa tipo ou status fora da lista e aceita a grafia antiga", async () => {
+    const body = { title: "X", amount: "10,55", category: "Serviços", date: new Date().toISOString() };
+    const send = (extra) => api().post("/api/transactions").set(asA).send({ ...body, ...extra });
+
+    expect((await send({ type: "outro" })).status).toBe(400);
+    expect((await send({ type: "entrada", status: "QUITADO" })).status).toBe(400);
+    const ok = await send({ type: "income", status: "PENDENTE" });
+    expect(ok.body).toMatchObject({ type: "entrada", amount: 10.55 });
+  });
+
   it("o resumo do painel soma só a empresa logada", async () => {
     const hoje = new Date();
     await createTransaction(a.company.id, { type: "entrada", status: "PAGO", amount: 1000, date: hoje });
@@ -95,7 +105,8 @@ describe("financeiro", () => {
     const res = await api().get("/api/dashboard/summary").set(asA);
 
     expect(res.status).toBe(200);
-    expect(res.body.entradas).toBe(1000);
+    // 1000 daqui + 100 de "Lançamento A" + 100 de "Meu"; nada dos 999999 da empresa B.
+    expect(res.body.entradas).toBe(1200);
   });
 });
 
