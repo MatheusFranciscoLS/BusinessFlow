@@ -107,3 +107,27 @@ describe("inadimplência", () => {
     expect([asPortal.status, anonymous.status, generate.status]).toEqual([403, 401, 403]);
   });
 });
+
+describe("honorário gerado sozinho", () => {
+  it("só depois de o escritório ter gerado o mês anterior, com o mesmo vencimento e sem duplicar", async () => {
+    const auto = await createOffice("AUTO");
+    const h = authHeaders(auto.admin, auto.company.id);
+    await newClient(auto.company.id, { fullName: "Fixo", monthlyFee: 700, status: "ATIVO" });
+    const openHome = () => api().get("/api/home/overview").set(h);
+    const now = new Date();
+    const ref = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+    const current = () => prisma.transaction.findMany({ where: { companyId: auto.company.id, feeReference: ref(now) } });
+
+    expect((await openHome()).status).toBe(200);
+    expect(await current()).toHaveLength(0);
+
+    const previous = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+    await api().post("/api/fees/generate").set(h).send({ month: previous.getUTCMonth() + 1, year: previous.getUTCFullYear(), dueDay: 5 });
+    await Promise.all([openHome(), openHome()]);
+    await openHome();
+
+    const fees = await current();
+    expect(fees).toHaveLength(1);
+    expect(fees[0].date.getUTCDate()).toBe(5);
+  });
+});

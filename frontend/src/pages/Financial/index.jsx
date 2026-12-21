@@ -208,7 +208,7 @@ function toggleSelectAll() {
     // Rodar de novo no mesmo mês não duplica. Também atualiza quem está inadimplente.
     async function handleGenerateFees() {
         const label = `${MONTHS_BR[currentMonth - 1]}/${currentYear}`;
-        if (!window.confirm(`Gerar os honorários de ${label} para os clientes ativos? Quem já tem a cobrança do mês não é duplicado.`)) return;
+        if (!window.confirm(`Gerar os honorários de ${label} para os clientes ativos? Quem já tem a cobrança do mês não é duplicado. Nos meses seguintes ela é gerada sozinha.`)) return;
 
         const tId = toast.loading("Gerando honorários...");
         try {

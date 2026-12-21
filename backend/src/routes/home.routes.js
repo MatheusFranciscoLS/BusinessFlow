@@ -3,6 +3,8 @@ import { authMiddleware } from "../middlewares/auth.js";
 import { requireManager } from "../middlewares/roles.js";
 import { companyMiddleware } from "../middlewares/company.js";
 import * as home from "../services/home.service.js";
+import { ensureMonthlyFees } from "../services/fees.service.js";
+import { registerLog } from "../services/audit.service.js";
 
 const router = Router();
 
@@ -11,6 +13,14 @@ router.use(authMiddleware, requireManager, companyMiddleware);
 
 router.get("/overview", async (req, res) => {
   try {
+    // A demo é somente leitura e já vem com o mês carregado.
+    const fees = req.user.demo ? null : await ensureMonthlyFees(req.companyId).catch((err) => {
+      console.error("Erro ao gerar os honorários do mês:", err.message);
+      return null;
+    });
+    if (fees?.created) {
+      await registerLog(req.companyId, req.actor, "CREATE", "HONORÁRIOS", `Honorários de ${fees.reference} gerados sozinhos: ${fees.created}`);
+    }
     return res.json(await home.overview(req.companyId));
   } catch (err) {
     return res.status(500).json({ error: "Erro ao montar o início." });
