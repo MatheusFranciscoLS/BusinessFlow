@@ -114,3 +114,31 @@ export async function syncDelinquency(companyId, today = new Date()) {
 
   return { markedDelinquent: marked.count, clearedDelinquent: cleared.count };
 }
+
+// Honorário sozinho: quem gerou o mês passado recebe o mês atual no primeiro acesso,
+// com o mesmo dia de vencimento. Sem cron, porque o servidor gratuito dorme.
+const running = new Map();
+
+export function ensureMonthlyFees(companyId, now = new Date()) {
+  // Duas telas abrindo juntas esperam a mesma geração (um processo só).
+  if (!running.has(companyId)) {
+    running.set(companyId, generateIfDue(companyId, now).finally(() => running.delete(companyId)));
+  }
+  return running.get(companyId);
+}
+
+async function generateIfDue(companyId, now) {
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth() + 1;
+  const previous = new Date(Date.UTC(year, month - 2, 1));
+  const reference = (y, m) => `${y}-${pad(m)}`;
+
+  if (await prisma.transaction.findFirst({ where: { companyId, feeReference: reference(year, month) } })) return null;
+  const last = await prisma.transaction.findFirst({
+    where: { companyId, feeReference: reference(previous.getUTCFullYear(), previous.getUTCMonth() + 1) },
+    orderBy: { date: "asc" },
+    select: { date: true },
+  });
+  if (!last) return null;
+  return generateMonthlyFees(companyId, month, year, last.date.getUTCDate());
+}
