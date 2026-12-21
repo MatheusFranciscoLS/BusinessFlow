@@ -38,7 +38,12 @@ export async function updateCompany(userId, companyId, data) {
 
   return prisma.company.update({
     where: { id: companyId },
-    data: { name: data.name, document: data.document, pixKey: pixKeyChange(data.pixKey) },
+    data: {
+      name: data.name,
+      document: data.document,
+      pixKey: pixKeyChange(data.pixKey),
+      billingReminders: typeof data.billingReminders === "boolean" ? data.billingReminders : undefined,
+    },
   });
 }
 

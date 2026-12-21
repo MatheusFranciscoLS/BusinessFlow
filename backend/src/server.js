@@ -1,5 +1,6 @@
 import app from "./app.js";
 import { startCronJobs } from "./services/cron.service.js";
+import { checkMail } from "./services/email.service.js";
 
 const PORT = process.env.PORT || 3001;
 
@@ -9,6 +10,7 @@ const server = app.listen(PORT, () => {
 
 // Inicia as tarefas automatizadas (Robôs de Email e Varredura)
 startCronJobs();
+checkMail();
 
 // ==========================================
 // 🛡️ DESLIGAMENTO GRACIOSO E PROTEÇÃO CONTRA QUEDAS FATAIS

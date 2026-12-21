@@ -1,8 +1,19 @@
 import cron from "node-cron";
 import prisma from "../config/prisma.js";
+import { sendBillingReminders } from "./reminder.service.js";
 
 
 export function startCronJobs() {
+  // Avisos de cobrança: de hora em hora no horário comercial, e ao acordar o servidor.
+  // Só em horário comercial, para ninguém receber e-mail de madrugada.
+  const remind = () => {
+    const hour = Number(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo", hour: "2-digit", hourCycle: "h23" }));
+    if (hour < 8 || hour > 18) return;
+    sendBillingReminders().catch((err) => console.error("Erro nos avisos de cobrança:", err.message));
+  };
+  cron.schedule("0 8-18 * * *", remind, { timezone: "America/Sao_Paulo" });
+  remind();
+
   // 🕒 Roda todos os dias às 00:01 (Meia-noite e um)
   cron.schedule(
     "1 0 * * *",

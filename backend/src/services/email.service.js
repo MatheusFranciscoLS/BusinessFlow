@@ -88,3 +88,34 @@ export async function sendDocumentNotification(
     console.error("❌ Erro no background ao enviar e-mail:", error);
   }
 }
+
+export async function sendBillingReminder({ to, clientName, companyName, title, amount, dueDate, late }) {
+  const value = amount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const day = dueDate.toLocaleDateString("pt-BR", { timeZone: "UTC" });
+  await transporter.sendMail({
+    from: sender(companyName),
+    to,
+    subject: late ? `Cobrança em aberto: venceu em ${day}` : `Lembrete: vence em ${day}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; color: #2d3748; padding: 24px; max-width: 600px;">
+        <p>Olá, ${escapeHtml(clientName)}!</p>
+        <p>${late ? "Consta em aberto a cobrança abaixo" : "Este é um lembrete da cobrança abaixo"}, de <strong>${escapeHtml(companyName)}</strong>:</p>
+        <p><strong>${escapeHtml(title)}</strong><br/>${value}, vencimento em ${day}</p>
+        <p><a href="${FRONTEND_URL}">Abrir o portal do cliente</a></p>
+        <p style="font-size: 12px; color: #718096;">Se você já pagou, desconsidere este aviso.</p>
+      </div>
+    `,
+  });
+}
+
+// Só confere a conexão e o login no servidor de e-mail, sem enviar nada. O resultado vai para o log.
+export async function checkMail() {
+  if (!mailConfig.configured) return console.log("E-mail: não configurado.");
+  const { host, port } = mailConfig.transport;
+  try {
+    await transporter.verify();
+    console.log(`E-mail: pronto (${host}:${port}).`);
+  } catch (err) {
+    console.error(`E-mail: falhou em ${host}:${port} (${err.code || err.message}).`);
+  }
+}

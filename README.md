@@ -192,6 +192,7 @@ O back-end tem testes automatizados que rodam **contra um PostgreSQL de verdade*
 | Pedido de documentos | Pedido por cliente e competência, item só atendido pelo cliente dono dele, isolamento entre empresas e entre clientes, pendente vira atrasado depois do prazo |
 | Pix copia e cola | Código idêntico ao exemplo do manual do Banco Central (CRC `1D3D`), chave validada, só cobrança em aberto, só da própria empresa e do próprio cliente |
 | Honorário automático | No primeiro acesso do mês, para quem gerou o mês anterior, sem duplicar |
+| Aviso de cobrança | Desligado por padrão; 3 dias antes e 3 depois do vencimento, uma vez cada; nunca na demo |
 | Demonstração | Acompanha o mês corrente e só mexe em dados `@businessflow.demo` |
 
 **Front-end e QA**
