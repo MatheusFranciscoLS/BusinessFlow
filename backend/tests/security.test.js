@@ -11,8 +11,7 @@ import {
   createTransaction,
   createUser,
   authHeaders,
-  uniqueEmail,
-} from "./helpers.js";
+  uniqueEmail, sessionCookie } from "./helpers.js";
 
 // Os testes não mandam e-mail de verdade: capturamos o código que iria no link.
 vi.mock("../src/services/email.service.js", () => ({
@@ -130,7 +129,7 @@ describe("recuperação de senha", () => {
       .post("/api/auth/reset-password")
       .send({ email: user.email, token: lastResetToken(), newPassword: "nova-senha-1" });
 
-    const refresh = await api().post("/api/auth/refresh-token").send({ refreshToken: login.body.refreshToken });
+    const refresh = await api().post("/api/auth/refresh-token").set("Cookie", sessionCookie(login));
     expect(refresh.status).toBe(401);
   });
 });
@@ -140,14 +139,14 @@ describe("sessão", () => {
     const user = await createUser();
     const login = await api().post("/api/auth/login").send({ email: user.email, password: "senha123" });
 
-    const refresh = await api().post("/api/auth/refresh-token").send({ refreshToken: login.body.refreshToken });
+    const refresh = await api().post("/api/auth/refresh-token").set("Cookie", sessionCookie(login));
     expect(refresh.status).toBe(200);
     expect(refresh.body.token).toEqual(expect.any(String));
 
-    const out = await api().post("/api/auth/logout").send({ refreshToken: login.body.refreshToken });
+    const out = await api().post("/api/auth/logout").set("Cookie", sessionCookie(login));
     expect(out.status).toBe(200);
 
-    const again = await api().post("/api/auth/refresh-token").send({ refreshToken: login.body.refreshToken });
+    const again = await api().post("/api/auth/refresh-token").set("Cookie", sessionCookie(login));
     expect(again.status).toBe(401);
   });
 
@@ -383,5 +382,35 @@ describe("arquivos", () => {
       .field("clientId", b.client.id)
       .attach("file", Buffer.from("x"), "x.txt");
     expect(res.status).toBe(400);
+  });
+});
+
+describe("cookie de sessão", () => {
+  it("o refresh token vai só num cookie HttpOnly, nunca no corpo", async () => {
+    const user = await createUser();
+    const login = await api().post("/api/auth/login").send({ email: user.email, password: "senha123" });
+
+    expect(login.body.refreshToken).toBeUndefined();
+    const cookie = login.headers["set-cookie"][0];
+    expect(cookie).toMatch(/^bf_refresh=/);
+    for (const flag of ["HttpOnly", "Secure", "SameSite=Strict", "Path=/api/auth"]) expect(cookie).toContain(flag);
+
+    const fromBody = await api().post("/api/auth/refresh-token").send({ refreshToken: cookie.split(/[=;]/)[1] });
+    expect(fromBody.status).toBe(401);
+  });
+
+  it("10 senhas erradas travam aquele e-mail, sem travar os outros", async () => {
+    const user = await createUser();
+    const other = await createUser();
+    const env = process.env.NODE_ENV;
+    process.env.NODE_ENV = "production";
+    try {
+      const attempt = (email, password) => api().post("/api/auth/login").send({ email, password });
+      for (let i = 0; i < 10; i++) expect((await attempt(user.email, "errada")).status).toBe(401);
+      expect((await attempt(user.email, "senha123")).status).toBe(429);
+      expect((await attempt(other.email, "senha123")).status).toBe(200);
+    } finally {
+      process.env.NODE_ENV = env;
+    }
   });
 });

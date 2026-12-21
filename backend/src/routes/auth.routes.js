@@ -1,5 +1,5 @@
 import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import * as authController from "../controllers/auth.controller.js";
@@ -19,8 +19,24 @@ const sensitiveLimiter = rateLimit({
   message: { error: "Muitas tentativas. Tente novamente em 15 minutos." },
 });
 
+// Login: só as tentativas erradas contam. Por e-mail (segura a força bruta numa conta, venha de onde vier)
+// e por IP. shortcut: o login chega pelo proxy da Vercel, então o IP é o dela e é compartilhado.
+const loginLimiter = (limit, keyGenerator) =>
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit,
+    keyGenerator,
+    skipSuccessfulRequests: true,
+    standardHeaders: true,
+    legacyHeaders: false,
+    skip: () => process.env.NODE_ENV === "test",
+    message: { error: "Muitas tentativas. Tente novamente em 15 minutos." },
+  });
+const byIp = (req) => ipKeyGenerator(req.ip);
+const byEmail = (req) => String(req.body?.email || "").trim().toLowerCase() || byIp(req);
+
 router.get("/config", authController.publicConfig);
-router.post("/login", sensitiveLimiter, authController.login);
+router.post("/login", loginLimiter(100, byIp), loginLimiter(10, byEmail), authController.login);
 // Limite maior: uma apresentação para uma turma sai quase toda do mesmo IP.
 const demoLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

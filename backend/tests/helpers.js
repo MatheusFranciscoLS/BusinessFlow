@@ -98,3 +98,6 @@ export function createTransaction(companyId, overrides = {}) {
     },
   });
 }
+
+// Cookie de sessão devolvido pelo login, no formato do cabeçalho Cookie.
+export const sessionCookie = (res) => res.headers["set-cookie"][0].split(";")[0];

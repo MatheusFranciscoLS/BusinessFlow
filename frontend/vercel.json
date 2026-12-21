@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/auth/:path*", "destination": "https://businessflow-api.onrender.com/api/auth/:path*" }
+  ],
   "git": {
     "deploymentEnabled": {
       "feature/*": false,

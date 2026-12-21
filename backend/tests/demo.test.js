@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach } from "vitest";
-import { api, prisma, resetDatabase, createOffice, createPortalUser, authHeaders } from "./helpers.js";
+import { api, prisma, resetDatabase, createOffice, createPortalUser, authHeaders, sessionCookie } from "./helpers.js";
 import { seedDemo, removeDemo } from "../src/services/demo.service.js";
 import { DEMO_PROFILES } from "../src/utils/demo.js";
 
@@ -166,7 +166,7 @@ describe("a demonstração é somente leitura e isolada", () => {
   it("a renovação da sessão da demo continua somente leitura", async () => {
     process.env.DEMO_MODE = "true";
     const login = await demoLogin("gestor");
-    const refreshed = await api().post("/api/auth/refresh-token").send({ refreshToken: login.body.refreshToken });
+    const refreshed = await api().post("/api/auth/refresh-token").set("Cookie", sessionCookie(login));
     expect(refreshed.status).toBe(200);
 
     const write = await api()

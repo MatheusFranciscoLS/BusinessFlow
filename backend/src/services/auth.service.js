@@ -47,7 +47,7 @@ function generateAccessToken(user) {
       demo: isDemoEmail(user.email) || undefined,
     },
     process.env.JWT_SECRET,
-    { expiresIn: "1d" },
+    { expiresIn: "1h" },
   );
 }
 
@@ -112,8 +112,9 @@ async function startSession(user) {
   const accessToken = generateAccessToken(user);
   const refreshTokenData = generateRefreshToken(user.id);
 
+  // No banco fica só o hash: quem ler a tabela não consegue usar a sessão.
   await prisma.refreshToken.create({
-    data: refreshTokenData,
+    data: { ...refreshTokenData, token: hashToken(refreshTokenData.token) },
   });
 
   return {
@@ -153,7 +154,7 @@ export async function refreshToken(token) {
   if (!token) throw new Error("Refresh token não informado.");
 
   const stored = await prisma.refreshToken.findUnique({
-    where: { token },
+    where: { token: hashToken(token) },
   });
 
   if (!stored) throw new Error("Refresh token inválido.");
@@ -177,7 +178,7 @@ export async function refreshToken(token) {
 export async function logout(token) {
   if (!token) return;
   try {
-    await prisma.refreshToken.delete({ where: { token } });
+    await prisma.refreshToken.delete({ where: { token: hashToken(token) } });
   } catch (err) {}
 }
 
