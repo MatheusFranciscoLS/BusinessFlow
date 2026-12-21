@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { api, prisma, resetDatabase, createOffice, createPortalUser, createTransaction, authHeaders, uniqueEmail } from "./helpers.js";
-import { overview, competence } from "../src/services/home.service.js";
+import { overview, competence, closingStatus } from "../src/services/home.service.js";
 
 // "Hoje" fixo para o teste não depender da data em que roda: 30/10/2026.
 const NOW = new Date(Date.UTC(2026, 9, 30, 15));
@@ -20,7 +20,7 @@ beforeAll(async () => {
 
   const tx = (data) => createTransaction(office.company.id, data);
   // outubro: recebido 650 + 2200; despesa paga 500; setembro: recebido 2000
-  await tx({ type: "entrada", status: "PAGO", amount: 650, date: day(2026, 10, 10), clientId: simples.id, feeReference: "2026-10" });
+  await tx({ type: "entrada", status: "PAGO", amount: 650, date: day(2026, 10, 10), clientId: simples.id, feeReference: "2026-10", reconciledAt: day(2026, 10, 11) });
   await tx({ type: "entrada", status: "PAGO", amount: 2200, date: day(2026, 10, 10), clientId: presumido.id, feeReference: "2026-10" });
   await tx({ type: "saida", status: "PAGO", amount: 500, date: day(2026, 10, 5) });
   await tx({ type: "entrada", status: "PAGO", amount: 2000, date: day(2026, 9, 10) });
@@ -33,6 +33,8 @@ beforeAll(async () => {
   // obrigações que vencem em novembro (competência outubro)
   await prisma.task.create({ data: { title: "DAS", dueDate: day(2026, 11, 20), obligationKey: "das:2026-11", status: "CONCLUIDO", clientId: simples.id, companyId: office.company.id } });
   await prisma.task.create({ data: { title: "DCTFWeb", dueDate: day(2026, 11, 30), obligationKey: "dctfweb:2026-11", status: "A_FAZER", clientId: presumido.id, companyId: office.company.id } });
+  // DAS da competência setembro (venceu 20/10) que ninguém entregou
+  await prisma.task.create({ data: { title: "DAS setembro", dueDate: day(2026, 10, 20), obligationKey: "das:2026-10", status: "A_FAZER", clientId: simples.id, companyId: office.company.id } });
   // tarefas: uma vence hoje, uma atrasada
   await prisma.task.create({ data: { title: "Vence hoje", dueDate: day(2026, 10, 30), companyId: office.company.id } });
   await prisma.task.create({ data: { title: "Atrasada", dueDate: day(2026, 10, 20), companyId: office.company.id } });
@@ -85,6 +87,39 @@ describe("mapa da competência", () => {
     expect(row(presumido).dctfweb.status).toBe("sem_tarefa");
     expect(row(simples).honorario.status).toBe("sem_cobranca");
     expect(c.summary.atrasado).toBeGreaterThanOrEqual(1);
+  });
+
+  it("fechado é obrigação entregue: honorário e documentos não decidem", async () => {
+    const c = await competence(office.company.id, 10, 2026, NOW);
+    const row = (client) => c.rows.find((r) => r.client.id === client.id).cells;
+
+    expect(row(simples).fechamento.status).toBe("fechado"); // DAS concluído (documento do mês não muda isso)
+    expect(row(presumido).fechamento.status).toBe("aberto"); // DCTFWeb pendente, mesmo com honorário pago
+    expect(row(mei).fechamento.status).toBe("na"); // nada acompanhado: não afirma que fechou
+    expect(c.summary.closing).toMatchObject({ fechado: 1, aberto: 1, atrasado: 0 });
+    expect(c.summary.closing.na).toBeGreaterThanOrEqual(1); // o MEI (e clientes sem regime)
+  });
+
+  it("obrigação vencida e não entregue deixa o cliente atrasado, e o honorário pago aparece conciliado ou não", async () => {
+    const c = await competence(office.company.id, 9, 2026, NOW);
+    const octo = await competence(office.company.id, 10, 2026, NOW);
+    const cell = (data, client, key) => data.rows.find((r) => r.client.id === client.id).cells[key];
+
+    expect(cell(c, simples, "fechamento").status).toBe("atrasado");
+    expect(c.summary.closing.atrasado).toBe(1);
+    expect(cell(octo, simples, "honorario")).toMatchObject({ status: "ok", reconciled: true });
+    expect(cell(octo, presumido, "honorario")).toMatchObject({ status: "ok", reconciled: false });
+  });
+
+  it("closingStatus: todas concluídas fecha; uma atrasada atrasa; sem nada acompanhado não afirma", () => {
+    const ok = { status: "ok" };
+    const na = { status: "na" };
+    expect(closingStatus({ das: ok, dctfweb: ok }).status).toBe("fechado");
+    expect(closingStatus({ das: ok, dctfweb: na }).status).toBe("fechado");
+    expect(closingStatus({ das: ok, dctfweb: { status: "pendente" } }).status).toBe("aberto");
+    expect(closingStatus({ das: { status: "sem_tarefa" }, dctfweb: na }).status).toBe("aberto");
+    expect(closingStatus({ das: { status: "atrasado" }, dctfweb: { status: "pendente" } }).status).toBe("atrasado");
+    expect(closingStatus({ das: na, dctfweb: na }).status).toBe("na");
   });
 
   it("mês inválido é recusado", async () => {

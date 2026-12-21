@@ -95,8 +95,19 @@ function taskStatus(task, today) {
 
 function feeStatus(fee, client, today) {
   if (!fee) return { status: client.monthlyFee > 0 ? "sem_cobranca" : "na" };
-  if (fee.status === "PAGO") return { status: "ok", amount: fee.amount };
+  if (fee.status === "PAGO") return { status: "ok", amount: fee.amount, reconciled: Boolean(fee.reconciledAt) };
   return { status: fee.date < today ? "atrasado" : "pendente", amount: fee.amount, dueDate: fee.date };
+}
+
+// "Fechado" = todas as obrigações do regime do cliente na competência concluídas.
+// O honorário é cobrança (coluna à parte) e documentos recebidos são informação: não entram aqui.
+// Cliente sem nenhuma obrigação acompanhada fica "na": o sistema não tem como afirmar que fechou.
+export function closingStatus(cells) {
+  const tracked = OBLIGATION_COLUMNS.map((c) => cells[c.key]).filter((cell) => cell.status !== "na");
+  if (tracked.length === 0) return { status: "na" };
+  if (tracked.every((cell) => cell.status === "ok")) return { status: "fechado" };
+  if (tracked.some((cell) => cell.status === "atrasado")) return { status: "atrasado" };
+  return { status: "aberto" };
 }
 
 // Clientes nas linhas e as entregas da competência (mês de referência) nas colunas.
@@ -125,7 +136,7 @@ export async function competence(companyId, month, year, now = new Date()) {
     }),
     prisma.transaction.findMany({
       where: { companyId, clientId: { in: ids }, feeReference: `${y}-${pad(m)}` },
-      select: { clientId: true, status: true, amount: true, date: true },
+      select: { clientId: true, status: true, amount: true, date: true, reconciledAt: true },
     }),
     prisma.document.groupBy({
       by: ["clientId"],
@@ -143,26 +154,31 @@ export async function competence(companyId, month, year, now = new Date()) {
     for (const column of OBLIGATION_COLUMNS) {
       cells[column.key] = column.regimes.includes(regime) ? taskStatus(taskOf(client.id, column.key), today) : { status: "na" };
     }
+    cells.fechamento = closingStatus(cells);
     cells.honorario = feeStatus(fees.find((f) => f.clientId === client.id), client, today);
     cells.documentos = { status: "info", count: uploadsOf(client.id) };
     return { client: { id: client.id, name: client.fullName, regime: client.taxRegime, status: client.status }, cells };
   });
 
   const summary = { ok: 0, pendente: 0, atrasado: 0, sem_tarefa: 0, sem_cobranca: 0 };
+  const closing = { fechado: 0, aberto: 0, atrasado: 0, na: 0 };
   for (const row of rows) {
     for (const [key, cell] of Object.entries(row.cells)) {
-      if (key === "documentos") continue;
+      if (key === "documentos" || key === "fechamento") continue;
       if (cell.status in summary) summary[cell.status] += 1;
     }
+    closing[row.cells.fechamento.status] += 1;
   }
+  summary.closing = closing;
 
   return {
     competence: `${y}-${pad(m)}`,
     dueMonth: dueKey,
     columns: [
+      { key: "fechamento", label: "Fechamento", due: "obrigações entregues" },
       { key: "das", label: "DAS e PGDAS-D", due: "dia 20 do mês seguinte" },
       { key: "dctfweb", label: "DCTFWeb", due: "último dia útil do mês seguinte" },
-      { key: "honorario", label: "Honorário" },
+      { key: "honorario", label: "Honorário", due: "cobrança" },
       { key: "documentos", label: "Enviados pelo cliente" },
     ],
     rows,

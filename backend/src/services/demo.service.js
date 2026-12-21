@@ -77,9 +77,11 @@ export async function removeDemo() {
   return ids.length;
 }
 
-// Muda esta data quando o conteúdo da demo mudar (novos dados de exemplo): demos carregadas
-// antes dela são recarregadas no próximo "entrar na demonstração".
-const DEMO_REVISION = new Date("2026-12-21T00:00:00Z");
+// Versão do conteúdo da demo. Aumente quando mudar os dados de exemplo: demos carregadas com
+// outra versão são recarregadas na próxima entrada. A versão fica nos dois últimos dígitos do
+// CNPJ fictício da empresa (sem mudar o banco, e sem depender de relógio).
+const DEMO_REVISION = 1;
+const DEMO_DOCUMENT = `00.000.000/0001-${String(DEMO_REVISION).padStart(2, "0")}`;
 
 let reloading = null;
 
@@ -90,12 +92,12 @@ let reloading = null;
 export async function ensureDemoCurrent(now = new Date()) {
   const company = await prisma.company.findFirst({
     where: { name: COMPANY_NAME, user: { email: { equals: DEMO_PROFILES.gestor, mode: "insensitive" } } },
-    select: { id: true, createdAt: true },
+    select: { id: true, document: true },
   });
   const ref = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}`;
   const current =
     company &&
-    company.createdAt >= DEMO_REVISION &&
+    company.document === DEMO_DOCUMENT &&
     (await prisma.transaction.count({ where: { companyId: company.id, feeReference: ref } })) > 0;
   if (current) return false;
 
@@ -120,7 +122,7 @@ export async function seedDemo(now = new Date()) {
   const analyst = await prisma.user.create({
     data: { name: "Bruno Lima (demo)", email: DEMO_PROFILES.analista, password: await randomPassword(), role: "ADMIN" },
   });
-  const company = await prisma.company.create({ data: { name: COMPANY_NAME, document: "00.000.000/0001-00", userId: owner.id } });
+  const company = await prisma.company.create({ data: { name: COMPANY_NAME, document: DEMO_DOCUMENT, userId: owner.id } });
   await prisma.companyMember.create({ data: { userId: analyst.id, companyId: company.id, role: "ANALISTA" } });
 
   // ----- clientes -----

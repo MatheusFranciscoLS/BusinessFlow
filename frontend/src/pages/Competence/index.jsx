@@ -62,7 +62,7 @@ export default function Competence() {
             <h1 style={{ margin: '0 8px' }}>{label.charAt(0).toUpperCase() + label.slice(1)}</h1>
             <SecondaryButton type="button" onClick={() => move(1)} aria-label="Próxima competência" style={{ padding: '0 14px' }}>›</SecondaryButton>
           </div>
-          <p>As guias de uma competência vencem no mês seguinte. Gere as tarefas do mês em Tarefas e prazos.</p>
+          <p>Cliente fechado é o que teve todas as obrigações do mês entregues. As guias vencem no mês seguinte; gere as tarefas em Tarefas e prazos.</p>
         </div>
       </PageHeader>
 

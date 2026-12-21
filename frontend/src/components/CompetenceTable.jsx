@@ -39,9 +39,19 @@ function obligationCell(cell) {
   }
 }
 
+// "Fechado" = obrigações do regime entregues. Honorário é cobrança e fica em coluna à parte.
+function closingCell(cell) {
+  switch (cell.status) {
+    case 'fechado': return <StatusChip tone="ok">Fechado</StatusChip>;
+    case 'aberto': return <StatusChip tone="pendente">Em aberto</StatusChip>;
+    case 'atrasado': return <StatusChip tone="atrasado">Atrasado</StatusChip>;
+    default: return <Muted>sem obrigação acompanhada</Muted>;
+  }
+}
+
 function feeCell(cell) {
   switch (cell.status) {
-    case 'ok': return <StatusChip tone="ok">Pago</StatusChip>;
+    case 'ok': return <StatusChip tone="ok">{cell.reconciled ? 'Pago, conciliado' : 'Pago'}</StatusChip>;
     case 'pendente': return <StatusChip tone="pendente">A receber</StatusChip>;
     case 'atrasado': return <StatusChip tone="atrasado">Em atraso</StatusChip>;
     case 'sem_cobranca': return <StatusChip tone="aviso">Cobrança não gerada</StatusChip>;
@@ -54,7 +64,7 @@ function documentsCell(cell) {
   return <StatusChip tone="aviso">{cell.count === 1 ? '1 documento' : `${cell.count} documentos`}</StatusChip>;
 }
 
-const RENDER = { das: obligationCell, dctfweb: obligationCell, honorario: feeCell, documentos: documentsCell };
+const RENDER = { fechamento: closingCell, das: obligationCell, dctfweb: obligationCell, honorario: feeCell, documentos: documentsCell };
 
 // Quem precisa de atenção primeiro: atraso, depois o que falta gerar, depois o que está em andamento.
 const PRIORITY = { atrasado: 0, sem_tarefa: 1, sem_cobranca: 1, pendente: 2 };
@@ -98,13 +108,14 @@ export default function CompetenceTable({ data, limit }) {
   );
 }
 
-// "41 de 64 entregas feitas, 20 pendentes, 3 atrasadas"
+// "8 de 11 clientes fechados, 2 em aberto, 1 atrasado"
 export function competenceSummaryText(summary) {
-  const total = summary.ok + summary.pendente + summary.atrasado + summary.sem_tarefa + summary.sem_cobranca;
-  const parts = [`${summary.ok} de ${total} entregas feitas`];
-  if (summary.pendente) parts.push(`${summary.pendente} em andamento`);
-  if (summary.atrasado) parts.push(`${summary.atrasado} atrasadas`);
-  const missing = summary.sem_tarefa + summary.sem_cobranca;
-  if (missing) parts.push(`${missing} sem tarefa ou cobrança gerada`);
+  const { fechado, aberto, atrasado, na } = summary.closing;
+  const total = fechado + aberto + atrasado;
+  if (total === 0) return na ? `${na} sem obrigação acompanhada` : 'Nenhum cliente ativo';
+  const parts = [`${fechado} de ${total} clientes fechados`];
+  if (aberto) parts.push(`${aberto} em aberto`);
+  if (atrasado) parts.push(atrasado === 1 ? '1 atrasado' : `${atrasado} atrasados`);
+  if (na) parts.push(`${na} sem obrigação acompanhada`);
   return parts.join(', ');
 }

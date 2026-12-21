@@ -69,6 +69,8 @@ Este projeto demonstra isolamento de dados entre empresas, autenticação com JW
 
 ## 🧭 O que o sistema faz
 
+- **Início do gestor:** números do mês (recebido, a receber, em atraso), "Para fazer hoje" (tarefas, chamados, documentos e cobranças que pedem ação) e o fechamento do mês.
+- **Mapa da competência:** clientes nas linhas e o mês nas colunas. Um cliente está **fechado** quando todas as obrigações do regime dele no mês foram concluídas (DAS e PGDAS-D no Simples, DCTFWeb no Presumido e no Real). O honorário aparece à parte, como cobrança, e diz se o pagamento foi conciliado com o extrato; documentos enviados pelo cliente aparecem como informação. Cliente sem nenhuma obrigação acompanhada (por exemplo, MEI) aparece como "sem obrigação acompanhada", e o sistema não afirma que fechou.
 - **Financeiro:** lançamentos, faturas pendentes e atrasadas, e DRE. Uma rotina diária (meia-noite e um) marca como atrasadas as faturas pendentes vencidas.
 - **Importação de extrato bancário** no formato OFX, e relatórios em PDF gerados no navegador.
 - **CRM:** clientes por empresa, com status e documentos (upload de arquivos).
