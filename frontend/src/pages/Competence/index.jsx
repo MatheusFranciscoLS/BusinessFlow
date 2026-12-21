@@ -3,7 +3,7 @@ import useSWR from 'swr';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import CompetenceTable, { competenceSummaryText } from '../../components/CompetenceTable';
-import { Page, PageHeader, Card, SecondaryButton, Muted, MONTHS } from '../../components/ui';
+import { Page, PageHeader, Card, SecondaryButton, FilterGroup, FilterButton, Muted, MONTHS } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then((res) => res.data);
 
@@ -16,8 +16,8 @@ function previousMonth() {
 
 const FILTERS = [
   { id: 'todos', label: 'Todos' },
-  { id: 'pendencia', label: 'Com pendência' },
-  { id: 'atraso', label: 'Com atraso' },
+  { id: 'pendencia', label: 'Pendentes' },
+  { id: 'atraso', label: 'Atrasados' },
 ];
 
 const hasStatus = (row, statuses) => Object.values(row.cells).some((cell) => statuses.includes(cell.status));
@@ -58,11 +58,11 @@ export default function Competence() {
         <div>
           <div className="kicker">Mapa da competência</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 2 }}>
-            <SecondaryButton type="button" onClick={() => move(-1)} aria-label="Competência anterior" style={{ padding: '0 14px' }}>‹</SecondaryButton>
-            <h1 style={{ margin: '0 8px' }}>{label.charAt(0).toUpperCase() + label.slice(1)}</h1>
-            <SecondaryButton type="button" onClick={() => move(1)} aria-label="Próxima competência" style={{ padding: '0 14px' }}>›</SecondaryButton>
+            <SecondaryButton type="button" onClick={() => move(-1)} aria-label="Competência anterior" style={{ padding: '0 12px' }}>‹</SecondaryButton>
+            <h1 style={{ margin: '0 6px', fontSize: 'clamp(20px, 6vw, 28px)' }}>{label.charAt(0).toUpperCase() + label.slice(1)}</h1>
+            <SecondaryButton type="button" onClick={() => move(1)} aria-label="Próxima competência" style={{ padding: '0 12px' }}>›</SecondaryButton>
           </div>
-          <p>Cliente fechado é o que teve todas as obrigações do mês entregues. As guias vencem no mês seguinte; gere as tarefas em Tarefas e prazos.</p>
+          <p>Fechado = todas as obrigações do mês entregues. As guias vencem no mês seguinte.</p>
         </div>
       </PageHeader>
 
@@ -73,32 +73,21 @@ export default function Competence() {
             {data && <Muted>{competenceSummaryText(data.summary)}</Muted>}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-            <div role="group" aria-label="Filtrar clientes" style={{ display: 'flex', gap: 6 }}>
+            <FilterGroup role="group" aria-label="Filtrar clientes">
               {FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  aria-pressed={filter === f.id}
-                  onClick={() => setFilter(f.id)}
-                  style={{
-                    minHeight: 36, padding: '0 12px', borderRadius: 999, font: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                    border: `1px solid ${filter === f.id ? '#0f172a' : '#cbd5e1'}`,
-                    background: filter === f.id ? '#0f172a' : '#ffffff',
-                    color: filter === f.id ? '#ffffff' : '#0f172a',
-                  }}
-                >
+                <FilterButton key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
                   {f.label}
-                </button>
+                </FilterButton>
               ))}
-            </div>
-            <label>
+            </FilterGroup>
+            <label style={{ flex: '1 1 200px' }}>
               <span style={{ position: 'absolute', left: -9999 }}>Buscar cliente</span>
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar cliente"
-                style={{ minHeight: 36, border: '1px solid #cbd5e1', borderRadius: 8, padding: '0 12px', font: 'inherit', fontSize: 14 }}
+                style={{ width: '100%', boxSizing: 'border-box', minHeight: 40, border: '1px solid #cbd5e1', borderRadius: 8, padding: '0 12px', font: 'inherit', fontSize: 14 }}
               />
             </label>
           </div>

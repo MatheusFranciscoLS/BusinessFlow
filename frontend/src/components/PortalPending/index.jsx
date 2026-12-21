@@ -1,7 +1,7 @@
 import React from 'react';
 import useSWR from 'swr';
 import { useNavigate } from 'react-router-dom';
-import { FileSignature, FileText, LifeBuoy, CalendarClock, CheckCircle } from 'lucide-react';
+import { FileSignature, FileText, FileInput, LifeBuoy, CalendarClock, CheckCircle } from 'lucide-react';
 import api from '../../services/api';
 
 const fetcher = (url) => api.get(url).then((res) => res.data);
@@ -13,7 +13,9 @@ export default function PortalPending() {
   const { data } = useSWR('/portal/pending', fetcher);
   if (!data) return null;
 
+  const requested = (data.documentRequests || []).reduce((sum, r) => sum + r.items.filter((i) => i.status === 'PENDENTE').length, 0);
   const items = [
+    { icon: FileInput, label: 'documentos pedidos pelo escritório', count: requested, to: '/app/documentos' },
     { icon: FileSignature, label: 'documentos para assinar', count: data.documentsToSign.length, to: '/app/documentos' },
     { icon: FileText, label: 'documentos novos para ler', count: data.unreadDocuments, to: '/app/documentos' },
     { icon: LifeBuoy, label: 'chamados com resposta nova', count: data.ticketsWithReply, to: '/app/helpdesk' },

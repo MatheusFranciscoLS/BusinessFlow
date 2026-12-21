@@ -2,6 +2,7 @@ import path from "path";
 import prisma from "../config/prisma.js";
 import { saveUploadedFile } from "../services/file.service.js";
 import { registerLog } from "../services/audit.service.js";
+import { findPendingItemForClient, pendingForClient } from "../services/documentRequest.service.js";
 
 export const CLIENT_UPLOAD_CATEGORY = "Enviado pelo cliente";
 
@@ -24,17 +25,30 @@ export async function uploadDocument(req, res) {
       return res.status(400).json({ error: `Tipo de arquivo não aceito. Envie: ${ALLOWED_EXTENSIONS.join(", ")}.` });
     }
 
-    const name = String(req.body.name || "").trim() || req.file.originalname;
+    // Envio para atender um item do pedido de documentos: o item precisa ser deste cliente e estar pendente.
+    const itemId = String(req.body.requestItemId || "").trim();
+    const item = itemId ? await findPendingItemForClient(req.companyId, req.portal.clientId, itemId) : null;
+    if (itemId && !item) {
+      return res.status(404).json({ error: "Item do pedido não encontrado ou já recebido." });
+    }
+
+    const name = String(req.body.name || "").trim() || (item ? `${item.label} (${item.request.reference})` : req.file.originalname);
     const fileUrl = await saveUploadedFile(req.companyId, req.file);
 
-    const document = await prisma.document.create({
-      data: {
-        name: name.slice(0, 120),
-        category: CLIENT_UPLOAD_CATEGORY,
-        fileUrl,
-        clientId: req.portal.clientId,
-        companyId: req.companyId,
-      },
+    const document = await prisma.$transaction(async (tx) => {
+      const created = await tx.document.create({
+        data: {
+          name: name.slice(0, 120),
+          category: CLIENT_UPLOAD_CATEGORY,
+          fileUrl,
+          clientId: req.portal.clientId,
+          companyId: req.companyId,
+        },
+      });
+      if (item) {
+        await tx.documentRequestItem.update({ where: { id: item.id }, data: { status: "RECEBIDO", receivedAt: new Date(), documentId: created.id } });
+      }
+      return created;
     });
 
     registerLog(req.companyId, req.actor, "CREATE", "DOCUMENTOS", `Enviou um documento pelo portal: ${document.name}`);
@@ -49,11 +63,11 @@ export async function uploadDocument(req, res) {
 export async function pending(req, res) {
   try {
     if (!req.portal?.clientId) {
-      return res.json({ unpaidTransactions: [], documentsToSign: [], unreadDocuments: 0, ticketsWithReply: 0, openTasks: [] });
+      return res.json({ unpaidTransactions: [], documentsToSign: [], unreadDocuments: 0, ticketsWithReply: 0, openTasks: [], documentRequests: [] });
     }
 
     const where = { companyId: req.companyId, clientId: req.portal.clientId };
-    const [unpaid, toSign, unreadDocuments, ticketsWithReply, openTasks] = await Promise.all([
+    const [unpaid, toSign, unreadDocuments, ticketsWithReply, openTasks, documentRequests] = await Promise.all([
       prisma.transaction.findMany({
         where: { ...where, status: { not: "PAGO" }, type: { in: ["entrada", "income"] } },
         select: { id: true, title: true, amount: true, date: true },
@@ -72,6 +86,7 @@ export async function pending(req, res) {
         orderBy: { dueDate: "asc" },
         take: 20,
       }),
+      pendingForClient(req.companyId, req.portal.clientId),
     ]);
 
     return res.json({
@@ -80,6 +95,7 @@ export async function pending(req, res) {
       unreadDocuments,
       ticketsWithReply,
       openTasks,
+      documentRequests,
     });
   } catch (err) {
     return res.status(500).json({ error: "Erro ao buscar as pendências." });

@@ -93,6 +93,8 @@ model Company {
   apiKeys   ApiKey[]
   storedFiles StoredFile[]
   members      CompanyMember[]
+  documentRequests DocumentRequest[]
+  documentRequestItems DocumentRequestItem[]
 
   createdAt    DateTime      @default(now())
 }
@@ -135,6 +137,7 @@ model Client {
   documents         Document[]
   tasks             Task[]
   users             User[]        // Usuários atrelados a este cliente
+  documentRequests  DocumentRequest[]
   
 createdAt         DateTime      @default(now())
 
@@ -202,8 +205,51 @@ model Document {
   signedByIp    String?
   signatureHash String?   // O código único inquebrável que comprova a assinatura
 
+  requestItems  DocumentRequestItem[]
+
   @@index([companyId])
   @@index([clientId])
+}
+
+// Pedido de documentos do escritório a um cliente, para uma competência ("2026-11").
+// Um pedido por cliente e competência; cada item é um documento esperado.
+model DocumentRequest {
+  id        String   @id @default(uuid())
+  reference String   // competência: "2026-11"
+  dueDate   DateTime?
+  note      String?
+
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  items     DocumentRequestItem[]
+  createdAt DateTime @default(now())
+
+  @@unique([clientId, reference])
+  @@index([companyId, reference])
+}
+
+// status: PENDENTE, RECEBIDO ou DISPENSADO. companyId repetido aqui para o isolamento por empresa
+// valer também nas consultas diretas ao item.
+model DocumentRequestItem {
+  id         String    @id @default(uuid())
+  label      String
+  status     String    @default("PENDENTE")
+  receivedAt DateTime?
+
+  requestId  String
+  request    DocumentRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  documentId String?
+  document   Document? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  companyId  String
+  company    Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime  @default(now())
+
+  @@index([requestId])
+  @@index([companyId, status])
 }
 
 // ==========================================
