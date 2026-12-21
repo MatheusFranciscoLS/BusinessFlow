@@ -1,12 +1,12 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import Competence from './index';
 import api from '../../services/api';
 
-jest.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
-jest.mock('../../services/api', () => ({ __esModule: true, default: { get: jest.fn() } }));
-jest.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ selectedCompany: { id: 'c1' } }) }));
+vi.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
+vi.mock('../../services/api', () => ({ __esModule: true, default: { get: vi.fn() } }));
+vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ selectedCompany: { id: 'c1' } }) }));
 
 const na = { status: 'na' };
 const row = (id, name, cells) => ({ client: { id, name, regime: 'Simples Nacional' }, cells: { dctfweb: na, documentos: { status: 'info', count: 0 }, ...cells } });
@@ -25,7 +25,7 @@ const renderIt = () => render(<SWRConfig value={{ provider: () => new Map(), ded
 const names = () => screen.getAllByRole('rowheader').map((el) => el.textContent);
 
 beforeEach(() => api.get.mockResolvedValue({ data }));
-afterEach(() => jest.clearAllMocks());
+afterEach(() => vi.clearAllMocks());
 
 test('pede o mês anterior por padrão e mostra o resumo do fechamento', async () => {
   renderIt();

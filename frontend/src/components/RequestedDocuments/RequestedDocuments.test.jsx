@@ -1,12 +1,12 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import RequestedDocuments from './index';
 import api from '../../services/api';
 import toast from 'react-hot-toast';
 
-jest.mock('../../services/api', () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn() } }));
-jest.mock('react-hot-toast', () => ({ __esModule: true, default: { success: jest.fn(), error: jest.fn() } }));
+vi.mock('../../services/api', () => ({ __esModule: true, default: { get: vi.fn(), post: vi.fn() } }));
+vi.mock('react-hot-toast', () => ({ __esModule: true, default: { success: vi.fn(), error: vi.fn() } }));
 
 const pending = {
   documentRequests: [{
@@ -20,7 +20,7 @@ const renderIt = (onUploaded) => render(
 );
 
 beforeEach(() => { api.get.mockResolvedValue({ data: pending }); api.post.mockResolvedValue({ data: {} }); });
-afterEach(() => jest.clearAllMocks());
+afterEach(() => vi.clearAllMocks());
 
 test('mostra o que foi pedido: recebido com marca e pendente com botão de envio', async () => {
   renderIt();
@@ -31,7 +31,7 @@ test('mostra o que foi pedido: recebido com marca e pendente com botão de envio
 });
 
 test('o arquivo vai ligado ao item pedido', async () => {
-  const done = jest.fn();
+  const done = vi.fn();
   renderIt(done);
   const input = await screen.findByLabelText('Enviar arquivo: Folha de pagamento');
   fireEvent.change(input, { target: { files: [new File(['x'], 'folha.pdf', { type: 'application/pdf' })] } });

@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import { ThemeProvider } from 'styled-components';
@@ -6,12 +6,12 @@ import { theme } from '../../styles/theme';
 import Financial from './index';
 import api from '../../services/api';
 
-jest.mock('jspdf', () => jest.fn(), { virtual: false });
-jest.mock('jspdf-autotable', () => jest.fn());
-jest.mock('../../services/api', () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn(), put: jest.fn() }, openProtectedFile: jest.fn() }));
-jest.mock('../../components/PixPayment', () => () => <p>codigo pix</p>);
+vi.mock('jspdf', () => ({ default: vi.fn() }));
+vi.mock('jspdf-autotable', () => ({ default: vi.fn() }));
+vi.mock('../../services/api', () => ({ __esModule: true, default: { get: vi.fn(), post: vi.fn(), put: vi.fn() }, openProtectedFile: vi.fn() }));
+vi.mock('../../components/PixPayment', () => ({ default: () => <p>codigo pix</p> }));
 let mockAuth;
-jest.mock('../../contexts/AuthContext', () => ({ useAuth: () => mockAuth }));
+vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => mockAuth }));
 
 const fee = { id: 't1', title: 'Honorários', amount: 500, type: 'entrada', status: 'PENDENTE', category: 'Serviços', date: '2026-12-10T12:00:00Z', clientId: 'c1', client: { fullName: 'Padaria' }, receiptUrl: 'db:x/r.pdf' };
 
@@ -23,7 +23,7 @@ beforeEach(() => {
   api.post.mockResolvedValue({ data: {} });
   api.put.mockResolvedValue({ data: {} });
 });
-afterEach(() => jest.clearAllMocks());
+afterEach(() => vi.clearAllMocks());
 
 test('lista a cobrança com situação e comprovante', async () => {
   renderPage();

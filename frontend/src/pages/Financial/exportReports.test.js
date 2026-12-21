@@ -1,7 +1,7 @@
 import { csvText } from './exportReports';
 
-jest.mock('jspdf', () => jest.fn());
-jest.mock('jspdf-autotable', () => jest.fn());
+vi.mock('jspdf', () => ({ default: vi.fn() }));
+vi.mock('jspdf-autotable', () => ({ default: vi.fn() }));
 
 test('texto do CSV não vira fórmula nem quebra a coluna', () => {
   expect(csvText('=HYPERLINK("http://x")')).toBe(`"'=HYPERLINK(""http://x"")"`);

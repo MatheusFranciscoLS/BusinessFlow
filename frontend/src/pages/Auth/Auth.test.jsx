@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import { SWRConfig } from 'swr';
@@ -7,17 +7,17 @@ import api from '../../services/api';
 import { isApiWaking, retryWhileWaking } from './demoAccess';
 
 // react-router-dom 7 usa "exports", que o Jest do react-scripts 5 não resolve: simulamos só o Link.
-jest.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
-jest.mock('../../services/api', () => ({ __esModule: true, default: { get: jest.fn() } }));
-jest.mock('../../contexts/AuthContext', () => ({
-  useAuth: () => ({ signIn: jest.fn(), signInDemo: jest.fn() }),
+vi.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
+vi.mock('../../services/api', () => ({ __esModule: true, default: { get: vi.fn() } }));
+vi.mock('../../contexts/AuthContext', () => ({
+  useAuth: () => ({ signIn: vi.fn(), signInDemo: vi.fn() }),
 }));
-jest.mock('react-hot-toast', () => {
-  const toast = jest.fn();
-  toast.loading = jest.fn();
-  toast.success = jest.fn();
-  toast.error = jest.fn();
-  toast.promise = jest.fn();
+vi.mock('react-hot-toast', () => {
+  const toast = vi.fn();
+  toast.loading = vi.fn();
+  toast.success = vi.fn();
+  toast.error = vi.fn();
+  toast.promise = vi.fn();
   return { __esModule: true, default: toast };
 });
 
@@ -30,8 +30,8 @@ function renderLogin() {
 }
 
 describe('Tela de entrada: demonstração independente do estado da API', () => {
-  beforeEach(() => jest.useFakeTimers());
-  afterEach(() => { jest.useRealTimers(); jest.clearAllMocks(); });
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); });
 
   test('mostra as duas opções enquanto a API ainda não respondeu', () => {
     api.get.mockReturnValue(new Promise(() => {}));
@@ -44,7 +44,7 @@ describe('Tela de entrada: demonstração independente do estado da API', () => 
   test('depois de 3 s sem resposta avisa que o servidor está iniciando e mantém as opções', () => {
     api.get.mockReturnValue(new Promise(() => {}));
     renderLogin();
-    act(() => { jest.advanceTimersByTime(3100); });
+    act(() => { vi.advanceTimersByTime(3100); });
     expect(screen.getByRole('status')).toHaveTextContent('está iniciando');
     expect(screen.getByText('Como gestor do escritório')).toBeInTheDocument();
   });
@@ -86,8 +86,8 @@ describe('retryWhileWaking', () => {
   });
 
   test('tenta de novo até o servidor responder e informa cada espera', async () => {
-    const action = jest.fn().mockRejectedValueOnce(waking).mockRejectedValueOnce(unavailable).mockResolvedValue('ok');
-    const onWait = jest.fn();
+    const action = vi.fn().mockRejectedValueOnce(waking).mockRejectedValueOnce(unavailable).mockResolvedValue('ok');
+    const onWait = vi.fn();
     await expect(retryWhileWaking(action, { wait: noWait, onWait })).resolves.toBe('ok');
     expect(action).toHaveBeenCalledTimes(3);
     expect(onWait).toHaveBeenNthCalledWith(1, 1, 8);
@@ -95,13 +95,13 @@ describe('retryWhileWaking', () => {
   });
 
   test('não insiste em erro real da API', async () => {
-    const action = jest.fn().mockRejectedValue(invalid);
+    const action = vi.fn().mockRejectedValue(invalid);
     await expect(retryWhileWaking(action, { wait: noWait })).rejects.toBe(invalid);
     expect(action).toHaveBeenCalledTimes(1);
   });
 
   test('desiste depois do limite de tentativas', async () => {
-    const action = jest.fn().mockRejectedValue(waking);
+    const action = vi.fn().mockRejectedValue(waking);
     await expect(retryWhileWaking(action, { attempts: 3, wait: noWait })).rejects.toBe(waking);
     expect(action).toHaveBeenCalledTimes(3);
   });

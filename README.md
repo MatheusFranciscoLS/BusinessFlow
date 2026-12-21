@@ -195,7 +195,7 @@ O back-end tem testes automatizados que rodam **contra um PostgreSQL de verdade*
 
 **Front-end e QA**
 
-O painel tem testes com Jest e Testing Library (login, sessão, Início, Mapa da competência, Pedidos de documentos, Pix e o portal do cliente). A pasta [`qa/`](qa) reúne o plano de testes, 40 casos de teste, relatos de bug, uma coleção Postman (30 requisições, 58 verificações) e 6 testes E2E com Playwright. O que ainda **não** foi feito está listado lá com status "A executar", entre eles colar o código Pix num banco real.
+O painel tem testes com Vitest e Testing Library (login, sessão, Início, Mapa da competência, Pedidos de documentos, Pix e o portal do cliente). A pasta [`qa/`](qa) reúne o plano de testes, 40 casos de teste, relatos de bug, uma coleção Postman (30 requisições, 58 verificações) e 6 testes E2E com Playwright. O que ainda **não** foi feito está listado lá com status "A executar", entre eles colar o código Pix num banco real.
 
 **Como rodar**
 
@@ -216,7 +216,6 @@ Pontos que eu melhoraria, olhando o código hoje:
 
 - **Ampliar os testes do front-end** para as telas grandes (Financeiro, Perfil, Clientes); hoje cobrem o Início, a Competência, os Pedidos, o Pix e a entrada.
 - **Um só padrão visual nas telas**: hoje há estilos inline, `styles.js` e componentes compartilhados misturados.
-- **Trocar o Create React App (sem manutenção) por Vite.**
 
 ---
 

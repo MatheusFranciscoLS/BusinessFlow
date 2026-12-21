@@ -1,19 +1,19 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import React from 'react';
 import { render, screen, act, waitFor } from '@testing-library/react';
 import { AuthProvider, useAuth } from './AuthContext';
 import api from '../services/api';
 
-jest.mock('../services/api', () => ({
+vi.mock('../services/api', () => ({
   __esModule: true,
   default: {
-    get: jest.fn(),
-    post: jest.fn(),
+    get: vi.fn(),
+    post: vi.fn(),
     defaults: { headers: {} },
-    interceptors: { response: { use: jest.fn(() => 1), eject: jest.fn() } },
+    interceptors: { response: { use: vi.fn(() => 1), eject: vi.fn() } },
   },
 }));
-jest.mock('react-hot-toast', () => ({ __esModule: true, default: { error: jest.fn() } }));
+vi.mock('react-hot-toast', () => ({ __esModule: true, default: { error: vi.fn() } }));
 
 let auth;
 function Probe() {
