@@ -33,6 +33,7 @@ const collection = {
     { key: "tokenCliente", value: "" },
     { key: "companyId", value: "" },
     { key: "totalLancamentosGestor", value: "" },
+    { key: "cobrancaAbertaId", value: "" },
   ],
   item: [
     { name: "1. Entrada na demonstração", item: [
@@ -63,6 +64,17 @@ const collection = {
       req("Login com senha errada", "POST", "/api/auth/login", { body: { email: "naoexiste@teste.com", password: "errada" }, tests: [...status(401), `pm.test("mensagem em JSON", () => pm.expect(pm.response.json().error).to.be.a("string"));`] }),
       req("Login com corpo vazio", "POST", "/api/auth/login", { body: {}, tests: [...status(400), `pm.test("lista os campos inválidos", () => pm.expect(pm.response.json().details).to.be.an("array"));`] }),
       req("Rota inexistente deve responder em JSON (BUG-001)", "GET", "/api/rota-que-nao-existe", { tests: [`pm.test("status 404", () => pm.response.to.have.status(404));`, `pm.test("resposta em JSON, como os demais erros da API", () => pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"));`] }),
+    ] },
+    { name: "5. Mapa da competência, pedidos de documentos e Pix", item: [
+      req("Início do gestor", "GET", "/api/home/overview", { auth: "token", tests: [...status(200), `pm.test("devolve um objeto com dados do mês", () => pm.expect(pm.response.json()).to.be.an("object").that.is.not.empty);`] }),
+      req("Mapa da competência", "GET", "/api/home/competence", { auth: "token", tests: [...status(200), `const j = pm.response.json();`, `pm.test("cinco colunas, na ordem combinada", () => pm.expect(j.columns.map((c) => c.key)).to.eql(["fechamento", "das", "dctfweb", "honorario", "documentos"]));`, `pm.test("uma linha por cliente, com nome", () => { pm.expect(j.rows).to.be.an("array").that.is.not.empty; pm.expect(j.rows[0].client.name).to.be.a('string'); pm.expect(j.rows[0].cells).to.include.keys('fechamento', 'honorario', 'documentos'); });`, `pm.test("resumo de fechamento tem as quatro situações", () => pm.expect(j.summary.closing).to.include.keys("fechado", "aberto", "atrasado", "na"));`] }),
+      req("Pedidos de documentos da competência", "GET", "/api/document-requests", { auth: "token", tests: [...status(200), `const j = pm.response.json();`, `pm.test("traz pedidos e clientes sem pedido", () => { pm.expect(j.requests).to.be.an("array"); pm.expect(j.clientsWithoutRequest).to.be.an("array"); });`] }),
+      req("Pix: acha uma cobrança em aberto", "GET", "/api/transactions", { auth: "token", tests: [...status(200), `const aberta = pm.response.json().find((t) => ["entrada", "income"].includes(String(t.type).toLowerCase()) && t.status !== "PAGO");`, `pm.test("a demonstração tem cobrança em aberto", () => pm.expect(aberta).to.exist);`, `pm.collectionVariables.set("cobrancaAbertaId", aberta ? aberta.id : "");`] }),
+      req("Pix: código da cobrança (chave fictícia da demonstração)", "GET", "/api/transactions/{{cobrancaAbertaId}}/pix", { auth: "token", tests: [...status(200), `const j = pm.response.json();`, `pm.test("é um BR Code: começa em 000201 e termina com o CRC de 4 caracteres", () => { pm.expect(j.payload).to.match(/^000201/); pm.expect(j.payload).to.match(/6304[0-9A-F]{4}$/); });`, `pm.test("usa o Pix do Banco Central e a chave fictícia", () => { pm.expect(j.payload).to.include("br.gov.bcb.pix"); pm.expect(j.payload).to.include("pix@businessflow.demo"); });`, `pm.test("o valor do código é o da cobrança", () => pm.expect(j.payload).to.include(Number(j.amount).toFixed(2)));`] }),
+      req("Portal: pedidos do cliente", "GET", "/api/portal/pending", { auth: "tokenCliente", tests: [...status(200), `pm.test("lista os pedidos de documentos", () => pm.expect(pm.response.json().documentRequests).to.be.an("array"));`] }),
+      req("Cliente não abre o mapa da competência", "GET", "/api/home/competence", { auth: "tokenCliente", tests: status(403) }),
+      req("Cliente não abre os pedidos do escritório", "GET", "/api/document-requests", { auth: "tokenCliente", tests: status(403) }),
+      req("Demo é somente leitura (POST pedido de documentos)", "POST", "/api/document-requests", { auth: "token", body: { reference: "2026-01", items: ["QA"] }, tests: [...status(403), `pm.test("mensagem clara", () => pm.expect(pm.response.json().error).to.include("somente leitura"));`] }),
     ] },
   ],
 };

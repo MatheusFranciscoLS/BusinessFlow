@@ -24,6 +24,10 @@
     {
       "key": "totalLancamentosGestor",
       "value": ""
+    },
+    {
+      "key": "cobrancaAbertaId",
+      "value": ""
     }
   ],
   "item": [
@@ -835,6 +839,374 @@
               "path": [
                 "api",
                 "rota-que-nao-existe"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Mapa da competência, pedidos de documentos e Pix",
+      "item": [
+        {
+          "name": "Início do gestor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"devolve um objeto com dados do mês\", () => pm.expect(pm.response.json()).to.be.an(\"object\").that.is.not.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/home/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "home",
+                "overview"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mapa da competência",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"cinco colunas, na ordem combinada\", () => pm.expect(j.columns.map((c) => c.key)).to.eql([\"fechamento\", \"das\", \"dctfweb\", \"honorario\", \"documentos\"]));",
+                  "pm.test(\"uma linha por cliente, com nome\", () => { pm.expect(j.rows).to.be.an(\"array\").that.is.not.empty; pm.expect(j.rows[0].client.name).to.be.a('string'); pm.expect(j.rows[0].cells).to.include.keys('fechamento', 'honorario', 'documentos'); });",
+                  "pm.test(\"resumo de fechamento tem as quatro situações\", () => pm.expect(j.summary.closing).to.include.keys(\"fechado\", \"aberto\", \"atrasado\", \"na\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/home/competence",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "home",
+                "competence"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pedidos de documentos da competência",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"traz pedidos e clientes sem pedido\", () => { pm.expect(j.requests).to.be.an(\"array\"); pm.expect(j.clientsWithoutRequest).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/document-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "document-requests"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pix: acha uma cobrança em aberto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const aberta = pm.response.json().find((t) => [\"entrada\", \"income\"].includes(String(t.type).toLowerCase()) && t.status !== \"PAGO\");",
+                  "pm.test(\"a demonstração tem cobrança em aberto\", () => pm.expect(aberta).to.exist);",
+                  "pm.collectionVariables.set(\"cobrancaAbertaId\", aberta ? aberta.id : \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pix: código da cobrança (chave fictícia da demonstração)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"é um BR Code: começa em 000201 e termina com o CRC de 4 caracteres\", () => { pm.expect(j.payload).to.match(/^000201/); pm.expect(j.payload).to.match(/6304[0-9A-F]{4}$/); });",
+                  "pm.test(\"usa o Pix do Banco Central e a chave fictícia\", () => { pm.expect(j.payload).to.include(\"br.gov.bcb.pix\"); pm.expect(j.payload).to.include(\"pix@businessflow.demo\"); });",
+                  "pm.test(\"o valor do código é o da cobrança\", () => pm.expect(j.payload).to.include(Number(j.amount).toFixed(2)));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/{{cobrancaAbertaId}}/pix",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "{{cobrancaAbertaId}}",
+                "pix"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Portal: pedidos do cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"lista os pedidos de documentos\", () => pm.expect(pm.response.json().documentRequests).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/portal/pending",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "portal",
+                "pending"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cliente não abre o mapa da competência",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/home/competence",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "home",
+                "competence"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cliente não abre os pedidos do escritório",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/document-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "document-requests"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Demo é somente leitura (POST pedido de documentos)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"mensagem clara\", () => pm.expect(pm.response.json().error).to.include(\"somente leitura\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "x-company-id",
+                "value": "{{companyId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reference\":\"2026-01\",\"items\":[\"QA\"]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/document-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "document-requests"
               ]
             }
           }

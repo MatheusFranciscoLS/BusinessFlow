@@ -194,6 +194,14 @@ O back-end tem testes automatizados que rodam **contra um PostgreSQL de verdade*
 | Isolamento entre empresas | Uma empresa não lê, altera nem apaga clientes, lançamentos, chaves de API ou empresas de outra |
 | API pública | Exige chave, recusa chave inexistente ou revogada, devolve só clientes ativos e só os campos combinados |
 | Regras de negócio | Parcelamento, filtro por mês, paginação, resumo do painel, exclusão em cascata e trilha de auditoria |
+| Mapa da competência | Regra de "fechado" (todas as obrigações do regime no mês), MEI nunca aparece como fechado, honorário à parte, isolamento por empresa |
+| Pedido de documentos | Pedido por cliente e competência, item só atendido pelo cliente dono dele, isolamento entre empresas e entre clientes, pendente vira atrasado depois do prazo |
+| Pix copia e cola | Código idêntico ao exemplo do manual do Banco Central (CRC `1D3D`), chave validada, só cobrança em aberto, só da própria empresa e do próprio cliente |
+| Demonstração | Acompanha o mês corrente e só mexe em dados `@businessflow.demo` |
+
+**Front-end e QA**
+
+O painel tem testes com Jest e Testing Library (login, sessão, Início, Mapa da competência, Pedidos de documentos, Pix e o portal do cliente). A pasta [`qa/`](qa) reúne o plano de testes, 40 casos de teste, relatos de bug, uma coleção Postman (30 requisições, 58 verificações) e 6 testes E2E com Playwright. O que ainda **não** foi feito está listado lá com status "A executar", entre eles colar o código Pix num banco real.
 
 **Como rodar**
 
@@ -212,7 +220,7 @@ npm test
 
 Pontos que eu melhoraria, olhando o código hoje:
 
-- **Ampliar os testes** para tarefas, chamados, documentos e importação OFX, e criar testes do front-end.
+- **Ampliar os testes do front-end** para as telas grandes (Financeiro, Perfil, Clientes); hoje cobrem o Início, a Competência, os Pedidos, o Pix e a entrada.
 - **Migrações versionadas do Prisma** no lugar do `db push`, para controlar as mudanças do banco com histórico.
 - **Origens permitidas do CORS por variável de ambiente**, em vez de listadas no código.
 - **Uma só biblioteca de hash de senha** (hoje há duas instaladas) e senhas de exemplo geradas, não fixas, no `seed`.

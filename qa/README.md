@@ -5,10 +5,10 @@ Material de qualidade sobre a **demonstração pública** (dados fictícios, som
 | Pasta / arquivo | O que é |
 |---|---|
 | [`plano-de-testes.md`](plano-de-testes.md) | Escopo, riscos, tipos de teste, critérios de entrada e saída |
-| [`casos-de-teste.md`](casos-de-teste.md) | 26 casos de teste (passos, resultado esperado, prioridade e status) |
-| [`relatos-de-bug/`](relatos-de-bug) | Modelo de relato e bugs encontrados (BUG-001) |
-| [`postman/`](postman) | Coleção de testes de API (21 requisições, 38 verificações) |
-| [`e2e/`](e2e) | 3 testes E2E com Playwright contra a demonstração |
+| [`casos-de-teste.md`](casos-de-teste.md) | 40 casos de teste (passos, resultado esperado, prioridade e status) |
+| [`relatos-de-bug/`](relatos-de-bug) | Modelo de relato e bugs encontrados (BUG-001 corrigido; BUG-002 aberto) |
+| [`postman/`](postman) | Coleção de testes de API (30 requisições, 58 verificações) |
+| [`e2e/`](e2e) | 6 testes E2E com Playwright contra a demonstração |
 
 ## Como rodar
 
@@ -27,7 +27,13 @@ npx playwright install chromium   # ou use o Edge instalado: PW_CHANNEL=msedge
 npx playwright test
 ```
 
-## Resultado da última execução (13/11/2026)
+## Resultado da execução de 21/12/2026 (contra o código novo, rodando local)
+- Postman/Newman: 30 requisições, 58 verificações, **todas passaram**. A coleção nova roda contra a demonstração pública só depois que o código novo for publicado.
+- Playwright: 6 de 6 passaram (Edge), sem tentativa extra.
+- Achado: **BUG-002** (cliente não consegue enviar o comprovante do Pix), aberto. Observações novas: OBS-04 e OBS-05.
+- Ainda não feito: colar o código Pix num banco real (CT-39) e a conferência pela tela das regras de "fechado" (CT-29).
+
+## Resultado da execução de 13/11/2026
 - Postman/Newman: 21 requisições, 38 verificações, 37 passaram. A falha restante era o **BUG-001** (rota inexistente devolvia HTML em vez de JSON), corrigido na API com teste de regressão no back-end (`backend/tests/not-found.test.js`).
 - Playwright: 3 de 3 passaram (Edge).
 

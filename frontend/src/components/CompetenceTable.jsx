@@ -131,7 +131,7 @@ export function competenceSummaryText(summary) {
   const { fechado, aberto, atrasado, na } = summary.closing;
   const total = fechado + aberto + atrasado;
   if (total === 0) return na ? `${na} sem obrigação acompanhada` : 'Nenhum cliente ativo';
-  const parts = [`${fechado} de ${total} clientes fechados`];
+  const parts = [`${fechado} de ${total} ${total === 1 ? 'cliente fechado' : 'clientes fechados'}`];
   if (aberto) parts.push(`${aberto} em aberto`);
   if (atrasado) parts.push(atrasado === 1 ? '1 atrasado' : `${atrasado} atrasados`);
   if (na) parts.push(`${na} sem obrigação acompanhada`);
