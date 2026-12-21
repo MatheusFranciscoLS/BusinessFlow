@@ -20,6 +20,16 @@ export async function register(req, res) {
   }
 }
 
+// O refresh token só viaja neste cookie: o JavaScript da página não consegue lê-lo.
+const COOKIE = "bf_refresh";
+const COOKIE_OPTIONS = { httpOnly: true, secure: true, sameSite: "strict", path: "/api/auth" };
+const readCookie = (req) => req.headers.cookie?.match(/(?:^|;\s*)bf_refresh=([^;]+)/)?.[1];
+
+function sendSession(res, { refreshToken, ...session }) {
+  res.cookie(COOKIE, refreshToken, { ...COOKIE_OPTIONS, maxAge: 1000 * 60 * 60 * 24 * 7 });
+  return res.status(200).json(session);
+}
+
 // O que a tela de login precisa saber para se montar.
 export function publicConfig(req, res) {
   return res.json({
@@ -31,7 +41,7 @@ export function publicConfig(req, res) {
 export async function demoLogin(req, res) {
   try {
     const result = await authService.demoLogin(req.body?.profile);
-    return res.status(200).json(result);
+    return sendSession(res, result);
   } catch (error) {
     return res.status(error.status || 400).json({ error: error.message });
   }
@@ -40,7 +50,7 @@ export async function demoLogin(req, res) {
 export async function login(req, res) {
   try {
     const result = await authService.login(req.body);
-    return res.status(200).json(result);
+    return sendSession(res, result);
   } catch (error) {
     if (error instanceof z.ZodError) {
       return validationError(res, error, "Dados inválidos");
@@ -51,8 +61,7 @@ export async function login(req, res) {
 
 export async function refreshToken(req, res) {
   try {
-    const { refreshToken } = req.body;
-    const result = await authService.refreshToken(refreshToken);
+    const result = await authService.refreshToken(readCookie(req));
     return res.status(200).json(result);
   } catch (error) {
     return res.status(401).json({ error: error.message });
@@ -61,8 +70,8 @@ export async function refreshToken(req, res) {
 
 export async function logout(req, res) {
   try {
-    const { refreshToken } = req.body;
-    await authService.logout(refreshToken);
+    await authService.logout(readCookie(req));
+    res.clearCookie(COOKIE, COOKIE_OPTIONS);
     return res.status(200).json({ message: "Logout realizado com sucesso." });
   } catch (error) {
     return res.status(400).json({ error: error.message });

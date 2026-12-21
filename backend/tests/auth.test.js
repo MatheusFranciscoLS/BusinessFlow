@@ -1,9 +1,12 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import jwt from "jsonwebtoken";
-import { api, prisma, resetDatabase, createUser, uniqueEmail, tokenFor } from "./helpers.js";
+import crypto from "crypto";
+import { api, prisma, resetDatabase, createUser, uniqueEmail, tokenFor, sessionCookie } from "./helpers.js";
 import * as authService from "../src/services/auth.service.js";
 
 beforeAll(resetDatabase);
+
+const hashOf = (token) => crypto.createHash("sha256").update(token).digest("hex");
 
 describe("cadastro (POST /api/auth/register)", () => {
   it("cria o usuário, guarda a senha criptografada e não devolve a senha", async () => {
@@ -54,7 +57,7 @@ describe("login (POST /api/auth/login)", () => {
     const payload = jwt.verify(res.body.token, process.env.JWT_SECRET);
     expect(payload).toMatchObject({ id: user.id, email: user.email, role: "ADMIN" });
 
-    const stored = await prisma.refreshToken.findUnique({ where: { token: res.body.refreshToken } });
+    const stored = await prisma.refreshToken.findUnique({ where: { token: hashOf(sessionCookie(res).split("=")[1]) } });
     expect(stored.userId).toBe(user.id);
     expect(stored.expiresAt.getTime()).toBeGreaterThan(Date.now());
   });
@@ -106,11 +109,11 @@ describe("renovar e encerrar sessão (auth.service)", () => {
   it("recusa e apaga um refresh token vencido", async () => {
     const user = await createUser();
     await prisma.refreshToken.create({
-      data: { token: "vencido-123", userId: user.id, expiresAt: new Date(Date.now() - 1000) },
+      data: { token: hashOf("vencido-123"), userId: user.id, expiresAt: new Date(Date.now() - 1000) },
     });
 
     await expect(authService.refreshToken("vencido-123")).rejects.toThrow(/expirado/i);
-    expect(await prisma.refreshToken.count({ where: { token: "vencido-123" } })).toBe(0);
+    expect(await prisma.refreshToken.count({ where: { token: hashOf("vencido-123") } })).toBe(0);
   });
 
   it("o logout apaga o refresh token, que deixa de funcionar", async () => {

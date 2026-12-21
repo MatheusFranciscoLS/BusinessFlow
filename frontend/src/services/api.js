@@ -19,7 +19,16 @@ const processQueue = (error, token = null) => {
   failedQueue = [];
 };
 
+// Rotas que criam, renovam ou encerram a sessão: usam o cookie. Na Vercel elas passam pelo proxy
+// (vercel.json), para o cookie ser do próprio site; cookie de outro domínio o Safari bloqueia.
+const SESSION_ROUTE = /^\/auth\/(login|demo-login|refresh-token|logout)$/;
+
 api.interceptors.request.use((config) => {
+  if (SESSION_ROUTE.test(config.url)) {
+    config.withCredentials = true;
+    if (window.location.hostname.endsWith(".vercel.app")) config.baseURL = "/api";
+  }
+
   const token = localStorage.getItem("@BusinessFlow:token");
   const companyId = localStorage.getItem("@BusinessFlow:companyId");
 
@@ -37,6 +46,7 @@ api.interceptors.response.use(
     if (
       error.response?.status === 401 &&
       originalRequest &&
+      !SESSION_ROUTE.test(originalRequest.url) &&
       !originalRequest._retry
     ) {
       // Se já está a atualizar o token, coloca esta requisição na fila de espera
@@ -56,18 +66,8 @@ api.interceptors.response.use(
       originalRequest._retry = true;
       isRefreshing = true;
 
-      const refreshToken = localStorage.getItem("@BusinessFlow:refreshToken");
-
-      if (!refreshToken) {
-        localStorage.clear();
-        window.location.href = "/";
-        return Promise.reject(error);
-      }
-
       try {
-        const { data } = await api.post("/auth/refresh-token", {
-          refreshToken,
-        });
+        const { data } = await api.post("/auth/refresh-token");
 
         localStorage.setItem("@BusinessFlow:token", data.token);
         originalRequest.headers.Authorization = `Bearer ${data.token}`;

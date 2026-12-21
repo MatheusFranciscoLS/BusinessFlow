@@ -12,7 +12,8 @@ export function AuthProvider({ children }) {
   const [selectedCompany, setSelectedCompany] = useState(null);
 
   // 🔥 2. Subimos o signOut para o topo para que o Intercetor possa usá-lo
-  function signOut() {
+  async function signOut() {
+    await api.post('/auth/logout')?.catch(() => {}); // encerra a sessão no servidor e apaga o cookie
     localStorage.removeItem('@BusinessFlow:token');
     localStorage.removeItem('@BusinessFlow:refreshToken');
     localStorage.removeItem('@BusinessFlow:user');
@@ -64,7 +65,7 @@ export function AuthProvider({ children }) {
     const interceptor = api.interceptors.response.use(
       response => response,
       error => {
-        if (error.response?.status === 401) {
+        if (error.response?.status === 401 && !error.config?.url?.startsWith('/auth/')) {
           toast.error("A sua sessão expirou por segurança. Faça login novamente.", { duration: 5000 });
           signOut(); // Expulsa o "fantasma" automaticamente!
         }
@@ -77,9 +78,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Guarda a sessão devolvida pelo servidor e entra no painel.
-  async function startSession({ token, refreshToken, user }) {
+  async function startSession({ token, user }) {
     localStorage.setItem('@BusinessFlow:token', token);
-    if (refreshToken) localStorage.setItem('@BusinessFlow:refreshToken', refreshToken);
     localStorage.setItem('@BusinessFlow:user', JSON.stringify(user));
     localStorage.removeItem('@BusinessFlow:companyId'); // não herdar a empresa de outra sessão
     api.defaults.headers['x-company-id'] = undefined;
