@@ -119,9 +119,14 @@ describe("o que cada perfil pode", () => {
   it("o log de auditoria mostra o nome de cada pessoa da equipe", async () => {
     await api().post("/api/clients").set(analistaHeaders).send({ fullName: "Cliente auditado pela equipe" });
 
-    const logs = await api().get("/api/audit").set(owner);
-    const entry = logs.body.find((l) => l.details.includes("Cliente auditado pela equipe"));
-    expect(entry.userName).toBe(analista.name);
+    // O log é gravado sem a resposta esperar por ele: espera um pouco em vez de ler cedo demais.
+    let entry;
+    for (let i = 0; i < 30 && !entry; i++) {
+      const logs = await api().get("/api/audit").set(owner);
+      entry = logs.body.find((l) => l.details.includes("Cliente auditado pela equipe"));
+      if (!entry) await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    expect(entry?.userName).toBe(analista.name);
   });
 
   it("só o dono muda perfil; o sócio não remove sócio, mas remove analista", async () => {

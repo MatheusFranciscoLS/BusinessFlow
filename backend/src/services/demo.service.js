@@ -80,7 +80,9 @@ export async function removeDemo() {
 // Versão do conteúdo da demo. Aumente quando mudar os dados de exemplo: demos carregadas com
 // outra versão são recarregadas na próxima entrada. A versão fica nos dois últimos dígitos do
 // CNPJ fictício da empresa (sem mudar o banco, e sem depender de relógio).
-const DEMO_REVISION = 2;
+const DEMO_REVISION = 3;
+// Chave Pix fictícia (domínio de demonstração): o código gerado na demo não leva dinheiro a lugar nenhum.
+const DEMO_PIX_KEY = "pix@businessflow.demo";
 const DEMO_DOCUMENT = `00.000.000/0001-${String(DEMO_REVISION).padStart(2, "0")}`;
 
 let reloading = null;
@@ -122,7 +124,7 @@ export async function seedDemo(now = new Date()) {
   const analyst = await prisma.user.create({
     data: { name: "Bruno Lima (demo)", email: DEMO_PROFILES.analista, password: await randomPassword(), role: "ADMIN" },
   });
-  const company = await prisma.company.create({ data: { name: COMPANY_NAME, document: DEMO_DOCUMENT, userId: owner.id } });
+  const company = await prisma.company.create({ data: { name: COMPANY_NAME, document: DEMO_DOCUMENT, pixKey: DEMO_PIX_KEY, userId: owner.id } });
   await prisma.companyMember.create({ data: { userId: analyst.id, companyId: company.id, role: "ANALISTA" } });
 
   // ----- clientes -----

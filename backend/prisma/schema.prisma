@@ -81,6 +81,8 @@ model Company {
   id           String        @id @default(uuid())
   name         String
   document     String?       
+  // Chave Pix do escritório para receber honorários (BR Code estático, sem integração com banco).
+  pixKey       String?
   userId       String        
   user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   

@@ -16,6 +16,7 @@ router.use(portalScope);
 router.get("/", transactionController.getAll);
 router.get("/:id", transactionController.getById);
 router.get("/:id/file", transactionController.downloadFile);
+router.get("/:id/pix", transactionController.pix);
 
 router.post("/", requireManager, upload.single("file"), transactionController.create);
 router.put("/:id", requireManager, upload.single("file"), transactionController.update);

@@ -3,6 +3,7 @@ import { addMonths } from "date-fns";
 import prisma from "../config/prisma.js";
 import { registerLog } from "../services/audit.service.js";
 import { parseMoney } from "../utils/money.js";
+import { buildPixPayload } from "../utils/pix.js";
 
 
 const DEFAULT_PAGE_SIZE = 50;
@@ -274,6 +275,24 @@ export async function getById(req, res) {
     if (!data)
       return res.status(404).json({ error: "Transação não encontrada." });
     return res.status(200).json(data);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+}
+
+// Pix copia e cola de uma cobrança em aberto: só entrada (a receber) e não paga, com a chave da empresa.
+export async function pix(req, res) {
+  try {
+    const t = await findVisibleTransaction(req);
+    if (!t) return res.status(404).json({ error: "Transação não encontrada." });
+    if (!["entrada", "income"].includes(String(t.type).toLowerCase()) || t.status === "PAGO") {
+      return res.status(409).json({ error: "Só há Pix para cobranças em aberto." });
+    }
+    const company = await prisma.company.findUnique({ where: { id: req.companyId }, select: { name: true, pixKey: true } });
+    if (!company?.pixKey) return res.status(409).json({ error: "O escritório ainda não cadastrou a chave Pix." });
+
+    const payload = buildPixPayload({ key: company.pixKey, name: company.name, amount: t.amount, txid: `BF${t.id.replace(/-/g, "").slice(0, 20)}` });
+    return res.json({ payload, amount: t.amount, receiver: company.name });
   } catch (err) {
     return res.status(400).json({ error: err.message });
   }
