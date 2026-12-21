@@ -3,6 +3,13 @@ import autoTable from 'jspdf-autotable';
 import toast from 'react-hot-toast';
 import { MONTHS_BR, formatCurrency, formatDateDisplay, isIncomeType } from './format';
 
+// Texto de planilha: entre aspas, com as aspas dobradas; o que começa como fórmula ganha um apóstrofo
+// para o Excel mostrar o texto em vez de calcular (a descrição pode vir do extrato do banco).
+export function csvText(value) {
+    const text = String(value ?? '');
+    return `"${(/^[=+\-@\t\r]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
+}
+
 export function exportPDF({ transactions, filteredTransactions, filteredSummary, user, isClient, selectedCompany, clientFilter, clients, showAllTime, currentMonth, currentYear }) {
     if (!transactions) return;
     const doc = new jsPDF();
@@ -84,7 +91,8 @@ export function exportCSV({ transactions, filteredTransactions, isClient }) {
         const dateStr = new Date(t.date).toLocaleDateString('pt-BR');
 
         // Colocamos aspas para evitar que vírgulas no texto quebrem a planilha
-        csv += `"${dateStr}","${t.title || t.description}","${clientInfo}","${t.category || 'Geral'}",${amount},"${isIncome ? 'Entrada' : 'Saida'}","${t.status || 'PAGO'}"\n`;
+        csv += [dateStr, t.title || t.description, clientInfo, t.category || 'Geral'].map(csvText).join(',') +
+            `,${amount},${csvText(isIncome ? 'Entrada' : 'Saida')},${csvText(t.status || 'PAGO')}\n`;
     });
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
