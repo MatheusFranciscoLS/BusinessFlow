@@ -1,4 +1,8 @@
 import prisma from "../config/prisma.js";
+import { normalizePixKey } from "../utils/pix.js";
+
+// Chave Pix é opcional: vazio apaga, texto confere o formato. undefined = não mexer.
+const pixKeyChange = (value) => (value === undefined ? undefined : String(value).trim() === "" ? null : normalizePixKey(value));
 
 
 export async function createCompany(userId, data) {
@@ -6,6 +10,7 @@ export async function createCompany(userId, data) {
     data: {
       name: data.name,
       document: data.document,
+      pixKey: pixKeyChange(data.pixKey),
       userId: userId,
     },
   });
@@ -33,7 +38,7 @@ export async function updateCompany(userId, companyId, data) {
 
   return prisma.company.update({
     where: { id: companyId },
-    data: { name: data.name, document: data.document },
+    data: { name: data.name, document: data.document, pixKey: pixKeyChange(data.pixKey) },
   });
 }
 

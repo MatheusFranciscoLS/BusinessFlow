@@ -11,6 +11,7 @@ import {
   UploadCloud, Link as LinkIcon, CreditCard, ShieldAlert, Wand2, QrCode, Download, MessageCircle
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext'; 
+import PixPayment from '../../components/PixPayment';
 import {
     Container, Header, SummaryContainer, SummaryCard, TableContainer, Table,
     ModalOverlay, ModalContent, FormGroup, TransactionTypeContainer, RadioBox, ModalActions, ActionButton,
@@ -890,6 +891,9 @@ const renderStatusBadge = (statusValue) => {
                         )
                     ) : (
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 16 /* Aumentámos o gap para segurança dos dedos */ }}>
+                            {isNotPaid && displayAsIncome && (
+                                <ActionButton onClick={() => setPixTransaction(t)} color="#38a169" title="Pix copia e cola"><QrCode size={18} /></ActionButton>
+                            )}
                             {isNotPaid && t.client && (
                                 <ActionButton onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${t.client.fullName.split(' ')[0]}...`)}`, '_blank')} color="#25D366" title="Cobrar WhatsApp" style={{ background: '#f0fff4', border: '1px solid #9ae6b4' }}>
                                     <MessageCircle size={18} />
@@ -931,14 +935,12 @@ const renderStatusBadge = (statusValue) => {
                   <div style={{ background: '#f0fff4', color: '#22543d', padding: 16, borderRadius: 12, marginBottom: 24, display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
                     <QrCode size={24} /> Pagamento Rápido via PIX
                   </div>
-                  <p style={{ color: '#718096', marginBottom: 24, fontSize: 14 }}>Abra a app do seu banco e escaneie o código abaixo para liquidar o documento <strong>{pixTransaction.title || pixTransaction.description}</strong>.</p>
-                  
-                  <div style={{ background: 'white', padding: 16, borderRadius: 16, display: 'inline-block', border: '2px solid #e2e8f0', marginBottom: 24, boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
-                    <img src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020126580014BR.GOV.BCB.PIX0136financeiro@businessflow.com5204000053039865405${pixTransaction.amount || pixTransaction.price}5802BR5913BusinessFlow6009SAO%20PAULO62070503***63048593`} alt="QR Code PIX" style={{ width: 200, height: 200 }} />
-                  </div>
+                  <p style={{ color: '#718096', marginBottom: 16, fontSize: 14 }}>Pague <strong>{pixTransaction.title || pixTransaction.description}</strong> copiando o código abaixo e colando no app do seu banco (Pix copia e cola), ou escaneie o QR de outro aparelho.</p>
 
-                  <h3 style={{ fontSize: 28, color: '#2d3748', marginBottom: 32, fontWeight: 800 }}>{formatCurrency(pixTransaction.amount || pixTransaction.price)}</h3>
+                  <h3 style={{ fontSize: 28, color: '#2d3748', margin: '0 0 16px', fontWeight: 800 }}>{formatCurrency(pixTransaction.amount || pixTransaction.price)}</h3>
+                  <div style={{ marginBottom: 24 }}><PixPayment transactionId={pixTransaction.id} /></div>
                   {/* 🔥 CAIXA DE UPLOAD DO COMPROVANTE PARA A DONA ANA */}
+                  {isClient && (
                   <div style={{ padding: '16px', background: '#f7fafc', borderRadius: '12px', border: '1px dashed #cbd5e0', marginBottom: 24, textAlign: 'left' }}>
                     <p style={{ margin: '0 0 12px 0', fontSize: 13, color: '#4a5568', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
                       <UploadCloud size={16} color="#3182ce"/> Já pagou? Envie o comprovante:
@@ -951,6 +953,7 @@ const renderStatusBadge = (statusValue) => {
                       style={{ width: '100%', fontSize: 12, cursor: isSubmitting ? 'not-allowed' : 'pointer' }} 
                     />
                   </div>
+                  )}
                   <button onClick={() => setPixTransaction(null)} style={{ background: '#edf2f7', color: '#4a5568', padding: '14px 24px', borderRadius: 12, border: 'none', fontWeight: 700, cursor: 'pointer', width: '100%', transition: '0.2s' }}>
                     Fechar Janela
                   </button>

@@ -34,6 +34,7 @@ export default function Profile() {
   const [editingCompanyId, setEditingCompanyId] = useState(null);
   const [companyName, setCompanyName] = useState('');
   const [companyDocument, setCompanyDocument] = useState('');
+  const [companyPixKey, setCompanyPixKey] = useState('');
 
   // -- ESTADOS DE ACESSOS (RBAC / PORTAL DO CLIENTE) --
   const [activeCompanyForAccess, setActiveCompanyForAccess] = useState(null);
@@ -112,6 +113,7 @@ export default function Profile() {
     setEditingCompanyId(null);
     setCompanyName('');
     setCompanyDocument('');
+    setCompanyPixKey('');
     setIsCompanyModalOpen(true);
   }
 
@@ -119,6 +121,7 @@ export default function Profile() {
     setEditingCompanyId(company.id);
     setCompanyName(company.name);
     setCompanyDocument(company.document || '');
+    setCompanyPixKey(company.pixKey || '');
     setIsCompanyModalOpen(true);
   }
 
@@ -139,7 +142,7 @@ export default function Profile() {
     e.preventDefault();
     const tId = toast.loading('A guardar dados da empresa...');
     try {
-      const payload = { name: companyName, document: companyDocument };
+      const payload = { name: companyName, document: companyDocument, pixKey: companyPixKey };
       if (editingCompanyId) {
         await api.put(`/companies/${editingCompanyId}`, payload);
       } else {
@@ -150,7 +153,7 @@ export default function Profile() {
       mutateCompanies();
       setTimeout(() => window.location.reload(), 1500);
     } catch (err) {
-      toast.error('Erro ao salvar os dados.', { id: tId });
+      toast.error(err.response?.data?.error || 'Erro ao salvar os dados.', { id: tId });
     }
   }
 
@@ -452,6 +455,15 @@ export default function Profile() {
                     onChange={e => setCompanyDocument(maskCPFOrCNPJ(e.target.value))}
                     placeholder="00.000.000/0001-00"
                     maxLength={18}
+                  />
+                </FormGroup>
+                <FormGroup>
+                  <label>Chave Pix (para receber honorários)</label>
+                  <input
+                    value={companyPixKey}
+                    onChange={e => setCompanyPixKey(e.target.value)}
+                    placeholder="E-mail, CPF/CNPJ, telefone com +55 ou chave aleatória"
+                    autoComplete="off"
                   />
                 </FormGroup>
               </FormGrid>
