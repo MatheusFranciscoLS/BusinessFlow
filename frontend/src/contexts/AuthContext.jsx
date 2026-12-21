@@ -25,33 +25,35 @@ export function AuthProvider({ children }) {
     window.location.href = '/';
   }
 
+  // O gestor precisa da empresa escolhida antes de qualquer tela (o cliente do portal não usa).
+  async function loadCompanies(currentUser) {
+    if (currentUser.role === 'CLIENT') return;
+    try {
+      const storedCompanyId = localStorage.getItem('@BusinessFlow:companyId');
+      const compRes = await api.get('/companies');
+      setCompanies(compRes.data);
+
+      if (compRes.data.length > 0) {
+        const companyToSelect = compRes.data.find(c => c.id === storedCompanyId) || compRes.data[0];
+        setSelectedCompany(companyToSelect);
+        api.defaults.headers['x-company-id'] = companyToSelect.id;
+        localStorage.setItem('@BusinessFlow:companyId', companyToSelect.id);
+      }
+    } catch (error) {
+      console.error("Erro ao carregar empresas", error);
+    }
+  }
+
   useEffect(() => {
     async function loadStorageData() {
       const storedToken = localStorage.getItem('@BusinessFlow:token');
       const storedUser = localStorage.getItem('@BusinessFlow:user');
-      const storedCompanyId = localStorage.getItem('@BusinessFlow:companyId');
 
       if (storedToken && storedUser) {
         api.defaults.headers.Authorization = `Bearer ${storedToken}`;
         const parsedUser = JSON.parse(storedUser);
         setUser(parsedUser);
-        
-        // Se for o Gestor, carrega as empresas
-        if (parsedUser.role !== 'CLIENT') {
-          try {
-            const compRes = await api.get('/companies');
-            setCompanies(compRes.data);
-            
-            if (compRes.data.length > 0) {
-              const companyToSelect = compRes.data.find(c => c.id === storedCompanyId) || compRes.data[0];
-              setSelectedCompany(companyToSelect);
-              api.defaults.headers['x-company-id'] = companyToSelect.id;
-              localStorage.setItem('@BusinessFlow:companyId', companyToSelect.id);
-            }
-          } catch (error) {
-            console.error("Erro ao carregar empresas", error);
-          }
-        }
+        await loadCompanies(parsedUser);
       }
       setLoading(false);
     }
@@ -75,13 +77,17 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Guarda a sessão devolvida pelo servidor e entra no painel.
-  function startSession({ token, refreshToken, user }) {
+  async function startSession({ token, refreshToken, user }) {
     localStorage.setItem('@BusinessFlow:token', token);
     if (refreshToken) localStorage.setItem('@BusinessFlow:refreshToken', refreshToken);
     localStorage.setItem('@BusinessFlow:user', JSON.stringify(user));
     localStorage.removeItem('@BusinessFlow:companyId'); // não herdar a empresa de outra sessão
+    api.defaults.headers['x-company-id'] = undefined;
 
     api.defaults.headers.Authorization = `Bearer ${token}`;
+    // Sem a empresa carregada as telas pedem dados sem "x-company-id" e aparecem zeradas
+    // até recarregar a página (a leitura só acontecia na abertura da página).
+    await loadCompanies(user);
     setUser(user);
 
     // Redirecionamento suave
@@ -91,7 +97,7 @@ export function AuthProvider({ children }) {
   async function signIn({ email, password }) {
     try {
       const response = await api.post('/auth/login', { email, password });
-      startSession(response.data);
+      await startSession(response.data);
     } catch (error) {
       console.error("Erro no login:", error);
       throw error;
@@ -101,7 +107,7 @@ export function AuthProvider({ children }) {
   // Entrada na demonstração (sem senha), quando o servidor a ativa.
   async function signInDemo(profile) {
     const response = await api.post('/auth/demo-login', { profile }, { timeout: 25000 });
-    startSession(response.data);
+    await startSession(response.data);
   }
 
   function changeCompany(companyId) {

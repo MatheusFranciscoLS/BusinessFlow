@@ -45,7 +45,7 @@ Ele centraliza:
 - **Auditoria:** registro de quem fez o quê em cada módulo.
 - **Portal do cliente** e **API pública com chave** para integrações.
 
-Este projeto demonstra isolamento de dados entre empresas, autenticação com JWT e refresh token, validação de entradas e testes de API contra um PostgreSQL de verdade. A demonstração pública usa dados fictícios e é somente leitura.
+Este projeto demonstra isolamento de dados entre empresas, autenticação com JWT e refresh token, validação de entradas e testes de API contra um PostgreSQL de verdade. A demonstração pública usa dados fictícios e é somente leitura. Ela acompanha o calendário: na primeira entrada de um mês novo (ou se ainda não existir), o servidor recarrega os dados de exemplo com as datas do mês corrente, sem rotina agendada e sem manter o servidor acordado.
 
 ---
 

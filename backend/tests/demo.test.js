@@ -182,6 +182,58 @@ describe("a demonstração é somente leitura e isolada", () => {
   });
 });
 
+describe("a demonstração acompanha o mês corrente", () => {
+  const ref = () => {
+    const now = new Date();
+    return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+  };
+  const currentFees = (companyId) => prisma.transaction.count({ where: { companyId, feeReference: ref() } });
+  const demoCompanies = () => prisma.company.findMany({ where: { name: { contains: "DEMONSTRAÇÃO" } } });
+
+  it("carga defasada (de 3 meses atrás) é refeita na entrada, sem zeros no mês atual", async () => {
+    const old = new Date();
+    old.setUTCMonth(old.getUTCMonth() - 3);
+    await seedDemo(old);
+    const stale = (await demoCompanies())[0];
+    expect(await currentFees(stale.id)).toBe(0);
+
+    await asDemo("gestor");
+
+    const [fresh, ...others] = await demoCompanies();
+    expect(others).toHaveLength(0);
+    expect(fresh.id).not.toBe(stale.id);
+    expect(await currentFees(fresh.id)).toBeGreaterThan(0);
+    demoCompany = fresh;
+  });
+
+  it("carga em dia não é refeita a cada entrada", async () => {
+    await asDemo("gestor");
+    await asDemo("cliente");
+    expect((await demoCompanies()).map((c) => c.id)).toEqual([demoCompany.id]);
+  });
+
+  it("sem demo carregada, a primeira entrada carrega; entradas simultâneas não duplicam", async () => {
+    await removeDemo();
+    process.env.DEMO_MODE = "true";
+
+    const results = await Promise.all([demoLogin("gestor"), demoLogin("analista"), demoLogin("cliente")]);
+
+    expect(results.map((r) => r.status)).toEqual([200, 200, 200]);
+    const companies = await demoCompanies();
+    expect(companies).toHaveLength(1);
+    expect(await prisma.user.count({ where: { email: { endsWith: "@businessflow.demo" } } })).toBe(3);
+    demoCompany = companies[0];
+  });
+
+  it("não encosta nos dados reais ao recarregar", async () => {
+    await removeDemo();
+    await asDemo("gestor");
+    expect(await prisma.company.findUnique({ where: { id: real.company.id } })).not.toBeNull();
+    expect(await prisma.client.findUnique({ where: { id: real.client.id } })).not.toBeNull();
+    demoCompany = (await demoCompanies())[0];
+  });
+});
+
 describe("remover a demonstração", () => {
   it("apaga só a demo", async () => {
     const removed = await removeDemo();

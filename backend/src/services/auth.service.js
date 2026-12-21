@@ -6,6 +6,7 @@ import { z } from "zod";
 import { v4 as uuidv4 } from "uuid";
 import { sendPasswordResetEmail } from "./email.service.js";
 import { DEMO_PROFILES, isDemoEmail, isDemoEnabled } from "../utils/demo.js";
+import { ensureDemoCurrent } from "./demo.service.js";
 
 if (!process.env.JWT_SECRET) {
   throw new Error("ERRO CRÍTICO: JWT_SECRET não definido no .env");
@@ -140,6 +141,7 @@ export async function demoLogin(profile) {
   if (!email) {
     throw Object.assign(new Error("Perfil de demonstração inválido."), { status: 400 });
   }
+  await ensureDemoCurrent();
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) {
     throw Object.assign(new Error("A demonstração ainda não foi carregada."), { status: 404 });
