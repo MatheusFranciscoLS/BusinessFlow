@@ -136,7 +136,7 @@ describe("cliente envia comprovante de pagamento (BUG-002)", () => {
     expect(res.status).toBe(200);
     const saved = await prisma.transaction.findUnique({ where: { id: fee.id } });
     expect(saved.status).toBe("EM ANÁLISE");
-    expect(saved.fileUrl).toBeTruthy();
+    expect(saved.receiptUrl).toBeTruthy();
     expect(saved.amount).toBe(fee.amount);
   });
 
@@ -163,6 +163,9 @@ describe("cliente envia comprovante de pagamento (BUG-002)", () => {
 
     expect((await send(portal, fee.id)).status).toBe(200);
     expect(await prisma.storedFile.count({ where: { id: stored.id } })).toBe(1);
+    const saved = await prisma.transaction.findUnique({ where: { id: fee.id } });
+    expect(saved.fileUrl).toBe(fee.fileUrl);
+    expect(saved.receiptUrl).toBeTruthy();
   });
 
   it("o gestor não usa a rota do portal", async () => {

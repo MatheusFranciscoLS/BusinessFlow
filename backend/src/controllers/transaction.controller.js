@@ -4,7 +4,7 @@ import prisma from "../config/prisma.js";
 import { registerLog } from "../services/audit.service.js";
 import { parseMoney } from "../utils/money.js";
 import { buildPixPayload } from "../utils/pix.js";
-import { isIncome } from "../utils/transactionType.js";
+import { normalizeType, STATUSES, isIncome } from "../utils/transactionType.js";
 
 
 const DEFAULT_PAGE_SIZE = 50;
@@ -25,13 +25,15 @@ export async function create(req, res) {
       title,
       amount,
       category,
-      type,
       date,
-      status,
       paymentMethod,
       clientId,
       installments,
     } = req.body;
+    const type = normalizeType(req.body.type);
+    const status = req.body.status || undefined;
+    if (!type) return res.status(400).json({ error: "Tipo inválido: use entrada ou saida." });
+    if (status && !STATUSES.includes(status)) return res.status(400).json({ error: "Status inválido." });
     const companyId = req.companyId;
 
     const numInstallments = parseInt(installments) || 1;
@@ -200,12 +202,14 @@ export async function update(req, res) {
       title,
       amount,
       category,
-      type,
       date,
-      status,
       paymentMethod,
       clientId,
     } = req.body;
+    const type = req.body.type ? normalizeType(req.body.type) : undefined;
+    const status = req.body.status || undefined;
+    if (type === null) return res.status(400).json({ error: "Tipo inválido: use entrada ou saida." });
+    if (status && !STATUSES.includes(status)) return res.status(400).json({ error: "Status inválido." });
 
     const transaction = await prisma.transaction.update({
       where: { id: transactionId },
@@ -260,6 +264,7 @@ export async function remove(req, res) {
       where: { id: transactionId },
     });
     await deleteStoredFile(existingTx.fileUrl);
+    await deleteStoredFile(existingTx.receiptUrl);
 
     // 🔥 4. ESPIÃO: A ação mais perigosa do sistema está agora totalmente blindada!
     registerLog(
@@ -315,9 +320,9 @@ export async function pix(req, res) {
 export async function downloadFile(req, res) {
   try {
     const data = await findVisibleTransaction(req);
-    if (!data || !data.fileUrl)
-      return res.status(404).json({ error: "Anexo não encontrado." });
-    return await sendStoredFile(res, data.fileUrl, req.companyId);
+    const url = req.query.kind === "receipt" ? data?.receiptUrl : data?.fileUrl;
+    if (!url) return res.status(404).json({ error: "Anexo não encontrado." });
+    return await sendStoredFile(res, url, req.companyId);
   } catch (err) {
     return res.status(400).json({ error: err.message });
   }

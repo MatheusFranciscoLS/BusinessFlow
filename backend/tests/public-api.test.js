@@ -12,7 +12,7 @@ beforeAll(async () => {
     data: { document: "123.456.789-00", phone: "19999990000", monthlyFee: 500 },
   });
   await prisma.client.create({
-    data: { fullName: "Cliente inativo de A", status: "INATIVO", companyId: a.company.id },
+    data: { fullName: "Cliente inativo de A", status: "SUSPENSO", companyId: a.company.id },
   });
   await prisma.apiKey.create({ data: { name: "Integração A", key: "bf_live_chave_a", companyId: a.company.id } });
   await prisma.apiKey.create({ data: { name: "Antiga", key: "bf_live_revogada", companyId: a.company.id, isActive: false } });

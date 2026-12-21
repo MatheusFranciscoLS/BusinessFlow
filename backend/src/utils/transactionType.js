@@ -1,3 +1,7 @@
-// "entrada" é o que o escritório tem a receber. O banco guarda texto livre e já houve
-// "entrada", "ENTRADA" e "income": esta é a única forma de perguntar. (Vira enum na etapa do banco.)
-export const isIncome = (type) => ["entrada", "income"].includes(String(type).toLowerCase());
+// Os únicos valores que o banco aceita (mesma lista da restrição criada na migração).
+export const STATUSES = ["PAGO", "PENDENTE", "ATRASADO", "EM ANÁLISE"];
+const TYPES = { entrada: "entrada", income: "entrada", receita: "entrada", saida: "saida", outcome: "saida", expense: "saida", despesa: "saida" };
+
+// "ENTRADA", "income"... viram "entrada". Devolve null se não for um tipo conhecido.
+export const normalizeType = (type) => TYPES[String(type).toLowerCase()] ?? null;
+export const isIncome = (type) => normalizeType(type) === "entrada";
