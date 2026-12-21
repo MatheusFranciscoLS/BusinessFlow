@@ -120,7 +120,7 @@ export default function Home() {
               <div style={{ display: 'flex', alignItems: 'baseline', padding: '9px 0 2px', fontWeight: 700, fontSize: 17 }}><dt>Resultado</dt><span aria-hidden="true" style={{ flex: 1, borderBottom: '2px dotted #cbd5e1', margin: '0 8px' }} /><dd style={{ margin: 0, borderBottom: '4px double #0f172a', paddingBottom: 1, color: overview.closing.result < 0 ? '#b91c1c' : '#0f172a' }}><Money>{formatCurrency(overview.closing.result)}</Money></dd></div>
             </dl>
           )}
-          <Link to="/app/servicos" style={{ display: 'inline-block', marginTop: 14, fontWeight: 600, fontSize: 14 }}>Ver DRE completo</Link>
+          <Link to="/app/dre" style={{ display: 'inline-block', marginTop: 14, fontWeight: 600, fontSize: 14 }}>Ver DRE completo</Link>
         </Card>
       </Row>
 
