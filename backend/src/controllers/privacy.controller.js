@@ -99,7 +99,7 @@ export async function revokeOwnAccess(req, res) {
     await prisma.user.delete({ where: { id: user.id } });
 
     if (user.companyAccessId) {
-      registerLog(user.companyAccessId, { name: user.name, role: "CLIENT" }, "DELETE", "PRIVACIDADE", "Revogou o próprio acesso ao portal (LGPD)");
+      await registerLog(user.companyAccessId, { name: user.name, role: "CLIENT" }, "DELETE", "PRIVACIDADE", "Revogou o próprio acesso ao portal (LGPD)");
     }
     return res.json({ message: "Seu acesso ao portal foi apagado." });
   } catch (err) {

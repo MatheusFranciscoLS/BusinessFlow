@@ -10,7 +10,7 @@ export async function generate(req, res) {
     const { month, year } = req.body;
     const result = await obligations.generateObligations(req.companyId, month, year);
 
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "CREATE",

@@ -29,25 +29,25 @@ router.get("/", handle(async (req, res) => res.json(await requests.list(req.comp
 
 router.post("/", handle(async (req, res) => {
   const { request, client } = await requests.create(req.companyId, req.body);
-  registerLog(req.companyId, req.actor, "CREATE", "DOCUMENTOS", `Pediu ${request.items.length} documento(s) de ${request.reference} a ${client.fullName}`);
+  await registerLog(req.companyId, req.actor, "CREATE", "DOCUMENTOS", `Pediu ${request.items.length} documento(s) de ${request.reference} a ${client.fullName}`);
   return res.status(201).json(request);
 }));
 
 router.post("/:id/items", handle(async (req, res) => {
   const request = await requests.addItems(req.companyId, req.params.id, req.body?.items);
-  registerLog(req.companyId, req.actor, "UPDATE", "DOCUMENTOS", `Acrescentou itens ao pedido de documentos de ${request.reference}`);
+  await registerLog(req.companyId, req.actor, "UPDATE", "DOCUMENTOS", `Acrescentou itens ao pedido de documentos de ${request.reference}`);
   return res.status(201).json({ ok: true });
 }));
 
 router.patch("/items/:itemId", handle(async (req, res) => {
   const item = await requests.setItemStatus(req.companyId, req.params.itemId, req.body?.status);
-  registerLog(req.companyId, req.actor, "UPDATE", "DOCUMENTOS", `Marcou "${item.label}" (${item.request.client.fullName}, ${item.request.reference}) como ${item.status}`);
+  await registerLog(req.companyId, req.actor, "UPDATE", "DOCUMENTOS", `Marcou "${item.label}" (${item.request.client.fullName}, ${item.request.reference}) como ${item.status}`);
   return res.json(item);
 }));
 
 router.delete("/:id", requireSocio, handle(async (req, res) => {
   const request = await requests.remove(req.companyId, req.params.id);
-  registerLog(req.companyId, req.actor, "DELETE", "DOCUMENTOS", `Apagou o pedido de documentos de ${request.reference} de ${request.client.fullName}`);
+  await registerLog(req.companyId, req.actor, "DELETE", "DOCUMENTOS", `Apagou o pedido de documentos de ${request.reference} de ${request.client.fullName}`);
   return res.status(204).send();
 }));
 

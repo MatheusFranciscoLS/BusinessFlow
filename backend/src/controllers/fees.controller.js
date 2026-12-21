@@ -6,7 +6,7 @@ export async function generate(req, res) {
     const { month, year, dueDay } = req.body;
     const result = await fees.generateMonthlyFees(req.companyId, month, year, dueDay);
 
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "CREATE",

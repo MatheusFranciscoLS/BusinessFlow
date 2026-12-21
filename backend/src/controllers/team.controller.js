@@ -61,7 +61,7 @@ export async function add(req, res) {
       select: { id: true, name: true, email: true },
     });
 
-    registerLog(req.companyId, req.actor, "CREATE", "EQUIPE", `Adicionou ${name} à equipe como ${role}`);
+    await registerLog(req.companyId, req.actor, "CREATE", "EQUIPE", `Adicionou ${name} à equipe como ${role}`);
     return res.status(201).json({ ...user, role });
   } catch (err) {
     return res.status(400).json({ error: "Não foi possível adicionar a pessoa." });
@@ -82,7 +82,7 @@ export async function changeRole(req, res) {
     });
     if (result.count === 0) return res.status(404).json({ error: "Pessoa não encontrada na equipe." });
 
-    registerLog(req.companyId, req.actor, "UPDATE", "EQUIPE", `Mudou um perfil da equipe para ${role}`);
+    await registerLog(req.companyId, req.actor, "UPDATE", "EQUIPE", `Mudou um perfil da equipe para ${role}`);
     return res.json({ userId: req.params.userId, role });
   } catch (err) {
     return res.status(400).json({ error: "Não foi possível mudar o perfil." });
@@ -110,7 +110,7 @@ export async function remove(req, res) {
       await prisma.user.delete({ where: { id: req.params.userId } });
     }
 
-    registerLog(req.companyId, req.actor, "DELETE", "EQUIPE", `Removeu ${member.user.name} da equipe`);
+    await registerLog(req.companyId, req.actor, "DELETE", "EQUIPE", `Removeu ${member.user.name} da equipe`);
     return res.json({ message: "Pessoa removida da equipe." });
   } catch (err) {
     return res.status(400).json({ error: "Não foi possível remover a pessoa." });

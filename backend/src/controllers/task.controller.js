@@ -1,57 +1,14 @@
 import prisma from "../config/prisma.js";
+import * as taskService from "../services/task.service.js";
+import { clientBelongsTo } from "../services/client.service.js";
 
 export const createTask = async (req, res) => {
   try {
-    const {
-      title,
-      description,
-      status,
-      priority,
-      dueDate,
-      clientId,
-      installments = 1,
-    } = req.body;
-    if (!title || !dueDate)
-      return res
-        .status(400)
-        .json({ error: "Preencha o título e o prazo limite." });
+    const { clientId } = req.body;
+    if (clientId && !(await clientBelongsTo(req.companyId, clientId)))
+      return res.status(400).json({ error: "Cliente não encontrado nesta empresa." });
 
-    if (clientId) {
-      const owner = await prisma.client.findFirst({
-        where: { id: clientId, companyId: req.companyId },
-        select: { id: true },
-      });
-      if (!owner)
-        return res.status(400).json({ error: "Cliente não encontrado nesta empresa." });
-    }
-
-    const baseDate = new Date(dueDate);
-    const tasks = [];
-    const numInstallments = parseInt(installments) || 1;
-
-    for (let i = 0; i < numInstallments; i++) {
-      const currentDate = new Date(baseDate);
-      currentDate.setMonth(currentDate.getMonth() + i);
-
-      let taskTitle = title;
-      if (numInstallments > 1) {
-        taskTitle = `${title} (Mês ${i + 1}/${numInstallments})`;
-      }
-
-      const t = await prisma.task.create({
-        data: {
-          title: taskTitle,
-          description,
-          status: i === 0 ? status || "A_FAZER" : "A_FAZER",
-          priority,
-          dueDate: currentDate,
-          clientId: clientId || null,
-          companyId: req.companyId,
-        },
-      });
-      tasks.push(t);
-    }
-    return res.status(201).json(tasks[0]);
+    return res.status(201).json(await taskService.createSeries(req.companyId, req.body));
   } catch (err) {
     return res.status(500).json({ error: "Erro ao criar a tarefa." });
   }
@@ -70,22 +27,7 @@ export const getTasks = async (req, res) => {
       where.clientId = clientRecord.id;
     }
 
-    // Sem "limit" devolve todas (até o teto): o quadro Kanban precisa de todas as tarefas.
-    const take = limit
-      ? Math.min(Math.max(parseInt(limit) || 50, 1), 5000)
-      : 5000;
-    const skip = (Math.max(parseInt(page) || 1, 1) - 1) * take;
-
-    const [tasks, total] = await Promise.all([
-      prisma.task.findMany({
-        where,
-        include: { client: { select: { fullName: true } } },
-        orderBy: { dueDate: "asc" },
-        skip,
-        take,
-      }),
-      prisma.task.count({ where }),
-    ]);
+    const { tasks, total, take } = await taskService.list(where, page, limit);
 
     res.set("X-Total-Count", total);
     res.set("X-Total-Pages", Math.ceil(total / take));
@@ -174,48 +116,8 @@ export const deleteTask = async (req, res) => {
 
 export const autoScan = async (req, res) => {
   try {
-    const today = new Date();
-    const nextMonth = new Date();
-    nextMonth.setDate(today.getDate() + 30);
-
-    const clients = await prisma.client.findMany({
-      where: { companyId: req.companyId, certificateExpiry: { not: null } },
-    });
-    let newTasksCount = 0;
-
-    for (const client of clients) {
-      const expiryDate = new Date(client.certificateExpiry);
-      if (expiryDate <= nextMonth) {
-        const taskTitle = `⚠️ Renovar e-CNPJ: ${client.fullName}`;
-        const taskExists = await prisma.task.findFirst({
-          where: {
-            companyId: req.companyId,
-            clientId: client.id,
-            title: taskTitle,
-            status: { not: "CONCLUIDO" },
-          },
-        });
-
-        if (!taskExists) {
-          await prisma.task.create({
-            data: {
-              title: taskTitle,
-              description: `Vence no dia ${expiryDate.toLocaleDateString("pt-BR")}.`,
-              status: "A_FAZER",
-              priority: "URGENTE",
-              dueDate: expiryDate,
-              clientId: client.id,
-              companyId: req.companyId,
-            },
-          });
-          newTasksCount++;
-        }
-      }
-    }
-    return res.json({
-      message: "Varredura concluída",
-      newTasksGenerated: newTasksCount,
-    });
+    const newTasksGenerated = await taskService.scanCertificates(req.companyId);
+    return res.json({ message: "Varredura concluída", newTasksGenerated });
   } catch (err) {
     return res.status(500).json({ error: "Erro na automação." });
   }

@@ -44,7 +44,7 @@ export async function sendReceipt(req, res) {
     });
     await deleteStoredFile(transaction.receiptUrl); // reenvio troca o comprovante anterior
 
-    registerLog(req.companyId, req.actor, "UPDATE", "FINANCEIRO", `Cliente enviou o comprovante de: ${transaction.title}`);
+    await registerLog(req.companyId, req.actor, "UPDATE", "FINANCEIRO", `Cliente enviou o comprovante de: ${transaction.title}`);
     return res.json(updated);
   } catch (err) {
     return res.status(500).json({ error: "Erro ao enviar o comprovante." });
@@ -93,7 +93,7 @@ export async function uploadDocument(req, res) {
       return created;
     });
 
-    registerLog(req.companyId, req.actor, "CREATE", "DOCUMENTOS", `Enviou um documento pelo portal: ${document.name}`);
+    await registerLog(req.companyId, req.actor, "CREATE", "DOCUMENTOS", `Enviou um documento pelo portal: ${document.name}`);
     return res.status(201).json(document);
   } catch (err) {
     return res.status(400).json({ error: err.message });

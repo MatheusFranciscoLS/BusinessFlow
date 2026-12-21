@@ -30,7 +30,7 @@ export async function create(req, res) {
     );
 
     // 🔥 2. ESPIÃO: Alarme disparado no Upload!
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "CREATE",
@@ -94,7 +94,7 @@ export async function remove(req, res) {
     await deleteStoredFile(existingDoc.fileUrl);
 
     // 🔥 3. ESPIÃO: Alarme disparado na exclusão do ficheiro!
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "DELETE",
@@ -161,7 +161,7 @@ export async function sign(req, res) {
     );
 
     // 🕵️ ESPIÃO: Grava na Caixa Preta que o documento tem valor legal agora
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "UPDATE",

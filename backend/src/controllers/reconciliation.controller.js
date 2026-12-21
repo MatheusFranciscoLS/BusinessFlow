@@ -21,7 +21,7 @@ export async function confirm(req, res) {
       allowDifference: allowDifference === true,
     });
 
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "UPDATE",
@@ -38,7 +38,7 @@ export async function createFromBank(req, res) {
   try {
     const transaction = await reconciliation.createFromBank(req.companyId, req.body);
 
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "CREATE",
@@ -55,7 +55,7 @@ export async function undo(req, res) {
   try {
     const result = await reconciliation.undo(req.companyId, req.body.transactionId);
 
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "UPDATE",
