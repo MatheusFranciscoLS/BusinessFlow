@@ -77,9 +77,11 @@ export async function removeDemo() {
   return ids.length;
 }
 
-// Muda esta data quando o conteúdo da demo mudar (novos dados de exemplo): demos carregadas
-// antes dela são recarregadas no próximo "entrar na demonstração".
-const DEMO_REVISION = new Date("2026-12-21T00:00:00Z");
+// Versão do conteúdo da demo. Aumente quando mudar os dados de exemplo: demos carregadas com
+// outra versão são recarregadas na próxima entrada. A versão fica nos dois últimos dígitos do
+// CNPJ fictício da empresa (sem mudar o banco, e sem depender de relógio).
+const DEMO_REVISION = 1;
+const DEMO_DOCUMENT = `00.000.000/0001-${String(DEMO_REVISION).padStart(2, "0")}`;
 
 let reloading = null;
 
@@ -90,12 +92,12 @@ let reloading = null;
 export async function ensureDemoCurrent(now = new Date()) {
   const company = await prisma.company.findFirst({
     where: { name: COMPANY_NAME, user: { email: { equals: DEMO_PROFILES.gestor, mode: "insensitive" } } },
-    select: { id: true, createdAt: true },
+    select: { id: true, document: true },
   });
   const ref = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}`;
   const current =
     company &&
-    company.createdAt >= DEMO_REVISION &&
+    company.document === DEMO_DOCUMENT &&
     (await prisma.transaction.count({ where: { companyId: company.id, feeReference: ref } })) > 0;
   if (current) return false;
 
@@ -120,7 +122,7 @@ export async function seedDemo(now = new Date()) {
   const analyst = await prisma.user.create({
     data: { name: "Bruno Lima (demo)", email: DEMO_PROFILES.analista, password: await randomPassword(), role: "ADMIN" },
   });
-  const company = await prisma.company.create({ data: { name: COMPANY_NAME, document: "00.000.000/0001-00", userId: owner.id } });
+  const company = await prisma.company.create({ data: { name: COMPANY_NAME, document: DEMO_DOCUMENT, userId: owner.id } });
   await prisma.companyMember.create({ data: { userId: analyst.id, companyId: company.id, role: "ANALISTA" } });
 
   // ----- clientes -----
@@ -165,14 +167,17 @@ export async function seedDemo(now = new Date()) {
     for (const [i, c] of CLIENTS.entries()) {
       if (c.status === "SUSPENSO") continue;
       const lateClient = c.status === "INADIMPLENTE" && back <= 2;
+      // No mês atual quase todos já pagaram; dois ainda vão pagar nos próximos dias.
+      const dueSoon = isCurrent && (i === 0 || i === 2);
+      const open = lateClient || dueSoon || (isCurrent && now.getUTCDate() < 10);
       transactions.push({
         title: `Honorários ${pad(m)}/${y} - ${c.name}`,
         amount: c.fee,
         type: "entrada",
         category: "Honorários",
-        date: noon(y, m, 10),
-        status: isCurrent || lateClient ? "PENDENTE" : "PAGO",
-        paymentMethod: isCurrent || lateClient ? null : i % 3 === 0 ? "Boleto" : "PIX",
+        date: dueSoon ? new Date(now.getTime() + 5 * 86400000) : noon(y, m, 10),
+        status: open ? "PENDENTE" : "PAGO",
+        paymentMethod: open ? null : i % 3 === 0 ? "Boleto" : "PIX",
         feeReference: `${y}-${pad(m)}`,
         clientId: clients[i].id,
         companyId: company.id,
@@ -275,7 +280,14 @@ export async function seedDemo(now = new Date()) {
   }
 
   // ----- tarefas: obrigações do mês (calendário) + algumas manuais -----
+  // Obrigações que vencem neste mês (a maioria já entregue) e as do mês que vem (em aberto).
   const obligations = await generateObligations(company.id, month, year);
+  await prisma.task.updateMany({
+    where: { companyId: company.id, obligationKey: { endsWith: `:${year}-${pad(month)}` }, clientId: { notIn: [clients[2].id, clients[8].id] } },
+    data: { status: "CONCLUIDO" },
+  });
+  const next = month === 12 ? { y: year + 1, m: 1 } : { y: year, m: month + 1 };
+  const nextObligations = await generateObligations(company.id, next.m, next.y);
   await prisma.task.createMany({
     data: [
       { title: "Conferir extrato bancário - Mercadinho Bom Preço", status: "A_FAZER", priority: "NORMAL", dueDate: noon(year, month, Math.min(now.getUTCDate() + 3, 28)), clientId: clients[3].id },
@@ -307,7 +319,7 @@ export async function seedDemo(now = new Date()) {
     transactions: transactions.length,
     documents: docs.length,
     tickets: tickets.length,
-    obligationTasks: obligations.created,
+    obligationTasks: obligations.created + nextObligations.created,
     logins: Object.values(DEMO_PROFILES),
   };
 }

@@ -206,6 +206,18 @@ describe("a demonstração acompanha o mês corrente", () => {
     demoCompany = fresh;
   });
 
+  it("carga de uma versão antiga do conteúdo da demo também é refeita", async () => {
+    const old = (await demoCompanies())[0];
+    await prisma.company.update({ where: { id: old.id }, data: { document: "00.000.000/0001-00" } });
+
+    await asDemo("gestor");
+
+    const [fresh, ...others] = await demoCompanies();
+    expect(others).toHaveLength(0);
+    expect(fresh.id).not.toBe(old.id);
+    demoCompany = fresh;
+  });
+
   it("carga em dia não é refeita a cada entrada", async () => {
     await asDemo("gestor");
     await asDemo("cliente");
