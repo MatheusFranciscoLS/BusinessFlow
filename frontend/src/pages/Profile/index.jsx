@@ -35,6 +35,7 @@ export default function Profile() {
   const [companyName, setCompanyName] = useState('');
   const [companyDocument, setCompanyDocument] = useState('');
   const [companyPixKey, setCompanyPixKey] = useState('');
+  const [companyReminders, setCompanyReminders] = useState(false);
 
   // -- ESTADOS DE ACESSOS (RBAC / PORTAL DO CLIENTE) --
   const [activeCompanyForAccess, setActiveCompanyForAccess] = useState(null);
@@ -114,6 +115,7 @@ export default function Profile() {
     setCompanyName('');
     setCompanyDocument('');
     setCompanyPixKey('');
+    setCompanyReminders(false);
     setIsCompanyModalOpen(true);
   }
 
@@ -122,6 +124,7 @@ export default function Profile() {
     setCompanyName(company.name);
     setCompanyDocument(company.document || '');
     setCompanyPixKey(company.pixKey || '');
+    setCompanyReminders(!!company.billingReminders);
     setIsCompanyModalOpen(true);
   }
 
@@ -142,7 +145,7 @@ export default function Profile() {
     e.preventDefault();
     const tId = toast.loading('A guardar dados da empresa...');
     try {
-      const payload = { name: companyName, document: companyDocument, pixKey: companyPixKey };
+      const payload = { name: companyName, document: companyDocument, pixKey: companyPixKey, billingReminders: companyReminders };
       if (editingCompanyId) {
         await api.put(`/companies/${editingCompanyId}`, payload);
       } else {
@@ -466,6 +469,14 @@ export default function Profile() {
                     autoComplete="off"
                   />
                 </FormGroup>
+                {editingCompanyId && (
+                  <FormGroup>
+                    <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+                      <input type="checkbox" style={{ width: 'auto', marginTop: 3 }} checked={companyReminders} onChange={e => setCompanyReminders(e.target.checked)} />
+                      Avisar o cliente por e-mail 3 dias antes e 3 dias depois do vencimento
+                    </label>
+                  </FormGroup>
+                )}
               </FormGrid>
               <ModalActions style={{ marginTop: 32 }}>
                 <button type="button" className="cancel" onClick={() => setIsCompanyModalOpen(false)}>Cancelar</button>

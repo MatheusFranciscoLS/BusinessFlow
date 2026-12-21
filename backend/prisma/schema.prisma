@@ -83,6 +83,8 @@ model Company {
   document     String?       
   // Chave Pix do escritório para receber honorários (BR Code estático, sem integração com banco).
   pixKey       String?
+  // Aviso de cobrança por e-mail ao cliente: desligado até o escritório ligar.
+  billingReminders Boolean @default(false)
   userId       String        
   user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   
@@ -171,6 +173,10 @@ model Transaction {
 
   // Honorário mensal gerado automaticamente: mês de referência ("2026-10"), para não gerar duas vezes.
   feeReference  String?
+
+  // Quando o aviso por e-mail saiu (antes e depois do vencimento).
+  reminderBeforeAt DateTime?
+  reminderAfterAt  DateTime?
 
   clientId      String?
   client        Client?  @relation(fields: [clientId], references: [id], onDelete: Cascade)
