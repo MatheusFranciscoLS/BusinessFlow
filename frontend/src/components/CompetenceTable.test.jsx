@@ -1,9 +1,9 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { render, screen } from '@testing-library/react';
 import CompetenceTable, { competenceSummaryText } from './CompetenceTable';
 
 // react-router-dom 7 usa "exports", que o Jest do react-scripts 5 não resolve: simulamos só o Link.
-jest.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
+vi.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
 
 const columns = [
   { key: 'fechamento', label: 'Fechamento' },

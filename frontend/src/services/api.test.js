@@ -1,8 +1,5 @@
 import api from './api';
 
-// O Jest do CRA não lê o pacote ESM do axios.
-jest.mock('axios', () => jest.requireActual('axios/dist/node/axios.cjs'));
-
 const prepare = (url) => api.interceptors.request.handlers[0].fulfilled({ url, baseURL: 'http://outro/api', headers: {} });
 
 test('só as rotas de sessão levam o cookie', () => {

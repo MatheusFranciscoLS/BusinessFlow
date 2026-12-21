@@ -1,13 +1,13 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import DocumentRequests from './index';
 import api from '../../services/api';
 
-jest.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
-jest.mock('../../services/api', () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn(), patch: jest.fn() }, openProtectedFile: jest.fn() }));
-jest.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ selectedCompany: { id: 'c1' } }) }));
-jest.mock('react-hot-toast', () => ({ __esModule: true, default: { success: jest.fn(), error: jest.fn() } }));
+vi.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
+vi.mock('../../services/api', () => ({ __esModule: true, default: { get: vi.fn(), post: vi.fn(), patch: vi.fn() }, openProtectedFile: vi.fn() }));
+vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => ({ selectedCompany: { id: 'c1' } }) }));
+vi.mock('react-hot-toast', () => ({ __esModule: true, default: { success: vi.fn(), error: vi.fn() } }));
 
 const item = (id, label, status) => ({ id, label, status, receivedAt: null, document: null });
 const data = {
@@ -22,7 +22,7 @@ const data = {
 const renderIt = () => render(<SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}><DocumentRequests /></SWRConfig>);
 
 beforeEach(() => { api.get.mockResolvedValue({ data }); api.patch.mockResolvedValue({ data: {} }); });
-afterEach(() => jest.clearAllMocks());
+afterEach(() => vi.clearAllMocks());
 
 test('mostra quem ainda não enviou, com o estado de cada pedido', async () => {
   renderIt();

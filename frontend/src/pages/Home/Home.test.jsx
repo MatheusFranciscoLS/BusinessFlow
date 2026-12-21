@@ -1,13 +1,13 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { render, screen } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import Home from './index';
 import api from '../../services/api';
 
-jest.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a>, useNavigate: () => () => {} }), { virtual: true });
-jest.mock('../../services/api', () => ({ __esModule: true, default: { get: jest.fn() } }));
+vi.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a>, useNavigate: () => () => {} }), { virtual: true });
+vi.mock('../../services/api', () => ({ __esModule: true, default: { get: vi.fn() } }));
 let mockAuth;
-jest.mock('../../contexts/AuthContext', () => ({ useAuth: () => mockAuth }));
+vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => mockAuth }));
 
 const overview = {
   month: '2026-12',
@@ -31,7 +31,7 @@ beforeEach(() => {
   mockAuth = { user: { name: 'Ana Souza (demo)' }, selectedCompany: { id: 'c1' } };
   api.get.mockImplementation((url) => Promise.resolve({ data: url.startsWith('/home/overview') ? overview : competence }));
 });
-afterEach(() => jest.clearAllMocks());
+afterEach(() => vi.clearAllMocks());
 
 test('mostra os números do mês, o que fazer hoje e o fechamento', async () => {
   renderHome();
