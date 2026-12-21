@@ -77,6 +77,35 @@ export async function removeDemo() {
   return ids.length;
 }
 
+// Muda esta data quando o conteúdo da demo mudar (novos dados de exemplo): demos carregadas
+// antes dela são recarregadas no próximo "entrar na demonstração".
+const DEMO_REVISION = new Date("2026-12-21T00:00:00Z");
+
+let reloading = null;
+
+// A demo tem datas relativas ao dia em que foi carregada. Sem isto, no mês seguinte o Financeiro
+// e o DRE apareciam zerados. Recarrega se faltar o honorário do mês corrente (ou se for de uma
+// versão antiga) e deixa os dados acompanharem o calendário sem cron nem servidor acordado.
+// Chamadas simultâneas esperam a mesma carga (um processo só, como no Render gratuito).
+export async function ensureDemoCurrent(now = new Date()) {
+  const company = await prisma.company.findFirst({
+    where: { name: COMPANY_NAME, user: { email: { equals: DEMO_PROFILES.gestor, mode: "insensitive" } } },
+    select: { id: true, createdAt: true },
+  });
+  const ref = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}`;
+  const current =
+    company &&
+    company.createdAt >= DEMO_REVISION &&
+    (await prisma.transaction.count({ where: { companyId: company.id, feeReference: ref } })) > 0;
+  if (current) return false;
+
+  reloading ??= seedDemo(now).finally(() => {
+    reloading = null;
+  });
+  await reloading;
+  return true;
+}
+
 export async function seedDemo(now = new Date()) {
   await removeDemo();
 
