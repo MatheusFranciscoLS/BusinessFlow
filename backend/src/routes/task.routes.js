@@ -7,6 +7,8 @@ import { requireManager } from "../middlewares/roles.js";
 // Importamos a inteligência do Controller
 import * as TaskController from "../controllers/task.controller.js";
 
+import { validate, taskCreate, taskUpdate } from "../validation/schemas.js";
+
 const router = Router();
 
 router.use(authMiddleware);
@@ -32,8 +34,8 @@ router.use(async (req, res, next) => {
 // Cliente do portal só consulta; criar, alterar e apagar tarefas é do gestor.
 router.get("/", TaskController.getTasks);
 router.get("/alerts", TaskController.getAlerts);
-router.post("/", requireManager, TaskController.createTask);
-router.put("/:id", requireManager, TaskController.updateTask);
+router.post("/", requireManager, validate(taskCreate), TaskController.createTask);
+router.put("/:id", requireManager, validate(taskUpdate), TaskController.updateTask);
 router.delete("/:id", requireManager, TaskController.deleteTask);
 router.post("/auto-scan", requireManager, TaskController.autoScan);
 

@@ -8,7 +8,7 @@ export async function create(req, res) {
     const data = await clientService.createClient(req.companyId, req.body);
 
     // 🔥 2. ESPIÃO: Regista a criação de um novo cliente
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "CREATE",
@@ -52,7 +52,7 @@ export async function update(req, res) {
     );
 
     // 🔥 3. ESPIÃO: Regista a alteração de dados (ex: alteração de honorários)
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "UPDATE",
@@ -78,7 +78,7 @@ export async function remove(req, res) {
     await clientService.deleteClient(req.companyId, req.params.id);
 
     // 🔥 4. ESPIÃO: Alarme máximo! Um cliente e todo o seu histórico foram apagados.
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "DELETE",

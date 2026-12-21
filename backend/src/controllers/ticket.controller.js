@@ -1,6 +1,7 @@
 import * as ticketService from "../services/ticket.service.js";
 import { registerLog } from "../services/audit.service.js"; // 🔥 1. A Caixa Preta
 import prisma from "../config/prisma.js";
+import { clientBelongsTo } from "../services/client.service.js";
 
 const senderRole = (req) => (req.portal ? "CLIENT" : "ADMIN");
 
@@ -32,11 +33,7 @@ export async function create(req, res) {
     if (!clientId)
       return res.status(403).json({ error: "Cliente não vinculado a esta empresa." });
 
-    const owner = await prisma.client.findFirst({
-      where: { id: clientId, companyId: req.companyId },
-      select: { id: true },
-    });
-    if (!owner)
+    if (!(await clientBelongsTo(req.companyId, clientId)))
       return res.status(400).json({ error: "Cliente não encontrado nesta empresa." });
 
     const ticket = await ticketService.createTicket({
@@ -47,7 +44,7 @@ export async function create(req, res) {
     });
 
     // 🔥 2. ESPIÃO: Abertura de chamado
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "CREATE",
@@ -64,15 +61,17 @@ export async function create(req, res) {
 export async function getAll(req, res) {
   try {
     // 1. Pegamos a página e o limite da URL
-    const { role, userEmail, page = 1, limit = 50 } = req.query;
+    const { role, userEmail, page = 1 } = req.query;
+    // Teto: cada chamado vem com todas as mensagens.
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 50, 1), 200);
 
     // 2. Passamos tudo para o Service (que vai fazer o trabalho sujo)
     const { tickets, total } = await ticketService.getTickets(
       req.companyId,
       role,
       userEmail,
-      Number(page),
-      Number(limit),
+      Math.max(parseInt(page) || 1, 1),
+      limit,
     );
 
     // 3. Colocamos o total de itens escondido no Cabeçalho (Headers)
@@ -103,7 +102,7 @@ export async function addMessage(req, res) {
     });
 
     // 🔥 3. ESPIÃO: Resposta no chamado
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "UPDATE",
@@ -140,7 +139,7 @@ export async function updateStatus(req, res) {
     );
 
     // 🔥 4. ESPIÃO: Mudança de Status (Ex: Fechou o chamado)
-    registerLog(
+    await registerLog(
       req.companyId,
       req.actor,
       "UPDATE",

@@ -54,3 +54,9 @@ export async function deleteClient(companyId, id) {
   if (!client) throw new Error("Cliente não encontrado.");
   return prisma.client.delete({ where: { id } });
 }
+
+// O cliente informado precisa ser desta empresa: sem isso, um registro poderia
+// apontar para o cliente de outra empresa e mostrar o nome dele.
+export async function clientBelongsTo(companyId, clientId) {
+  return Boolean(await prisma.client.findFirst({ where: { id: String(clientId), companyId }, select: { id: true } }));
+}

@@ -1,5 +1,6 @@
 import { saveUploadedFile, deleteStoredFile, sendStoredFile } from "../services/file.service.js";
-import { addMonths } from "date-fns";
+import { createInstallments } from "../services/transaction.service.js";
+import { clientBelongsTo } from "../services/client.service.js";
 import prisma from "../config/prisma.js";
 import { registerLog } from "../services/audit.service.js";
 import { parseMoney } from "../utils/money.js";
@@ -10,13 +11,6 @@ import { normalizeType, STATUSES, isIncome } from "../utils/transactionType.js";
 const DEFAULT_PAGE_SIZE = 50;
 const MAX_PAGE_SIZE = 5000;
 
-// O cliente informado precisa ser desta empresa: sem isso, um lançamento poderia
-// apontar para o cliente de outra empresa e mostrar o nome dele na lista.
-async function clientOutsideCompany(companyId, clientId) {
-  if (!clientId) return false;
-  const client = await prisma.client.findFirst({ where: { id: String(clientId), companyId }, select: { id: true } });
-  return !client;
-}
 const CLIENT_NOT_FOUND = { error: "Cliente não encontrado nesta empresa." };
 
 export async function create(req, res) {
@@ -42,7 +36,7 @@ export async function create(req, res) {
     if (parsedAmount === null)
       return res.status(400).json({ error: "Valor inválido." });
 
-    if (await clientOutsideCompany(companyId, clientId)) return res.status(400).json(CLIENT_NOT_FOUND);
+    if (clientId && !(await clientBelongsTo(companyId, clientId))) return res.status(400).json(CLIENT_NOT_FOUND);
 
     const fileUrl = req.file ? await saveUploadedFile(companyId, req.file) : null;
 
@@ -67,7 +61,7 @@ export async function create(req, res) {
       });
 
       // 🔥 2. ESPIÃO: Alarme disparado na criação simples
-      registerLog(
+      await registerLog(
         companyId,
         currentUser,
         "CREATE",
@@ -77,29 +71,13 @@ export async function create(req, res) {
 
       return res.status(201).json(transaction);
     } else {
-      const transactionsData = [];
-
-      for (let i = 0; i < numInstallments; i++) {
-        const nextDate = addMonths(baseDate, i);
-        transactionsData.push({
-          title: `${title} (${i + 1}/${numInstallments})`,
-          amount: parsedAmount,
-          category,
-          type,
-          date: nextDate,
-          status: i === 0 ? status : "PENDENTE",
-          paymentMethod,
-          clientId: clientId || null,
-          companyId,
-          fileUrl: i === 0 ? fileUrl : null,
-          installments: numInstallments,
-        });
-      }
-
-      await prisma.transaction.createMany({ data: transactionsData });
+      await createInstallments(
+        { title, amount: parsedAmount, category, type, date: baseDate, status, paymentMethod, clientId: clientId || null, companyId, fileUrl },
+        numInstallments,
+      );
 
       // 🔥 2. ESPIÃO: Alarme disparado na criação do contrato em lote
-      registerLog(
+      await registerLog(
         companyId,
         currentUser,
         "CREATE",
@@ -193,7 +171,7 @@ export async function update(req, res) {
     if (parsedAmount === null && req.body.amount !== undefined && req.body.amount !== "")
       return res.status(400).json({ error: "Valor inválido." });
 
-    if (await clientOutsideCompany(companyId, req.body.clientId)) return res.status(400).json(CLIENT_NOT_FOUND);
+    if (req.body.clientId && !(await clientBelongsTo(companyId, req.body.clientId))) return res.status(400).json(CLIENT_NOT_FOUND);
 
     const fileUrl = req.file
       ? await saveUploadedFile(companyId, req.file)
@@ -230,7 +208,7 @@ export async function update(req, res) {
     if (req.file) await deleteStoredFile(existingTx.fileUrl);
 
     // 🔥 3. ESPIÃO: Regista quem alterou e qual era o título antigo
-    registerLog(
+    await registerLog(
       companyId,
       req.actor,
       "UPDATE",
@@ -267,7 +245,7 @@ export async function remove(req, res) {
     await deleteStoredFile(existingTx.receiptUrl);
 
     // 🔥 4. ESPIÃO: A ação mais perigosa do sistema está agora totalmente blindada!
-    registerLog(
+    await registerLog(
       companyId,
       req.actor,
       "DELETE",

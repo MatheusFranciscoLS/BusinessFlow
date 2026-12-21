@@ -6,6 +6,8 @@ import { portalScope } from "../middlewares/portal.js";
 import { requireManager } from "../middlewares/roles.js";
 import prisma from "../config/prisma.js";
 
+import { validate, ticketCreate, ticketMessage, ticketStatus } from "../validation/schemas.js";
+
 const router = Router();
 
 router.use(authMiddleware);
@@ -30,10 +32,10 @@ router.use(async (req, res, next) => {
 });
 
 router.get("/unread-count", ticketController.getUnreadCount);
-router.post("/", ticketController.create);
+router.post("/", validate(ticketCreate), ticketController.create);
 router.get("/", ticketController.getAll);
-router.post("/:id/messages", ticketController.addMessage);
+router.post("/:id/messages", validate(ticketMessage), ticketController.addMessage);
 router.put("/:id/read", ticketController.markAsRead);
-router.put("/:id/status", requireManager, ticketController.updateStatus);
+router.put("/:id/status", requireManager, validate(ticketStatus), ticketController.updateStatus);
 
 export default router;
