@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { rateKey, rateLimitFor, IP_LIMIT, USER_LIMIT } from "../src/middlewares/rateLimit.js";
+import jwt from "jsonwebtoken";
 import { tokenFor } from "./helpers.js";
 
 const req = (token) => ({ ip: "10.0.0.1", headers: token ? { authorization: `Bearer ${token}` } : {} });
@@ -23,5 +24,11 @@ describe("limite geral da API", () => {
       expect(rateKey(r)).toBe("10.0.0.1");
       expect(rateLimitFor(r)).toBe(IP_LIMIT);
     }
+  });
+
+  it("na demo (conta única) o IP entra na chave: um visitante não esgota o limite do outro", () => {
+    const token = jwt.sign({ id: "demo1", demo: true }, process.env.JWT_SECRET);
+    const from = (ip) => ({ ip, headers: { authorization: `Bearer ${token}` } });
+    expect(rateKey(from("10.0.0.1"))).not.toBe(rateKey(from("10.0.0.2")));
   });
 });

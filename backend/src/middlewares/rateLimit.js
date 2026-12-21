@@ -8,19 +8,23 @@ export const IP_LIMIT = 300;
 export const USER_LIMIT = 1500;
 
 // Só vale o id de um token com assinatura boa: o id vindo de um token falso não abre uma conta de limite nova.
-export function verifiedUserId(req) {
+function verifiedToken(req) {
   const [scheme, token] = String(req.headers.authorization || "").split(" ");
   if (scheme !== "Bearer" || !token) return null;
   try {
-    return jwt.verify(token, process.env.JWT_SECRET).id ?? null;
+    return jwt.verify(token, process.env.JWT_SECRET);
   } catch {
     return null;
   }
 }
 
+export const verifiedUserId = (req) => verifiedToken(req)?.id ?? null;
+
+// A sessão da demo é a mesma conta para todo visitante: ali o IP entra na chave, senão um visitante esgota o limite dos outros.
 export const rateKey = (req) => {
-  const userId = verifiedUserId(req);
-  return userId ? `u:${userId}` : ipKeyGenerator(req.ip);
+  const decoded = verifiedToken(req);
+  if (!decoded?.id) return ipKeyGenerator(req.ip);
+  return decoded.demo ? `u:${decoded.id}:${ipKeyGenerator(req.ip)}` : `u:${decoded.id}`;
 };
 export const rateLimitFor = (req) => (verifiedUserId(req) ? USER_LIMIT : IP_LIMIT);
 

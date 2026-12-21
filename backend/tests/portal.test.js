@@ -151,6 +151,20 @@ describe("cliente envia comprovante de pagamento (BUG-002)", () => {
     expect((await prisma.transaction.findUnique({ where: { id: others.id } })).status).toBe("PENDENTE");
   });
 
+  it("não apaga o anexo que o escritório pôs na cobrança (ex.: boleto)", async () => {
+    const stored = await prisma.storedFile.create({
+      data: { companyId: office.company.id, filename: "boleto.pdf", size: 1, data: Buffer.from("b") },
+    });
+    const fee = await createTransaction(office.company.id, {
+      clientId: office.client.id,
+      status: "PENDENTE",
+      fileUrl: `db:${stored.id}/boleto.pdf`,
+    });
+
+    expect((await send(portal, fee.id)).status).toBe(200);
+    expect(await prisma.storedFile.count({ where: { id: stored.id } })).toBe(1);
+  });
+
   it("o gestor não usa a rota do portal", async () => {
     const fee = await createTransaction(office.company.id, { clientId: office.client.id, status: "PENDENTE" });
     expect((await send(office.admin, fee.id)).status).toBe(403);
