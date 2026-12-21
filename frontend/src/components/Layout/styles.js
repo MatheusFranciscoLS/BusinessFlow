@@ -91,6 +91,7 @@ export const SidebarContainer = styled.aside`
 
 export const MainContent = styled.main`
   flex: 1;
+  min-width: 0; /* sem isto, uma tabela larga estica a página inteira */
   padding: 40px;
   max-width: 1200px;
   width: 100%;

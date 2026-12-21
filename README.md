@@ -86,7 +86,7 @@ Este projeto demonstra isolamento de dados entre empresas, autenticação com JW
 
 ## ⚙️ Como rodar localmente
 
-Pré-requisitos: Node.js 18 ou mais novo e um banco PostgreSQL (local ou na nuvem).
+Pré-requisitos: Node.js 24 (a versão está em `backend/.nvmrc`) e um banco PostgreSQL (local ou na nuvem).
 
 ### 1. Back-end
 
@@ -143,9 +143,9 @@ O painel abre em `http://localhost:3000` e fala com a API em `http://localhost:3
 | Decisão | Por quê |
 | :--- | :--- |
 | **Cada dado pertence a uma empresa** (`companyId` em clientes, faturas, documentos, tarefas, chamados e auditoria) | Um escritório nunca vê os dados de outro. O middleware de empresa restringe o perfil CLIENT ao que é dele. |
-| **JWT de acesso + refresh token guardado no banco** | Dá para encerrar sessões e renovar o acesso sem pedir a senha de novo. |
-| **Camadas de segurança na API:** `helmet`, limite de 300 requisições por 15 minutos, CORS restrito ao front-end e `nosniff` na pasta de uploads | Reduz abuso, ataques simples e arquivos disfarçados. |
-| **Validação das entradas com Zod** (autenticação) | Recusa dados malformados antes de chegarem ao banco. |
+| **JWT de 1 hora + refresh token em cookie `HttpOnly`** (no banco fica só o hash) | O JavaScript da página não lê a sessão, e dá para encerrá-la no servidor. Na Vercel, `/api/auth/*` passa por proxy para o cookie ser do próprio site. |
+| **Camadas de segurança na API:** `helmet`, limite de requisições por usuário (por IP sem login), 10 senhas erradas travam o e-mail por 15 minutos, CORS restrito ao front-end (`CORS_ORIGINS`) e `nosniff` na pasta de uploads | Reduz abuso, ataques simples e arquivos disfarçados. |
+| **Validação das entradas com Zod** (login, lançamentos, tarefas, chamados e pedidos) | Recusa dados malformados antes de chegarem ao banco. |
 | **Log de auditoria que grava o nome e o perfil de quem agiu** (não só o id) | O histórico continua legível mesmo se o usuário for apagado. |
 | **Prisma + PostgreSQL** | Modelo de dados tipado, relações com exclusão em cascata e consultas seguras. |
 | **API pública separada, protegida por chave** | Integrações recebem só o necessário (por exemplo, nome, documento e e-mail de clientes ativos). |
@@ -215,8 +215,8 @@ npm test
 Pontos que eu melhoraria, olhando o código hoje:
 
 - **Ampliar os testes do front-end** para as telas grandes (Financeiro, Perfil, Clientes); hoje cobrem o Início, a Competência, os Pedidos, o Pix e a entrada.
-- **Origens permitidas do CORS por variável de ambiente**, em vez de listadas no código.
-- **Uma só biblioteca de hash de senha** (hoje há duas instaladas) e senhas de exemplo geradas, não fixas, no `seed`.
+- **Um só padrão visual nas telas**: hoje há estilos inline, `styles.js` e componentes compartilhados misturados.
+- **Trocar o Create React App (sem manutenção) por Vite.**
 
 ---
 

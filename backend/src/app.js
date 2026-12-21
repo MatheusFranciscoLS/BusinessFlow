@@ -31,12 +31,11 @@ app.use(helmet());
 app.use("/api", apiLimiter);
 
 // CORS Restrito (Só o seu Front-end pode falar com este Back-end)
+// CORS_ORIGINS (separadas por vírgula) troca a lista sem mexer no código.
 const corsOptions = {
-  origin: [
-    "https://flowbusiness.vercel.app",
-    "http://localhost:5173",
-    "http://localhost:3000",
-  ],
+  origin: (process.env.CORS_ORIGINS || "https://flowbusiness.vercel.app,http://localhost:5173,http://localhost:3000")
+    .split(",")
+    .map((origin) => origin.trim()),
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   credentials: true,
 };

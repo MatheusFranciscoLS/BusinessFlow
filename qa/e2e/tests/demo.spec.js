@@ -23,8 +23,7 @@ test("gestor navega até Resultados (DRE) e vê o menu de gestão", async ({ pag
   }
 
   await page.getByText("Resultados (DRE)", { exact: true }).click();
-  // A rota da página de DRE chama-se "servicos" (nome herdado; ver observação OBS-01 nos casos de teste).
-  await expect(page).toHaveURL(/#\/app\/servicos/);
+  await expect(page).toHaveURL(/#\/app\/dre/);
   await expect(page.getByRole("heading", { name: "Análise de Dados e DRE" })).toBeVisible();
 });
 

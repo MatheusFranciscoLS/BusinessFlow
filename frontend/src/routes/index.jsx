@@ -88,7 +88,9 @@ const AppRoutes = () => {
             <Route path="pedidos" element={<DocumentRequests />} />
             <Route path="apikeys" element={<ApiKeys />} />
             <Route path="clientes" element={<Customers />} />
-            <Route path="servicos" element={<Dre />} />
+            <Route path="dre" element={<Dre />} />
+            {/* endereço antigo do DRE, para quem salvou o link */}
+            <Route path="servicos" element={<Navigate to="/app/dre" replace />} />
             <Route path="financeiro" element={<Financial />} />
             <Route path="perfil" element={<Profile />} />
             <Route path="helpdesk" element={<Helpdesk />} />

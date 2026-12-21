@@ -136,6 +136,7 @@ export const MonthNavigator = styled.div`
 export const ButtonGroup = styled.div`
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
   align-items: center;
   @media (max-width: 768px) {
     flex-direction: column;
@@ -249,7 +250,7 @@ export const Table = styled.table`
   min-width: 700px;
   th,
   td {
-    padding: 16px 20px;
+    padding: 16px 12px;
     text-align: left;
     border-bottom: 1px solid ${(props) => props.theme.colors.border};
   }

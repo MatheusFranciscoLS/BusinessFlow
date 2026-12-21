@@ -85,8 +85,8 @@ Status: **Passou** (executado e conferido em 13/11/2026; "Passou (local, 21/12)"
 | CT-40 | Demo acompanha o mês | Entrar na demo em um mês sem honorário gerado | A demo se refaz sozinha e o painel não fica zerado | A | Vitest (`demo.test.js`) | Passou |
 
 ## Observações (não são bugs, mas valem registro)
-- **OBS-01:** a página de DRE usa a rota `#/app/servicos` (nome herdado de outra tela). Funciona, mas o nome confunde quem lê a URL ou o código.
+- **OBS-01:** (resolvido) a rota do DRE era `#/app/servicos`; agora é `#/app/dre`, e o endereço antigo redireciona.
 - **OBS-02:** o front-end envia `role` e `userEmail` na URL. A API ignora esses valores (CT-10 confirma), mas o ideal é nem enviá-los, para não sugerir que o perfil vem do navegador.
 - **OBS-03:** o painel do perfil cliente devolve zeros (`200`), enquanto outros recursos devolvem 403. Pode ser intencional; vale confirmar com quem decide o produto.
-- **OBS-04:** o limite geral da API é 300 requisições por 15 minutos por IP. Ao rodar Newman e Playwright em seguida, o limite estourou e a demo respondeu "Muitas requisições desta rede". Um escritório com vários usuários na mesma rede (mesmo IP) pode bater nesse limite no uso normal.
-- **OBS-05:** o log de auditoria é gravado sem a resposta esperar por ele (27 pontos do código). Se o servidor cair nesse intervalo, o registro some. Já causou um teste instável (`team.test.js`), corrigido esperando o registro aparecer.
+- **OBS-04:** (resolvido: o limite agora conta por usuário logado) o limite geral da API é 300 requisições por 15 minutos por IP. Ao rodar Newman e Playwright em seguida, o limite estourou e a demo respondeu "Muitas requisições desta rede". Um escritório com vários usuários na mesma rede (mesmo IP) pode bater nesse limite no uso normal.
+- **OBS-05:** (resolvido: o log é aguardado) o log de auditoria é gravado sem a resposta esperar por ele (27 pontos do código). Se o servidor cair nesse intervalo, o registro some. Já causou um teste instável (`team.test.js`), corrigido esperando o registro aparecer.
