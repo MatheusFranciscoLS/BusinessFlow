@@ -4,6 +4,8 @@ import { Loader2 } from 'lucide-react';
 import { Container, LogTable, TableHeader, LogRow, Badge, TextCol } from './styles';
 import { PageHeader } from '../../components/ui';
 
+const ACTION_LABEL = { CREATE: 'Criou', UPDATE: 'Alterou', DELETE: 'Excluiu', DOWNLOAD: 'Baixou' };
+
 export default function Audit() {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -67,7 +69,7 @@ export default function Audit() {
               <span>{log.userRole}</span>
             </TextCol>
             <div>
-              <Badge $action={log.action}>{log.action}</Badge>
+              <Badge $action={log.action}>{ACTION_LABEL[log.action] || log.action}</Badge>
             </div>
             <TextCol>
               <strong>Módulo: {log.module}</strong>

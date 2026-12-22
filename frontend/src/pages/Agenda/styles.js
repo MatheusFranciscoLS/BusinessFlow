@@ -12,9 +12,27 @@ export const ActionGroup = styled.div`
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  .toggle {
+    display: none;
+  }
+  /* No celular: só "Nova Tarefa"; o resto fica em "Mais opções". */
   @media (max-width: 768px) {
     width: 100%;
-  } /* 🔥 MOBILE: Estica os botões de ação na largura total */
+    gap: 8px;
+    > button {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+    > .main {
+      order: -1;
+    }
+    > .toggle {
+      display: inline-flex;
+    }
+    &[data-open='false'] > .extra {
+      display: none;
+    }
+  }
 `;
 
 export const CardsGrid = styled.div`
@@ -23,6 +41,8 @@ export const CardsGrid = styled.div`
   gap: 16px;
   margin-bottom: 32px;
   @media (max-width: 768px) {
+    gap: 8px;
+    margin-bottom: 16px;
     grid-template-columns: 1fr 1fr;
   } /* 🔥 MOBILE: Ficam 2 por linha em vez de 1 gigante */
 `;
@@ -58,6 +78,18 @@ export const StatCard = styled.div`
     }
     .value {
       font-size: 24px;
+    }
+  }
+  @media (max-width: 768px) {
+    && {
+      padding: 10px 12px;
+      gap: 2px;
+    }
+    .title {
+      font-size: 12px;
+    }
+    .value {
+      font-size: 22px;
     }
   }
 `;
@@ -144,6 +176,15 @@ export const ColumnHeader = styled.div`
 `;
 
 export const Card = styled.div`
+  @media (max-width: 768px) {
+    .descricao[data-closed='true'] p {
+      display: none !important;
+    }
+    .descricao[data-closed='true'] {
+      background: none !important;
+      padding: 0 !important;
+    }
+  }
   background: ${(props) => props.theme.colors.surface};
   margin: 12px;
   padding: 16px;

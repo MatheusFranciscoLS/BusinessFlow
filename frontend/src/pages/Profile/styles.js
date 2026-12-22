@@ -24,6 +24,11 @@ export const AvatarSection = styled.div`
   align-items: center;
   gap: 32px;
   padding: 32px;
+  @media (max-width: 768px) {
+    padding: 20px;
+    gap: 16px;
+    text-align: center;
+  }
   .avatar-container {
     width: 120px;
     height: 120px;

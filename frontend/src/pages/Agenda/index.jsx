@@ -6,7 +6,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { 
   Calendar, Plus, Clock, AlertTriangle, Zap, Building2, 
   CheckCircle, ListTodo, DollarSign, ArrowDownCircle, ArrowUpCircle, Receipt, Repeat,
-  Trash2, ArrowRight
+  Trash2, ArrowRight, MoreHorizontal
 } from 'lucide-react';
 
 import {
@@ -31,7 +31,7 @@ function Descricao({ text, background }) {
   const longa = text.length > 110;
   const corte = aberta || !longa ? {} : { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' };
   return (
-    <div style={{ margin: '0 0 12px 0', padding: 8, borderRadius: 6, background }}>
+    <div className="descricao" data-closed={longa && !aberta} style={{ margin: '0 0 12px 0', padding: 8, borderRadius: 6, background }}>
       <p style={{ margin: 0, fontSize: 12, color: 'var(--fg-4a5568, #4a5568)', overflowWrap: 'anywhere', ...corte }}>{text}</p>
       {longa && (
         <button type="button" aria-expanded={aberta} onClick={() => setAberta(!aberta)} style={{ background: 'none', border: 'none', padding: '6px 0 0', cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--fg-3182ce, #2563eb)' }}>
@@ -45,6 +45,7 @@ function Descricao({ text, background }) {
 export default function Agenda() {
   const { user, selectedCompany } = useAuth();
   const isClient = user?.role === 'CLIENT';
+  const [showOptions, setShowOptions] = useState(false);
   const queryCompany = isClient ? user.companyAccessId : selectedCompany?.id;
   
   const { data: clients } = useSWR(!isClient && queryCompany ? `/clients?companyId=${queryCompany}` : null, fetcher);
@@ -208,20 +209,25 @@ export default function Agenda() {
       <PageHeader>
         <h1>Gestão de Tarefas e Prazos</h1>
         {!isClient && (
-          <ActionGroup>
+          <ActionGroup data-open={showOptions}>
             {activeTab === 'KANBAN' && (
-              <SecondaryButton type="button" onClick={handleGenerateObligations}>
+              <SecondaryButton type="button" className="extra" onClick={handleGenerateObligations}>
                 <Repeat size={18} /> Gerar obrigações do mês
               </SecondaryButton>
             )}
             {activeTab === 'KANBAN' && (
-              <SecondaryButton type="button" onClick={handleAutoScan} disabled={isScanning}>
+              <SecondaryButton type="button" className="extra" onClick={handleAutoScan} disabled={isScanning}>
                 <Zap size={18} /> {isScanning ? 'A verificar...' : 'Varredura de Prazos'}
               </SecondaryButton>
             )}
-            <PrimaryButton type="button" onClick={() => setIsModalOpen(true)}>
+            <PrimaryButton type="button" className="main" onClick={() => setIsModalOpen(true)}>
               <Plus size={18} /> Nova Tarefa
             </PrimaryButton>
+            {activeTab === 'KANBAN' && (
+              <SecondaryButton type="button" className="toggle" aria-expanded={showOptions} onClick={() => setShowOptions(!showOptions)}>
+                <MoreHorizontal size={18} /> {showOptions ? 'Menos opções' : 'Mais opções'}
+              </SecondaryButton>
+            )}
           </ActionGroup>
         )}
       </PageHeader>

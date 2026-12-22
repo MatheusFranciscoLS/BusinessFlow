@@ -185,7 +185,7 @@ const receitaLiquida = receitas - impostos;
         <h1>Análise de Dados e DRE</h1>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <SecondaryButton type="button" onClick={exportDRECsv} disabled={!dre}>Excel (CSV)</SecondaryButton>
-          <PrimaryButton type="button" onClick={exportDRE} disabled={!dre}><FileText size={18} /> Baixar Relatório (PDF)</PrimaryButton>
+          <PrimaryButton type="button" onClick={exportDRE} disabled={!dre}><FileText size={18} /> Relatório PDF</PrimaryButton>
         </div>
       </PageHeader>
 
