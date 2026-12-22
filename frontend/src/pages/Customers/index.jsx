@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { 
   Users, Search, Plus, Edit, Trash2, ShieldAlert,
   Building2, DollarSign, Mail, Phone, CalendarClock, Briefcase,
-  TrendingUp, AlertTriangle, MessageCircle, ChevronDown
+  TrendingUp, AlertTriangle, ChevronDown
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import {
@@ -16,6 +16,7 @@ import {
 } from './styles';
 import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusChip } from '../../components/ui';
 
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { maskCPFOrCNPJ, maskPhone, maskCurrency, unmaskCurrency } from '../../utils/masks';
 
 const STATUS_CHIP = {
@@ -270,13 +271,13 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 <div className="info-row">
                   {client.phone ? (
                     <a
-                      className="contact"
+                      className="contact whatsapp"
                       href={`https://api.whatsapp.com/send?phone=55${client.phone.replace(/\D/g, '')}&text=${encodeURIComponent(`Olá, sou do escritório ${selectedCompany?.name || 'de contabilidade'}. Tudo bem?`)}`}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Chamar ${client.fullName} no WhatsApp: ${maskPhone(client.phone)}`}
                     >
-                      <MessageCircle size={16} color="var(--fg-25d366, #25D366)" /> {maskPhone(client.phone)}
+                      <WhatsAppIcon style={{ fontSize: 20, color: '#25D366' }} /> {maskPhone(client.phone)}
                     </a>
                   ) : (
                     <><Phone size={16} color="var(--fg-718096, #718096)" /> -</>
