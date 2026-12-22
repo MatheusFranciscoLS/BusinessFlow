@@ -237,7 +237,7 @@ export default function Profile() {
       {/* ========================================== */}
       <ProfileCard style={{ marginBottom: 40 }}>
         <form onSubmit={handleProfileSubmit}>
-          <AvatarSection style={{ padding: '32px', background: 'linear-gradient(135deg, var(--bg-ebf8ff, #ebf8ff) 0%, var(--bg-f7fafc, #f7fafc) 100%)', borderRadius: 16, marginBottom: 32, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', display: 'flex', flexDirection: 'row', gap: 32, flexWrap: 'wrap', alignItems: 'center' }}>
+          <AvatarSection style={{ padding: '32px', background: 'linear-gradient(135deg, var(--bg-ebf8ff, #ebf8ff) 0%, var(--bg-f7fafc, #f7fafc) 100%)', borderRadius: 12, marginBottom: 32, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', display: 'flex', flexDirection: 'row', gap: 32, flexWrap: 'wrap', alignItems: 'center' }}>
             <div className="avatar-container" style={{ width: 120, height: 120, borderRadius: '50%', overflow: 'hidden', border: '4px solid var(--bd-ffffff, white)', boxShadow: '0 10px 15px -3px rgba(49,130,206,0.2)', flexShrink: 0 }}>
               {preview ? (
                 <img src={preview} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -249,11 +249,11 @@ export default function Profile() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
-              <h3 style={{ margin: 0, color: 'var(--fg-2d3748, #2d3748)', fontSize: 20, fontWeight: 800 }}>Identidade Visual (White Label)</h3>
+              <h3 style={{ margin: 0, color: 'var(--fg-2d3748, #2d3748)', fontSize: 20, fontWeight: 700 }}>Identidade Visual (White Label)</h3>
               <p style={{ margin: 0, color: 'var(--fg-718096, #718096)', fontSize: 14 }}>Esta é a marca oficial que os seus clientes verão no Portal e impressa nos Relatórios Financeiros (PDF).</p>
 
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 8, flexWrap: 'wrap' }}>
-                <label style={{ cursor: 'pointer', background: '#3182ce', color: 'white', padding: '10px 20px', borderRadius: '8px', fontSize: '14px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: 8, transition: '0.2s', boxShadow: '0 4px 6px rgba(49, 130, 206, 0.2)' }}>
+                <label style={{ cursor: 'pointer', background: '#2563eb', color: 'white', padding: '10px 20px', borderRadius: '8px', fontSize: '14px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: 8, transition: '0.2s', boxShadow: '0 4px 6px rgba(49, 130, 206, 0.2)' }}>
                   <Upload size={18} /> Subir Nova Logo
                   <input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleAvatarChange} />
                 </label>
@@ -269,8 +269,8 @@ export default function Profile() {
 
           <FormGrid>
             <div style={{ background: 'var(--bg-ffffff, white)', padding: 24, borderRadius: 12, border: '1px solid var(--bd-edf2f7, #edf2f7)' }}>
-              <h3 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 800, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Building2 size={20} color="var(--fg-3182ce, #3182ce)" />
+              <h3 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Building2 size={20} color="var(--fg-3182ce, #2563eb)" />
                 White Label (Dados da Agência)
               </h3>
               <FormGroup>
@@ -280,7 +280,7 @@ export default function Profile() {
             </div>
 
             <div style={{ background: 'var(--bg-ffffff, white)', padding: 24, borderRadius: 12, border: '1px solid var(--bd-edf2f7, #edf2f7)', marginTop: 24 }}>
-              <h3 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 800, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <h3 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Shield size={20} color="var(--fg-38a169, #38a169)" />
                 Segurança do Gestor (Seu Login)
               </h3>
@@ -328,29 +328,29 @@ export default function Profile() {
       {/* ========================================== */}
       {/* 2. EMPRESAS E CONTROLE DE ACESSOS            */}
       {/* ========================================== */}
-      <SectionTitle style={{ fontSize: 22, fontWeight: 800, color: 'var(--fg-1a202c, #1a202c)', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
-        <Building2 size={28} color="var(--fg-3182ce, #3182ce)" />
+      <SectionTitle style={{ fontSize: 22, fontWeight: 700, color: 'var(--fg-1a202c, #1a202c)', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <Building2 size={28} color="var(--fg-3182ce, #2563eb)" />
         Empresas e Controle de Acessos
       </SectionTitle>
 
-      <ProfileCard style={{ padding: '32px', border: '1px solid var(--bd-edf2f7, #edf2f7)', borderRadius: 16 }}>
+      <ProfileCard style={{ padding: '32px', border: '1px solid var(--bd-edf2f7, #edf2f7)', borderRadius: 12 }}>
         <CompanyList>
           {!userCompanies ? (
             <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 20, textAlign: 'center' }}>A carregar ecossistema...</p>
           ) : userCompanies.map(comp => (
             <CompanyItem key={comp.id}>
               <div className="info" style={{ marginBottom: 20 }}>
-                <div style={{ width: 48, height: 48, borderRadius: 12, background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                <div style={{ width: 48, height: 48, borderRadius: 12, background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #2563eb)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                   <Building2 size={24} />
                 </div>
-                <strong style={{ display: 'block', fontSize: 18, color: 'var(--fg-2d3748, #2d3748)', fontWeight: 800, marginBottom: 8, lineHeight: 1.2 }}>{comp.name}</strong>
+                <strong style={{ display: 'block', fontSize: 18, color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, marginBottom: 8, lineHeight: 1.2 }}>{comp.name}</strong>
                 <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)', display: 'flex', alignItems: 'center', gap: 6, background: 'var(--bg-f7fafc, #f7fafc)', padding: '6px 10px', borderRadius: 6, width: 'fit-content' }}>
                   <FileText size={14} /> {maskCPFOrCNPJ(comp.document) || 'CNPJ Não Cadastrado'}
                 </span>
               </div>
 
               <div className="actions" style={{ display: 'flex', gap: 8, alignItems: 'center', borderTop: '1px solid var(--bd-edf2f7, #edf2f7)', paddingTop: 16 }}>
-                <button type="button" onClick={() => setActiveCompanyForAccess(comp)} title="Gerir Acessos do Portal do Cliente" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8, padding: '10px', borderRadius: 8, fontWeight: 700, color: 'var(--fg-805ad5, #805ad5)', border: '1px solid var(--bd-e9d8fd, #e9d8fd)', background: 'var(--bg-faf5ff, #faf5ff)', cursor: 'pointer', transition: '0.2s' }}>
+                <button type="button" onClick={() => setActiveCompanyForAccess(comp)} title="Gerir Acessos do Portal do Cliente" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8, padding: '10px', borderRadius: 8, fontWeight: 700, color: 'var(--fg-3182ce, #2563eb)', border: '1px solid var(--bd-bee3f8, #bee3f8)', background: 'var(--bg-ebf8ff, #ebf8ff)', cursor: 'pointer', transition: '0.2s' }}>
                   <Users size={18} /> Acessos
                 </button>
                 <button type="button" onClick={() => handleEditCompany(comp)} title="Editar Estrutura" style={{ padding: '10px', borderRadius: 8, background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', color: 'var(--fg-4a5568, #4a5568)', cursor: 'pointer', transition: '0.2s' }}>
@@ -365,7 +365,7 @@ export default function Profile() {
 
           <AddButton type="button" onClick={handleOpenNewCompany}>
             <div style={{ background: 'var(--bg-ffffff, white)', padding: 16, borderRadius: '50%', boxShadow: '0 2px 4px rgba(0,0,0,0.05)', marginBottom: 8 }}>
-              <Plus size={32} color="var(--fg-3182ce, #3182ce)" />
+              <Plus size={32} color="var(--fg-3182ce, #2563eb)" />
             </div>
             Cadastrar Nova Empresa
             <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)', fontWeight: 500 }}>Adicionar Filial ou Matriz</span>
@@ -376,12 +376,12 @@ export default function Profile() {
       {/* ========================================== */}
       {/* 3. INTEGRAÇÕES E CHAVES DE API (NOVO)        */}
       {/* ========================================== */}
-      <SectionTitle style={{ fontSize: 22, fontWeight: 800, color: 'var(--fg-1a202c, #1a202c)', marginBottom: 24, marginTop: 40, display: 'flex', alignItems: 'center', gap: 12 }}>
-        <Key size={28} color="var(--fg-805ad5, #805ad5)" />
+      <SectionTitle style={{ fontSize: 22, fontWeight: 700, color: 'var(--fg-1a202c, #1a202c)', marginBottom: 24, marginTop: 40, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <Key size={28} color="var(--fg-3182ce, #2563eb)" />
         Chaves de API e Integrações
       </SectionTitle>
 
-      <ProfileCard style={{ padding: '32px', border: '1px solid var(--bd-edf2f7, #edf2f7)', borderRadius: 16 }}>
+      <ProfileCard style={{ padding: '32px', border: '1px solid var(--bd-edf2f7, #edf2f7)', borderRadius: 12 }}>
         <div style={{ background: 'var(--bg-ffffff, white)', padding: '24px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', marginBottom: '32px' }}>
           <h3 style={{ marginTop: 0, color: 'var(--fg-4a5568, #4a5568)' }}>Nova Integração</h3>
           <p style={{ color: 'var(--fg-718096, #718096)', fontSize: '14px', marginBottom: '16px' }}>
@@ -398,7 +398,7 @@ export default function Profile() {
             <ActionButton
               type="submit"
               disabled={isGeneratingKey}
-              style={{ background: '#805ad5', padding: '0 24px', display: 'flex', alignItems: 'center', gap: '8px', height: '48px' }}
+              style={{ background: '#2563eb', padding: '0 24px', display: 'flex', alignItems: 'center', gap: '8px', height: '48px' }}
             >
               <Plus size={18} /> {isGeneratingKey ? 'A gerar...' : 'Gerar Chave'}
             </ActionButton>
@@ -423,7 +423,7 @@ export default function Profile() {
                 </div>
 
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <button type="button" onClick={() => handleCopyKey(k.key)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', border: '1px solid var(--bd-bee3f8, #bee3f8)', padding: '10px', borderRadius: '8px', cursor: 'pointer', transition: '0.2s' }} title="Copiar Chave">
+                  <button type="button" onClick={() => handleCopyKey(k.key)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #2563eb)', border: '1px solid var(--bd-bee3f8, #bee3f8)', padding: '10px', borderRadius: '8px', cursor: 'pointer', transition: '0.2s' }} title="Copiar Chave">
                     <Copy size={18} />
                   </button>
                   <button type="button" onClick={() => handleRevokeKey(k.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #e53e3e)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: '10px', borderRadius: '8px', cursor: 'pointer', transition: '0.2s' }} title="Revogar Acesso">
@@ -493,7 +493,7 @@ export default function Profile() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 32 }}>
               <div>
                 <h2 style={{ margin: '0 0 8px 0', color: 'var(--fg-1a202c, #1a202c)', display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <Key color="var(--fg-805ad5, #805ad5)" /> Gestão de Acessos
+                  <Key color="var(--fg-3182ce, #2563eb)" /> Gestão de Acessos
                 </h2>
                 <p style={{ margin: 0, color: 'var(--fg-718096, #718096)' }}>
                   Controle quem pode entrar no Portal do Cliente da empresa <strong>{activeCompanyForAccess.name}</strong>.
@@ -505,7 +505,7 @@ export default function Profile() {
             </div>
 
             <div style={{ background: 'var(--bg-ffffff, white)', padding: 24, borderRadius: 12, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', marginBottom: 32 }}>
-              <h3 style={{ fontSize: 13, color: 'var(--fg-4a5568, #4a5568)', textTransform: 'uppercase', marginBottom: 16, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <h3 style={{ fontSize: 13, color: 'var(--fg-4a5568, #4a5568)', marginBottom: 16, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Users size={16} /> Pessoas com Acesso Liberado
               </h3>
 
@@ -520,7 +520,7 @@ export default function Profile() {
                   clientAccesses.map(client => (
                     <div key={client.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-f8fafc, #f8fafc)', padding: '16px 20px', borderRadius: 8, border: '1px solid var(--bd-e2e8f0, #e2e8f0)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                        <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--bg-e9d8fd, #e9d8fd)', color: 'var(--fg-553c9a, #553c9a)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 16 }}>
+                        <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #2563eb)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 16 }}>
                           {client.name.charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -538,7 +538,7 @@ export default function Profile() {
             </div>
 
             <div style={{ background: 'var(--bg-ffffff, white)', padding: 24, borderRadius: 12, border: '1px solid var(--bd-e2e8f0, #e2e8f0)' }}>
-              <h3 style={{ fontSize: 13, color: 'var(--fg-4a5568, #4a5568)', textTransform: 'uppercase', marginBottom: 16, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <h3 style={{ fontSize: 13, color: 'var(--fg-4a5568, #4a5568)', marginBottom: 16, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Shield size={16} /> Autorizar Nova Pessoa
               </h3>
               <form onSubmit={handleGenerateAccess}>
@@ -559,7 +559,7 @@ export default function Profile() {
                   </FormRow>
                 </FormGrid>
                 <ModalActions style={{ marginTop: 24 }}>
-                  <button type="submit" className="save" style={{ background: '#805ad5', width: '100%', padding: '16px', fontSize: 16 }}>
+                  <button type="submit" className="save" style={{ background: '#2563eb', width: '100%', padding: '16px', fontSize: 16 }}>
                     Gerar e Enviar Credenciais de Acesso
                   </button>
                 </ModalActions>

@@ -29,7 +29,6 @@ export const SearchContainer = styled.div`
   max-width: 400px;
   width: 100%;
   transition: all 0.2s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   &:focus-within {
     border-color: ${(props) => props.theme.colors.primary};
     box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
@@ -57,7 +56,6 @@ export const MonthNavigator = styled.div`
   height: 48px;
   padding: 0 8px;
   min-width: 200px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   span {
     font-size: 14px;
     font-weight: 700;
@@ -122,7 +120,6 @@ export const SummaryCard = styled.div`
 export const TableContainer = styled.div`
   background: ${(props) => props.theme.colors.surface};
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
   overflow-x: auto;
   border: 1px solid ${(props) => props.theme.colors.border};
   &::-webkit-scrollbar {
@@ -156,9 +153,7 @@ export const Table = styled.table`
     font-weight: 600;
     color: ${(props) => props.theme.colors.textMuted};
     font-size: 12px;
-    text-transform: uppercase;
     background: ${(props) => props.theme.colors.background};
-    letter-spacing: 0.5px;
   }
   td {
     color: ${(props) => props.theme.colors.text};
@@ -188,10 +183,9 @@ export const Table = styled.table`
       flex-direction: column;
       background: ${(props) => props.theme.colors.surface} !important;
       border: 1px solid ${(props) => props.theme.colors.border};
-      border-radius: 16px;
+      border-radius: 12px;
       margin-bottom: 16px;
       padding: 20px 20px 16px 20px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       position: relative;
     }
 
@@ -238,7 +232,7 @@ export const Table = styled.table`
       order: 4;
       margin-bottom: 12px;
       font-size: 24px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     /* 5. Categoria e 6. Data (Um ao lado do outro ou empilhados pequenos) */
@@ -304,7 +298,7 @@ export const ModalContent = styled.div`
   max-width: 650px;
   background: ${(props) => props.theme.colors.surface};
   padding: 32px;
-  border-radius: 16px;
+  border-radius: 12px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   animation: ${fadeIn} 0.3s ease;
   max-height: 90vh;
@@ -396,7 +390,6 @@ export const RadioBox = styled.button`
         : props.theme.colors.textSecondary};
   }
   &:hover {
-    transform: translateY(-2px);
   }
 `;
 export const ModalActions = styled.div`
@@ -425,7 +418,6 @@ export const ModalActions = styled.div`
       color: white;
       &:hover {
         background: ${(props) => props.theme.colors.primaryHover};
-        transform: translateY(-2px);
       }
     }
   }

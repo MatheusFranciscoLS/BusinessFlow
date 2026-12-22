@@ -70,7 +70,7 @@ export default function ApiKeys() {
                     <button
                         type="submit"
                         disabled={isGenerating}
-                        style={{ background: '#3182ce', color: 'white', border: 'none', padding: '0 24px', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+                        style={{ background: '#2563eb', color: 'white', border: 'none', padding: '0 24px', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
                     >
                         <Plus size={18} /> {isGenerating ? 'A gerar...' : 'Gerar Chave'}
                     </button>
@@ -91,7 +91,7 @@ export default function ApiKeys() {
                             </div>
 
                             <div style={{ display: 'flex', gap: '8px' }}>
-                                <button onClick={() => handleCopy(k.key)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', border: 'none', padding: '10px', borderRadius: '8px', cursor: 'pointer' }} title="Copiar Chave">
+                                <button onClick={() => handleCopy(k.key)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #2563eb)', border: 'none', padding: '10px', borderRadius: '8px', cursor: 'pointer' }} title="Copiar Chave">
                                     <Copy size={18} />
                                 </button>
                                 <button onClick={() => handleRevoke(k.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #e53e3e)', border: 'none', padding: '10px', borderRadius: '8px', cursor: 'pointer' }} title="Revogar Acesso">

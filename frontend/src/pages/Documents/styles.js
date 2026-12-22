@@ -85,9 +85,7 @@ export const DocCard = styled.div`
   gap: 16px;
   transition: 0.2s;
   &:hover {
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
     border-color: var(--bd-cbd5e0, #cbd5e0);
-    transform: translateY(-2px);
   }
 
   /* 🔥 MÁGICA 3: O rodapé do documento que não quebra no telemóvel! */
@@ -131,7 +129,7 @@ export const ModalOverlay = styled.div`
 export const ModalContent = styled.div`
   background: ${(props) => props.theme.colors.surface};
   padding: 32px;
-  border-radius: 16px;
+  border-radius: 12px;
   width: 100%;
   max-width: 550px;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
@@ -151,7 +149,6 @@ export const FormGroup = styled.div`
     font-size: 13px;
     font-weight: 700;
     color: ${(props) => props.theme.colors.textSecondary};
-    text-transform: uppercase;
   }
   input,
   select {
@@ -192,7 +189,6 @@ export const ModalActions = styled.div`
     color: white;
     &:hover {
       background: ${(props) => props.theme.colors.primaryHover};
-      transform: translateY(-2px);
     }
   }
 

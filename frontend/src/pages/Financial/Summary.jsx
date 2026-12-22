@@ -46,10 +46,10 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
                                 {hasRows && (
                                     <div style={{ background: 'var(--bg-ffffff, white)', padding: '18px 20px', borderRadius: 12, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', marginBottom: 16 }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
-                                            <span style={{ fontWeight: 800, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                                            <span style={{ fontWeight: 700, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
                                                 Fluxo de Caixa (Visão do Período)
                                             </span>
-                                            <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)', fontWeight: 600, background: 'var(--bg-f7fafc, #f7fafc)', padding: '4px 12px', borderRadius: 20 }}>
+                                            <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)', fontWeight: 600, background: 'var(--bg-f7fafc, #f7fafc)', padding: '4px 12px', borderRadius: 12 }}>
                                                 Volume: {formatCurrency(filteredSummary.entradas + filteredSummary.saidas)}
                                             </span>
                                         </div>

@@ -54,7 +54,7 @@ export default function TwoFactor() {
             <input inputMode="numeric" autoComplete="one-time-code" maxLength={6} required value={code} onChange={(e) => setCode(e.target.value)} style={field} />
           </label>
         )}
-        <button type="submit" disabled={busy} style={{ minHeight: 44, padding: '0 20px', borderRadius: 8, border: 'none', background: '#3182ce', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
+        <button type="submit" disabled={busy} style={{ minHeight: 44, padding: '0 20px', borderRadius: 8, border: 'none', background: '#2563eb', color: 'white', fontWeight: 700, cursor: 'pointer' }}>
           {busy ? 'Aguarde...' : on ? 'Desligar' : codeSent ? 'Confirmar e ligar' : 'Enviar código'}
         </button>
       </form>

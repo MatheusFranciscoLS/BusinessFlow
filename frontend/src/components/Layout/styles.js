@@ -59,11 +59,14 @@ export const SidebarContainer = styled.aside`
   padding: 32px 24px;
   display: flex;
   flex-direction: column;
+  gap: 24px;
 
   /* 🔥 A MÁGICA DO SCROLL TRAVADO AQUI 🔥 */
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow-y: auto; /* o menu é mais alto que telas baixas */
+  scrollbar-width: thin;
   /* ------------------------------------- */
 
   justify-content: space-between;

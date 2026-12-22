@@ -163,7 +163,7 @@ export default function Agenda() {
   }
 
   const getPriorityColor = (prio) => {
-    switch(prio) { case 'URGENTE': return '#e53e3e'; case 'ALTA': return '#ed8936'; case 'NORMAL': return '#3182ce'; case 'BAIXA': return '#718096'; default: return '#a0aec0'; }
+    switch(prio) { case 'URGENTE': return '#e53e3e'; case 'ALTA': return '#ed8936'; case 'NORMAL': return '#2563eb'; case 'BAIXA': return '#718096'; default: return '#a0aec0'; }
   };
 
   const sortedTasks = useMemo(() => {
@@ -211,8 +211,8 @@ export default function Agenda() {
 
       <CardsGrid>
         <StatCard>
-          <div className="title">Tarefas Pendentes <ListTodo size={18} color="var(--fg-3182ce, #3182ce)" /></div>
-          <div className="value" style={{ color: 'var(--fg-3182ce, #3182ce)' }}>{pendingTasksCount}</div>
+          <div className="title">Tarefas Pendentes <ListTodo size={18} color="var(--fg-3182ce, #2563eb)" /></div>
+          <div className="value" style={{ color: 'var(--fg-3182ce, #2563eb)' }}>{pendingTasksCount}</div>
         </StatCard>
         <StatCard>
           <div className="title">Tarefas Atrasadas <AlertTriangle size={18} color="var(--fg-e53e3e, #e53e3e)" /></div>
@@ -279,7 +279,7 @@ export default function Agenda() {
                           style={{ background: isOverdue ? 'var(--bg-fff5f5, #fff5f5)' : 'var(--bg-ffffff, white)', opacity: task.status === 'CONCLUIDO' ? 0.7 : 1 }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-                            <h4 style={{ margin: 0, color: isOverdue ? 'var(--fg-9b2c2c, #9b2c2c)' : 'var(--fg-2d3748, #2d3748)', fontSize: 15, fontWeight: 800 }}>{task.title}</h4>
+                            <h4 style={{ margin: 0, color: isOverdue ? 'var(--fg-9b2c2c, #9b2c2c)' : 'var(--fg-2d3748, #2d3748)', fontSize: 15, fontWeight: 700 }}>{task.title}</h4>
                             
                             {/* O BOTÃO DE EXCLUIR PARA A EQUIPA */}
                             {!isClient && (
@@ -340,7 +340,7 @@ export default function Agenda() {
                         {isIncome ? <ArrowUpCircle size={20} color="var(--fg-48bb78, #48bb78)" /> : <ArrowDownCircle size={20} color="var(--fg-e53e3e, #e53e3e)" />}
                         <strong style={{ color: 'var(--fg-2d3748, #2d3748)', fontSize: 15 }}>{t.title || t.description}</strong>
                       </div>
-                      <span style={{ fontSize: 18, fontWeight: 800, color: isIncome ? 'var(--fg-38a169, #38a169)' : 'var(--fg-e53e3e, #e53e3e)' }}>
+                      <span style={{ fontSize: 18, fontWeight: 700, color: isIncome ? 'var(--fg-38a169, #38a169)' : 'var(--fg-e53e3e, #e53e3e)' }}>
                          {formatCurrency(t.amount || t.price)}
                       </span>
                     </div>
@@ -390,7 +390,7 @@ export default function Agenda() {
         <ModalOverlay>
           <ModalContent>
             <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-2d3748, #2d3748)' }}>
-              <Calendar color="var(--fg-3182ce, #3182ce)" /> Agendar Obrigação Fiscal
+              <Calendar color="var(--fg-3182ce, #2563eb)" /> Agendar Obrigação Fiscal
             </h2>
             <form onSubmit={handleCreateTask}>
               <FormGroup>
@@ -432,7 +432,7 @@ export default function Agenda() {
               <div style={{ background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-edf2f7, #edf2f7)', padding: '16px', borderRadius: '8px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 600, color: 'var(--fg-2d3748, #2d3748)' }}>
                   <input type="checkbox" checked={isRecurring} onChange={(e) => setIsRecurring(e.target.checked)} style={{ width: '18px', height: '18px' }} />
-                  <Repeat size={18} color="var(--fg-3182ce, #3182ce)" /> Tornar esta obrigação recorrente (Mensal)
+                  <Repeat size={18} color="var(--fg-3182ce, #2563eb)" /> Tornar esta obrigação recorrente (Mensal)
                 </label>
                 {isRecurring && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '26px' }}>
@@ -450,7 +450,7 @@ export default function Agenda() {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 24 }}>
                 <button type="button" onClick={() => setIsModalOpen(false)} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
-                <button type="submit" style={{ background: '#3182ce', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Salvar no Quadro</button>
+                <button type="submit" style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Salvar no Quadro</button>
               </div>
             </form>
           </ModalContent>

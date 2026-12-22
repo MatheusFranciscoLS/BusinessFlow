@@ -253,7 +253,7 @@ const receitaLiquida = receitas - impostos;
           <DREContainer>
             <DRERow $isTotal><span>(+) RECEITA BRUTA DE VENDAS E SERVIÇOS</span><span style={{ color: 'var(--fg-12a454, #12a454)' }}>{formatCurrency(dre.receitas)}</span></DRERow>
             <DRERow $indent><span>(-) Impostos, Taxas e Deduções sobre Vendas</span><span style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.impostos)}</span></DRERow>
-            <DRERow $isTotal style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', borderTop: '2px solid #3182ce', borderBottom: '2px solid #3182ce' }}><span>(=) RECEITA LÍQUIDA</span><span style={{ color: 'var(--fg-2b6cb0, #2b6cb0)' }}>{formatCurrency(dre.receitaLiquida)}</span></DRERow>
+            <DRERow $isTotal style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', borderTop: '2px solid #2563eb', borderBottom: '2px solid #2563eb' }}><span>(=) RECEITA LÍQUIDA</span><span style={{ color: 'var(--fg-2b6cb0, #2b6cb0)' }}>{formatCurrency(dre.receitaLiquida)}</span></DRERow>
             <DRERow $indent><span>(-) Custos com Pessoal e Encargos (Folha / Pró-labore)</span><span style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.pessoal)}</span></DRERow>
             <DRERow $indent><span>(-) Despesas Operacionais e Administrativas</span><span style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.operacionais)}</span></DRERow>
             <DRERow $isTotal style={{ background: 'var(--bg-edf2f7, #edf2f7)' }}><span>(=) RESULTADO OPERACIONAL (EBITDA / LAIR)</span><span>{formatCurrency(dre.lucroOperacional)}</span></DRERow>

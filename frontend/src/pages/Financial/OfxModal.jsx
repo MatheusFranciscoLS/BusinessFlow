@@ -136,7 +136,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
                     <div>
                         <h2 style={{ margin: '0 0 4px 0', color: 'var(--fg-1a202c, #1a202c)', display: 'flex', alignItems: 'center', gap: 8 }}>
-                          <LinkIcon color="var(--fg-3182ce, #3182ce)" /> Conciliação Bancária OFX
+                          <LinkIcon color="var(--fg-3182ce, #2563eb)" /> Conciliação Bancária OFX
                         </h2>
                         <p style={{ margin: 0, color: 'var(--fg-718096, #718096)', fontSize: 14 }}>Cruze o extrato do banco com as contas pendentes de todos os clientes.</p>
                     </div>
@@ -160,23 +160,23 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                           <p style={{ color: 'var(--fg-975a16, #975a16)', margin: '4px 0 0 0', fontSize: 12 }}>As aproximadas têm diferença de valor (até 10%). Confira antes de aprovar.</p>
                         )}
                      </div>
-                     <button onClick={handleConfirmAutoMatches} disabled={isSubmitting} style={{ background: '#38a169', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 800, cursor: 'pointer', transition: '0.2s', boxShadow: '0 4px 10px rgba(56, 161, 105, 0.3)' }}>
+                     <button onClick={handleConfirmAutoMatches} disabled={isSubmitting} style={{ background: '#38a169', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 700, cursor: 'pointer', transition: '0.2s', boxShadow: '0 4px 10px rgba(56, 161, 105, 0.3)' }}>
                         {isSubmitting ? 'A aprovar...' : `Aprovar as ${autoMatches.length} em Lote`}
                      </button>
                   </div>
                 )}
 
                 {bankTransactions.length === 0 && autoMatches.length === 0 ? (
-                    <div style={{ border: '2px dashed var(--bd-cbd5e0, #cbd5e0)', padding: '60px 20px', borderRadius: '16px', textAlign: 'center', background: 'var(--bg-ffffff, white)', position: 'relative' }}>
+                    <div style={{ border: '2px dashed var(--bd-cbd5e0, #cbd5e0)', padding: '60px 20px', borderRadius: 12, textAlign: 'center', background: 'var(--bg-ffffff, white)', position: 'relative' }}>
                         <input type="file" onChange={handleOfxUpload} accept=".ofx" style={{ opacity: 0, position: 'absolute', top:0, left:0, width:'100%', height:'100%', cursor:'pointer' }} />
-                        <UploadCloud size={48} color="var(--fg-3182ce, #3182ce)" style={{ marginBottom: 16 }} />
+                        <UploadCloud size={48} color="var(--fg-3182ce, #2563eb)" style={{ marginBottom: 16 }} />
                         <h3 style={{ margin: '0 0 8px 0', color: 'var(--fg-2d3748, #2d3748)' }}>Arraste o ficheiro .OFX do banco para aqui</h3>
                         <p style={{ margin: 0, color: 'var(--fg-a0aec0, #a0aec0)' }}>Ou clique para procurar no computador.</p>
                     </div>
                 ) : (
                     <>
                       {bankTransactions.length > 0 && pendingTransactions.length > 0 && autoMatches.length === 0 && (
-                        <button onClick={handleRunAutoMatch} style={{ width: '100%', marginBottom: 24, padding: 16, background: 'linear-gradient(90deg, #3182ce 0%, #805ad5 100%)', color: 'white', border: 'none', borderRadius: 12, fontWeight: 800, fontSize: 16, cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8, boxShadow: '0 4px 15px rgba(128, 90, 213, 0.3)' }}>
+                        <button onClick={handleRunAutoMatch} style={{ width: '100%', marginBottom: 24, padding: 16, background: 'linear-gradient(90deg, #2563eb 0%, #805ad5 100%)', color: 'white', border: 'none', borderRadius: 12, fontWeight: 700, fontSize: 16, cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8, boxShadow: '0 4px 15px rgba(128, 90, 213, 0.3)' }}>
                           <Wand2 size={20} /> Executar Robô de Auto-Match (Procurar Pares)
                         </button>
                       )}
@@ -188,10 +188,10 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                               </div>
                               <div style={{ flex: 1, overflowY: 'auto', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
                                   {bankTransactions.map(bt => (
-                                      <div key={bt.id} onClick={() => setSelectedBankTx(bt)} style={{ padding: 16, borderRadius: 8, border: `2px solid ${selectedBankTx?.id === bt.id ? '#3182ce' : 'var(--bd-e2e8f0, #e2e8f0)'}`, background: selectedBankTx?.id === bt.id ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', cursor: 'pointer', transition: 'all 0.2s' }}>
+                                      <div key={bt.id} onClick={() => setSelectedBankTx(bt)} style={{ padding: 16, borderRadius: 8, border: `2px solid ${selectedBankTx?.id === bt.id ? '#2563eb' : 'var(--bd-e2e8f0, #e2e8f0)'}`, background: selectedBankTx?.id === bt.id ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', cursor: 'pointer', transition: 'all 0.2s' }}>
                                           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                                             <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--fg-2d3748, #2d3748)' }}>{bt.description}</span>
-                                            <span style={{ fontWeight: 800, color: bt.type === 'entrada' ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)' }}>{bt.type === 'saida' && '- '}{formatCurrency(bt.amount)}</span>
+                                            <span style={{ fontWeight: 700, color: bt.type === 'entrada' ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)' }}>{bt.type === 'saida' && '- '}{formatCurrency(bt.amount)}</span>
                                           </div>
                                           <span style={{ fontSize: 12, color: 'var(--fg-a0aec0, #a0aec0)' }}>Data: {formatDateDisplay(bt.date)}</span>
                                       </div>
@@ -209,7 +209,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                                           <div key={pt.id} onClick={() => setSelectedSystemTx(pt)} style={{ padding: 16, borderRadius: 8, border: `2px solid ${selectedSystemTx?.id === pt.id ? '#d69e2e' : 'var(--bd-e2e8f0, #e2e8f0)'}`, background: selectedSystemTx?.id === pt.id ? 'var(--bg-fffff0, #fffff0)' : 'var(--bg-ffffff, white)', cursor: 'pointer', transition: 'all 0.2s' }}>
                                               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                                                 <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--fg-2d3748, #2d3748)' }}>{pt.title}</span>
-                                                <span style={{ fontWeight: 800, color: (isIncomeType(pt.type)) ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(pt.amount || pt.price)}</span>
+                                                <span style={{ fontWeight: 700, color: (isIncomeType(pt.type)) ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(pt.amount || pt.price)}</span>
                                               </div>
                                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                 <span style={{ fontSize: 12, color: 'var(--fg-a0aec0, #a0aec0)' }}>Vence: {formatDateDisplay(pt.date)}</span>
@@ -224,19 +224,19 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                           <div style={{ gridColumn: '1 / -1', background: 'var(--bg-ffffff, white)', padding: 20, borderRadius: 12, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                                   <div style={{ textAlign: 'center' }}>
-                                    <div style={{ fontSize: 12, color: 'var(--fg-718096, #718096)', fontWeight: 600, textTransform: 'uppercase' }}>Selecionado (Banco)</div>
-                                    <div style={{ fontSize: 18, fontWeight: 800, color: selectedBankTx ? (selectedBankTx.type === 'entrada' ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)') : 'var(--fg-a0aec0, #a0aec0)' }}>{selectedBankTx ? formatCurrency(selectedBankTx.amount) : 'R$ 0,00'}</div>
+                                    <div style={{ fontSize: 12, color: 'var(--fg-718096, #718096)', fontWeight: 600, }}>Selecionado (Banco)</div>
+                                    <div style={{ fontSize: 18, fontWeight: 700, color: selectedBankTx ? (selectedBankTx.type === 'entrada' ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)') : 'var(--fg-a0aec0, #a0aec0)' }}>{selectedBankTx ? formatCurrency(selectedBankTx.amount) : 'R$ 0,00'}</div>
                                   </div>
                                   <LinkIcon size={24} color="#cbd5e0" />
                                   <div style={{ textAlign: 'center' }}>
-                                    <div style={{ fontSize: 12, color: 'var(--fg-718096, #718096)', fontWeight: 600, textTransform: 'uppercase' }}>Selecionado (Sistema)</div>
-                                    <div style={{ fontSize: 18, fontWeight: 800, color: selectedSystemTx ? ((isIncomeType(selectedSystemTx.type)) ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)') : 'var(--fg-a0aec0, #a0aec0)' }}>{selectedSystemTx ? formatCurrency(selectedSystemTx.amount || selectedSystemTx.price) : 'R$ 0,00'}</div>
+                                    <div style={{ fontSize: 12, color: 'var(--fg-718096, #718096)', fontWeight: 600, }}>Selecionado (Sistema)</div>
+                                    <div style={{ fontSize: 18, fontWeight: 700, color: selectedSystemTx ? ((isIncomeType(selectedSystemTx.type)) ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)') : 'var(--fg-a0aec0, #a0aec0)' }}>{selectedSystemTx ? formatCurrency(selectedSystemTx.amount || selectedSystemTx.price) : 'R$ 0,00'}</div>
                                   </div>
                               </div>
-                              <button onClick={handleCreateFromBank} disabled={!selectedBankTx} title="Para tarifas, juros e rendimentos que só existem no banco" style={{ background: 'var(--bg-ffffff, white)', color: selectedBankTx ? 'var(--fg-3182ce, #3182ce)' : 'var(--fg-a0aec0, #a0aec0)', border: `1px solid ${selectedBankTx ? '#3182ce' : 'var(--bd-cbd5e0, #cbd5e0)'}`, padding: '16px 24px', borderRadius: 8, fontSize: 14, fontWeight: 700, cursor: selectedBankTx ? 'pointer' : 'not-allowed' }}>
+                              <button onClick={handleCreateFromBank} disabled={!selectedBankTx} title="Para tarifas, juros e rendimentos que só existem no banco" style={{ background: 'var(--bg-ffffff, white)', color: selectedBankTx ? 'var(--fg-3182ce, #2563eb)' : 'var(--fg-a0aec0, #a0aec0)', border: `1px solid ${selectedBankTx ? '#2563eb' : 'var(--bd-cbd5e0, #cbd5e0)'}`, padding: '16px 24px', borderRadius: 8, fontSize: 14, fontWeight: 700, cursor: selectedBankTx ? 'pointer' : 'not-allowed' }}>
                                 Lançar como tarifa / despesa
                               </button>
-                              <button onClick={handleConciliate} disabled={!selectedBankTx || !selectedSystemTx} style={{ background: (!selectedBankTx || !selectedSystemTx) ? 'var(--bg-cbd5e0, #cbd5e0)' : '#3182ce', color: 'white', border: 'none', padding: '16px 32px', borderRadius: 8, fontSize: 16, fontWeight: 700, cursor: (!selectedBankTx || !selectedSystemTx) ? 'not-allowed' : 'pointer', transition: '0.2s', boxShadow: '0 4px 6px rgba(49, 130, 206, 0.2)' }}>
+                              <button onClick={handleConciliate} disabled={!selectedBankTx || !selectedSystemTx} style={{ background: (!selectedBankTx || !selectedSystemTx) ? 'var(--bg-cbd5e0, #cbd5e0)' : '#2563eb', color: 'white', border: 'none', padding: '16px 32px', borderRadius: 8, fontSize: 16, fontWeight: 700, cursor: (!selectedBankTx || !selectedSystemTx) ? 'not-allowed' : 'pointer', transition: '0.2s', boxShadow: '0 4px 6px rgba(49, 130, 206, 0.2)' }}>
                                 Conciliar Par Manualmente
                               </button>
                           </div>

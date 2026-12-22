@@ -106,7 +106,7 @@ export default function Team() {
               {isOwner && <option value="SOCIO">Sócio</option>}
             </select>
           </div>
-          <button type="submit" style={{ marginTop: 16, background: '#3182ce', color: 'white', border: 'none', borderRadius: 8, padding: '12px 20px', fontWeight: 700, cursor: 'pointer' }}>
+          <button type="submit" style={{ marginTop: 16, background: '#2563eb', color: 'white', border: 'none', borderRadius: 8, padding: '12px 20px', fontWeight: 700, cursor: 'pointer' }}>
             Adicionar à equipe
           </button>
         </form>
