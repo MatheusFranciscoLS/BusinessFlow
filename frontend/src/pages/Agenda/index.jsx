@@ -100,7 +100,7 @@ export default function Agenda() {
 
   async function handleCreateTask(e) {
     e.preventDefault();
-    const tId = toast.loading("A criar prazo...");
+    const tId = toast.loading("Criando prazo...");
     try {
       // 🔥 AQUI ENVIAMOS A ORDEM DE REPETIÇÃO PARA O SERVIDOR!
       await api.post('/tasks', { ...form, companyId: queryCompany, installments: isRecurring ? installments : 1 });
@@ -113,7 +113,7 @@ export default function Agenda() {
 
   async function handleDeleteTask(taskId) {
     if(!window.confirm("Apagar esta obrigação do quadro?")) return;
-    const tId = toast.loading("A excluir...");
+    const tId = toast.loading("Excluindo...");
     try {
       await api.delete(`/tasks/${taskId}`);
       mutateTasks();
@@ -145,7 +145,7 @@ export default function Agenda() {
 
   async function handleAutoScan() {
     setIsScanning(true);
-    const tId = toast.loading("A verificar Certificados Digitais...");
+    const tId = toast.loading("Verificando Certificados Digitais...");
     try {
       const res = await api.post('/tasks/auto-scan', { companyId: queryCompany });
       if (res.data.newTasksGenerated > 0) {
@@ -161,7 +161,7 @@ export default function Agenda() {
   // --- BPO LOGIC ---
   async function handlePayBoleto(t) {
     if (!window.confirm(`Dar baixa em: ${t.title || t.description}? O valor constará como PAGO no módulo Financeiro.`)) return;
-    const toastId = toast.loading('A processar conciliação...');
+    const toastId = toast.loading('Processando conciliação...');
     try {
         const formData = new FormData();
         formData.append('title', t.title || t.description); 
@@ -217,7 +217,7 @@ export default function Agenda() {
             )}
             {activeTab === 'KANBAN' && (
               <SecondaryButton type="button" className="extra" onClick={handleAutoScan} disabled={isScanning}>
-                <Zap size={18} /> {isScanning ? 'A verificar...' : 'Varredura de Prazos'}
+                <Zap size={18} /> {isScanning ? 'Verificando...' : 'Varredura de Prazos'}
               </SecondaryButton>
             )}
             <PrimaryButton type="button" className="main" onClick={() => setIsModalOpen(true)}>
@@ -275,7 +275,7 @@ export default function Agenda() {
       {activeTab === 'KANBAN' && (
         <div style={{ marginBottom: 40 }}>
           {!tasks ? (
-            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>A carregar quadro fiscal...</p>
+            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando quadro fiscal...</p>
           ) : (
             <KanbanBoard>
               {COLUMNS.map(col => (
@@ -345,7 +345,7 @@ export default function Agenda() {
       {activeTab === 'BPO' && (
         <div>
           {!allTransactions ? (
-             <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>A carregar radar financeiro...</p>
+             <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando radar financeiro...</p>
           ) : pendingTransactions.length === 0 ? (
             <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-c6f6d5, #c6f6d5)', padding: 24, borderRadius: 12, color: 'var(--fg-22543d, #22543d)', display: 'flex', alignItems: 'center', gap: 12 }}>
               <CheckCircle size={24} /> <strong>Excelente!</strong> Não existem pendências financeiras para o período.
@@ -410,7 +410,7 @@ export default function Agenda() {
 
       {/* MODAL KANBAN */}
       {isModalOpen && !isClient && (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Obrigação">
           <ModalContent>
             <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-2d3748, #2d3748)' }}>
               <Calendar color="var(--fg-3182ce, #2563eb)" /> Agendar Obrigação Fiscal
@@ -468,7 +468,7 @@ export default function Agenda() {
 
               <FormGroup>
                 <label>Instruções / Notas</label>
-                <textarea rows="3" value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Observações para a equipa (opcional)..." style={{ fontFamily: 'inherit' }} />
+                <textarea rows="3" value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Observações para a equipe (opcional)..." style={{ fontFamily: 'inherit' }} />
               </FormGroup>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 24 }}>

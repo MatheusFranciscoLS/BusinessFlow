@@ -5,19 +5,10 @@ import bcrypt from "bcryptjs";
 import * as authController from "../controllers/auth.controller.js";
 import { authMiddleware } from "../middlewares/auth.js";
 import { requireManager } from "../middlewares/roles.js";
+import { verifiedUserId } from "../middlewares/rateLimit.js";
 import prisma from "../config/prisma.js";
 
 const router = Router();
-
-// Limite mais apertado nas rotas que testam senha ou disparam e-mail.
-const sensitiveLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  skip: () => process.env.NODE_ENV === "test",
-  message: { error: "Muitas tentativas. Tente novamente em 15 minutos." },
-});
 
 // Login: só as tentativas erradas contam. Por e-mail (segura a força bruta numa conta, venha de onde vier)
 // e por IP. shortcut: o login chega pelo proxy da Vercel, então o IP é o dela e é compartilhado.
@@ -34,11 +25,26 @@ const loginLimiter = (limit, keyGenerator) =>
   });
 const byIp = (req) => ipKeyGenerator(req.ip);
 const byEmail = (req) => String(req.body?.email || "").trim().toLowerCase() || byIp(req);
+// Mesmo motivo do login: o IP pode ser o do proxy, então o limite apertado é por conta, não por rede.
+const byAccount = (req) => verifiedUserId(req) || byEmail(req);
+
+const sensitive = (limit, keyGenerator) =>
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit,
+    keyGenerator,
+    standardHeaders: true,
+    legacyHeaders: false,
+    skip: () => process.env.NODE_ENV === "test",
+    message: { error: "Muitas tentativas. Tente novamente em 15 minutos." },
+  });
+// Um contador por rota: esgotar "esqueci a senha" não trava o cadastro nem a troca de senha.
+const perAccount = () => [sensitive(100, byIp), sensitive(10, byAccount)];
 
 router.get("/config", authController.publicConfig);
 router.post("/login", loginLimiter(100, byIp), loginLimiter(10, byEmail), authController.login);
 router.post("/login-code", loginLimiter(100, byIp), authController.loginCode);
-router.post("/two-factor", sensitiveLimiter, authMiddleware, authController.twoFactor);
+router.post("/two-factor", ...perAccount(), authMiddleware, authController.twoFactor);
 // Limite maior: uma apresentação para uma turma sai quase toda do mesmo IP.
 const demoLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -49,9 +55,9 @@ const demoLimiter = rateLimit({
   message: { error: "Muitas entradas na demonstração. Tente novamente em 15 minutos." },
 });
 router.post("/demo-login", demoLimiter, authController.demoLogin);
-router.post("/register", sensitiveLimiter, authController.register);
-router.post("/forgot-password", sensitiveLimiter, authController.forgotPassword);
-router.post("/reset-password", sensitiveLimiter, authController.resetPassword);
+router.post("/register", ...perAccount(), authController.register);
+router.post("/forgot-password", ...perAccount(), authController.forgotPassword);
+router.post("/reset-password", sensitive(100, byIp), authController.resetPassword);
 router.post("/refresh-token", authController.refreshToken);
 router.post("/logout", authController.logout);
 

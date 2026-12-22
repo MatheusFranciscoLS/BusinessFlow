@@ -93,7 +93,7 @@ export async function remove(req, res) {
     await documentService.deleteDocument(req.companyId, req.params.id);
     await deleteStoredFile(existingDoc.fileUrl);
 
-    // 🔥 3. ESPIÃO: Alarme disparado na exclusão do ficheiro!
+    // 🔥 3. ESPIÃO: Alarme disparado na exclusão do arquivo!
     await registerLog(
       req.companyId,
       req.actor,

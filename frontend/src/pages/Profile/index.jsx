@@ -93,7 +93,7 @@ export default function Profile() {
     if (avatar) formData.append('avatar', avatar);
     if (removeAvatar) formData.append('removeAvatar', 'true');
 
-    const tId = toast.loading('A atualizar o perfil da agência...');
+    const tId = toast.loading('Atualizando o perfil da agência...');
     try {
       const response = await api.put('/profile', formData);
       if (updateUserData) {
@@ -136,9 +136,11 @@ export default function Profile() {
     setIsCompanyModalOpen(true);
   }
 
-  async function handleDeleteCompany(id) {
-    if (!window.confirm("ATENÇÃO: Excluir esta empresa apagará permanentemente TODO o financeiro, DRE e configurações vinculadas a ela. Tem a certeza absoluta?")) return;
-    const tId = toast.loading('A excluir a empresa...');
+  async function handleDeleteCompany({ id, name }) {
+    const typed = window.prompt(`ATENÇÃO: excluir a empresa apaga para sempre o financeiro, o DRE e as configurações dela.\n\nPara confirmar, digite o nome da empresa: ${name}`);
+    if (typed === null) return;
+    if (typed.trim() !== name.trim()) return toast.error('O nome não confere. Nada foi excluído.');
+    const tId = toast.loading('Excluindo a empresa...');
     try {
       await api.delete(`/companies/${id}`);
       toast.success("Empresa excluída permanentemente!", { id: tId });
@@ -151,7 +153,7 @@ export default function Profile() {
 
   async function handleSaveCompany(e) {
     e.preventDefault();
-    const tId = toast.loading('A guardar dados da empresa...');
+    const tId = toast.loading('Salvando dados da empresa...');
     try {
       const payload = { name: companyName, document: companyDocument, pixKey: companyPixKey, billingReminders: companyReminders };
       if (editingCompanyId) {
@@ -170,7 +172,7 @@ export default function Profile() {
 
   async function handleGenerateAccess(e) {
     e.preventDefault();
-    const tId = toast.loading('A encriptar e gerar credenciais...');
+    const tId = toast.loading('Gerando credenciais...');
     try {
       await api.post('/auth/client-account', { ...accessForm, companyId: activeCompanyForAccess.id });
       toast.success('Acesso concedido com sucesso!', { id: tId });
@@ -183,7 +185,7 @@ export default function Profile() {
 
   async function handleRevokeAccess(userId) {
     if (!window.confirm("Atenção: Tem certeza que deseja revogar o acesso deste cliente? Ele não poderá mais entrar no Portal do Cliente.")) return;
-    const tId = toast.loading('A revogar o acesso do sistema...');
+    const tId = toast.loading('Revogando o acesso...');
     try {
       await api.delete(`/auth/client-account/${userId}`);
       toast.success('Acesso bloqueado com sucesso!', { id: tId });
@@ -199,7 +201,7 @@ export default function Profile() {
     if (!newKeyName) return toast.error("Dê um nome à integração.");
 
     setIsGeneratingKey(true);
-    const tId = toast.loading("A gerar chave de alta segurança...");
+    const tId = toast.loading("Gerando chave de alta segurança...");
 
     try {
       await api.post('/apikeys', { name: newKeyName });
@@ -214,7 +216,7 @@ export default function Profile() {
   }
 
   async function handleRevokeKey(id) {
-    if (!window.confirm("Atenção: Sistemas a usar esta chave perderão o acesso imediatamente. Confirmar?")) return;
+    if (!window.confirm("Atenção: Sistemas que usam esta chave perderão o acesso imediatamente. Confirmar?")) return;
     try {
       await api.delete(`/apikeys/${id}`);
       toast.success("Chave revogada e destruída.");
@@ -342,7 +344,7 @@ export default function Profile() {
       <ProfileCard style={{ padding: '32px', border: '1px solid var(--bd-edf2f7, #edf2f7)', borderRadius: 12 }}>
         <CompanyList>
           {!userCompanies ? (
-            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 20, textAlign: 'center' }}>A carregar ecossistema...</p>
+            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 20, textAlign: 'center' }}>Carregando ecossistema...</p>
           ) : userCompanies.map(comp => (
             <CompanyItem key={comp.id}>
               <div className="info" style={{ marginBottom: 20 }}>
@@ -362,7 +364,7 @@ export default function Profile() {
                 <button type="button" onClick={() => handleEditCompany(comp)} title="Editar Estrutura" style={{ padding: '10px', borderRadius: 8, background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', color: 'var(--fg-4a5568, #4a5568)', cursor: 'pointer', transition: '0.2s' }}>
                   <Edit size={18} />
                 </button>
-                <button type="button" onClick={() => handleDeleteCompany(comp.id)} title="Excluir Definitivamente" style={{ padding: '10px', borderRadius: 8, background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', color: 'var(--fg-e53e3e, #e53e3e)', cursor: 'pointer', transition: '0.2s' }}>
+                <button type="button" onClick={() => handleDeleteCompany(comp)} title="Excluir Definitivamente" style={{ padding: '10px', borderRadius: 8, background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', color: 'var(--fg-e53e3e, #e53e3e)', cursor: 'pointer', transition: '0.2s' }}>
                   <Trash2 size={18} />
                 </button>
               </div>
@@ -406,14 +408,14 @@ export default function Profile() {
               disabled={isGeneratingKey}
               style={{ background: '#2563eb', padding: '0 24px', display: 'flex', alignItems: 'center', gap: '8px', height: '48px' }}
             >
-              <Plus size={18} /> {isGeneratingKey ? 'A gerar...' : 'Gerar Chave'}
+              <Plus size={18} /> {isGeneratingKey ? 'Gerando...' : 'Gerar Chave'}
             </ActionButton>
           </form>
         </div>
 
         <div style={{ display: 'grid', gap: '16px' }}>
           {!apiKeys ? (
-            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>A carregar chaves...</p>
+            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando chaves...</p>
           ) : apiKeys.length === 0 ? (
             <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Nenhuma chave ativa no momento.</p>
           ) : (
@@ -446,7 +448,7 @@ export default function Profile() {
       {/* MODAIS DO SISTEMA                            */}
       {/* ========================================== */}
       {isCompanyModalOpen && (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Dados da empresa">
           <ModalContent style={{ maxWidth: 500 }}>
             <h2 style={{ marginBottom: 24, color: 'var(--fg-2d3748, #2d3748)' }}>
               {editingCompanyId ? 'Editar Dados da Empresa' : 'Adicionar Nova Empresa'}
@@ -494,7 +496,7 @@ export default function Profile() {
       )}
 
       {activeCompanyForAccess && (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Acessos do portal do cliente">
           <ModalContent style={{ maxWidth: 650, background: 'var(--bg-f8fafc, #f8fafc)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 32 }}>
               <div>
@@ -517,7 +519,7 @@ export default function Profile() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxHeight: 250, overflowY: 'auto' }}>
                 {!clientAccesses ? (
-                  <p style={{ fontSize: 14, color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 20 }}>A carregar base de segurança...</p>
+                  <p style={{ fontSize: 14, color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 20 }}>Carregando base de segurança...</p>
                 ) : clientAccesses.length === 0 ? (
                   <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', fontSize: 14, margin: 0, textAlign: 'center', padding: 30, background: 'var(--bg-f7fafc, #f7fafc)', borderRadius: 8, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
                     O Portal do Cliente está vazio. Gere as credenciais abaixo para os sócios desta empresa.

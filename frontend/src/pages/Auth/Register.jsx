@@ -77,7 +77,7 @@ export default function Register() {
             </InputGroup>
 
             <Button type="submit" disabled={loading} style={{ marginTop: 8 }}>
-              {loading ? 'A configurar ambiente de dados...' : 'Criar Conta Gratuita'}
+              {loading ? 'Configurando ambiente de dados...' : 'Criar Conta Gratuita'}
             </Button>
           </Form>
 

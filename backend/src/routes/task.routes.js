@@ -20,7 +20,7 @@ router.use(async (req, res, next) => {
     const userId = req.user?.id || req.userId;
     const loggedUser = await prisma.user.findUnique({ where: { id: userId } });
     if (!loggedUser)
-      return res.status(401).json({ error: "Utilizador inválido." });
+      return res.status(401).json({ error: "Usuário inválido." });
 
     req.query.role = loggedUser.role;
     req.query.userEmail = loggedUser.email;

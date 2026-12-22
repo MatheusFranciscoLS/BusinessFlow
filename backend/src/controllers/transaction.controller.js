@@ -67,7 +67,7 @@ export async function create(req, res) {
         currentUser,
         "CREATE",
         "FINANCEIRO",
-        `Registou o lançamento: ${title} no valor de R$ ${parsedAmount}`,
+        `Registrou o lançamento: ${title} no valor de R$ ${parsedAmount}`,
       );
 
       return res.status(201).json(transaction);

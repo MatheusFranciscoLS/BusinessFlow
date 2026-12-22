@@ -88,7 +88,7 @@ export async function sendDocumentNotification(
             <span style="font-size: 16px; color: #2d3748; font-weight: bold;">${escapeHtml(documentName)}</span>
           </div>
           
-          <p style="font-size: 15px;">Aceda ao seu Cofre Digital para visualizar ou baixar o ficheiro de forma segura.</p>
+          <p style="font-size: 15px;">Acesse o seu Cofre Digital para visualizar ou baixar o arquivo de forma segura.</p>
           
           <a href="${FRONTEND_URL}" style="display: inline-block; background: #3182ce; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; margin-top: 16px;">Acessar Portal do Cliente</a>
           

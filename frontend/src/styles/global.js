@@ -9,6 +9,12 @@ export default createGlobalStyle`
     box-sizing: border-box;
   }
 
+  /* Quem navega pelo teclado precisa ver onde está. */
+  *:focus-visible {
+    outline: 2px solid #3182ce !important;
+    outline-offset: 2px;
+  }
+
   body {
     background: var(--bg-pagina, #f7fafc); 
     -webkit-font-smoothing: antialiased;

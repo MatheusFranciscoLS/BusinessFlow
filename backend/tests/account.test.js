@@ -46,3 +46,18 @@ describe("conta e portal", () => {
     expect(await prisma.refreshToken.count()).toBe(0);
   });
 });
+
+describe("limite de tentativas", () => {
+  it("esgotar o limite de um e-mail não bloqueia o outro", async () => {
+    const before = process.env.NODE_ENV;
+    process.env.NODE_ENV = "production"; // os limites são desligados em teste
+    try {
+      const ask = (email) => api().post("/api/auth/forgot-password").send({ email });
+      for (let i = 0; i < 10; i++) await ask("um@teste.local");
+      expect((await ask("um@teste.local")).status).toBe(429);
+      expect((await ask("outro@teste.local")).status).not.toBe(429);
+    } finally {
+      process.env.NODE_ENV = before;
+    }
+  });
+});

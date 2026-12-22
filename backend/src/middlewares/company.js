@@ -4,7 +4,7 @@ export async function companyMiddleware(req, res, next) {
   try {
     const userId = req.userId || (req.user && req.user.id);
     if (!userId)
-      return res.status(401).json({ error: "Utilizador não autenticado." });
+      return res.status(401).json({ error: "Usuário não autenticado." });
 
     // 🔥 OTIMIZAÇÃO DE PERFORMANCE MÁXIMA: Traz apenas o necessário (sem carregar senhas e dados pesados)
     const currentUser = await prisma.user.findUnique({
@@ -15,7 +15,7 @@ export async function companyMiddleware(req, res, next) {
     if (!currentUser)
       return res
         .status(401)
-        .json({ error: "Utilizador não encontrado no banco." });
+        .json({ error: "Usuário não encontrado no banco." });
 
     // Quem está agindo, para o log de auditoria (vem do banco, não da requisição).
     req.actor = { name: currentUser.name, role: currentUser.role };

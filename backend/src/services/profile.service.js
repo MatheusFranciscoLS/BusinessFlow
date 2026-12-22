@@ -17,13 +17,13 @@ export async function getProfile(userId) {
       twoFactor: true,
     },
   });
-  if (!user) throw new Error("Utilizador não encontrado.");
+  if (!user) throw new Error("Usuário não encontrado.");
   return user;
 }
 
 export async function updateProfile(userId, data, avatarPath) {
   const user = await prisma.user.findUnique({ where: { id: userId } });
-  if (!user) throw new Error("Utilizador não encontrado.");
+  if (!user) throw new Error("Usuário não encontrado.");
 
   const updateData = {
     name: data.name || user.name,

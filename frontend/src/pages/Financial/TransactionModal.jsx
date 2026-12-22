@@ -31,7 +31,7 @@ export default function TransactionModal({ transaction, clients, categories, com
     }
 
     setIsSubmitting(true);
-    const toastId = toast.loading('A guardar transação...');
+    const toastId = toast.loading('Salvando transação...');
     try {
         const apiType = type === 'income' ? 'entrada' : 'saida';
         const formData = new FormData();
@@ -67,7 +67,7 @@ export default function TransactionModal({ transaction, clients, categories, com
     }
 
     return (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Lançamento">
             <ModalContent style={{ maxWidth: 650 }}>
                 <h2 style={{ marginBottom: 20 }}>{transaction ? 'Editar' : 'Novo Lançamento'} Financeiro</h2>
                 <form onSubmit={handleSave}>
@@ -176,7 +176,7 @@ export default function TransactionModal({ transaction, clients, categories, com
                     {/* BOTÕES DE AÇÃO */}
                     <ModalActions>
                       <button type="button" className="cancel" onClick={onClose} disabled={isSubmitting}>Cancelar</button>
-                      <button type="submit" className="save" disabled={isSubmitting}>{isSubmitting ? 'A salvar...' : 'Confirmar Lançamento'}</button>
+                      <button type="submit" className="save" disabled={isSubmitting}>{isSubmitting ? 'Salvando...' : 'Confirmar Lançamento'}</button>
                     </ModalActions>
                 </form>
             </ModalContent>

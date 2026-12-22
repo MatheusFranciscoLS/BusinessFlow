@@ -24,7 +24,7 @@
     "multer": "^2.1.1",
     "node-cron": "^4.2.1",
     "node-ofx-parser": "^0.5.1",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^10.6.10",
     "prisma": "5.16",
     "uuid": "^13.0.0",
     "zod": "^4.1.12"

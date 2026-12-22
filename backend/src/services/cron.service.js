@@ -60,7 +60,7 @@ export function startCronJobs() {
             await prisma.task.create({
               data: {
                 title: `🚨 Renovar e-CNPJ: ${client.fullName.split(" ")[0]}`,
-                description: `O certificado digital deste cliente vence em 30 dias. Entre em contacto para providenciar a renovação antes que o escritório perca o acesso às emissões fiscais.`,
+                description: `O certificado digital deste cliente vence em 30 dias. Entre em contato para providenciar a renovação antes que o escritório perca o acesso às emissões fiscais.`,
                 status: "A_FAZER",
                 priority: "ALTA", // Ganha a cor amarela/laranja no seu front-end!
                 dueDate: client.certificateExpiry,

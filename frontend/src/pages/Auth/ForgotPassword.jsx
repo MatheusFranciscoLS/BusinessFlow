@@ -52,7 +52,7 @@ export default function ForgotPassword() {
             </InputGroup>
 
             <Button type="submit" disabled={loading}>
-              {loading ? 'A processar solicitação...' : 'Enviar Link de Recuperação'}
+              {loading ? 'Processando solicitação...' : 'Enviar Link de Recuperação'}
             </Button>
           </Form>
 
