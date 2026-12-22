@@ -250,7 +250,6 @@ export const Table = styled.table`
     .col-client {
       order: 3;
       margin-bottom: 4px;
-      opacity: 0.8;
     }
 
     /* 4. Valor (Grande Destaque no Meio) */
