@@ -79,7 +79,7 @@ export default function Layout() {
           )}
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 40 }}>
-            {/* 🔥 Borda azul iluminada e fundo de vidro */}
+            {/* Borda azul iluminada e fundo de vidro */}
             <div style={{ width: 42, height: 42, borderRadius: '50%', overflow: 'hidden', background: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid var(--bd-60a5fa, #60a5fa)', boxShadow: '0 0 10px rgba(96, 165, 250, 0.2)' }}>
               {user?.avatarUrl ? (
                 <img src={`${api.defaults.baseURL.replace('/api', '')}${user.avatarUrl}`} alt="User" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />

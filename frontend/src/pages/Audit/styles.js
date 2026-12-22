@@ -22,14 +22,14 @@ export const LogTable = styled.div`
   border-radius: ${(props) => props.theme.sizes.borderRadius};
   overflow: hidden;
 
-  /* 🔥 NO MOBILE, O FUNDO SOME PARA OS CARTÕES RESPIRAREM */
+  /* NO MOBILE, O FUNDO SOME PARA OS CARTÕES RESPIRAREM */
   @media (max-width: 768px) {
     background: transparent;
     box-shadow: none;
   }
 `;
 
-/* 🔥 ESCONDE O CABEÇALHO NO TELEMÓVEL */
+/* ESCONDE O CABEÇALHO NO TELEMÓVEL */
 export const TableHeader = styled.div`
   display: grid;
   grid-template-columns: 180px 150px 120px 1fr;
@@ -62,7 +62,7 @@ export const LogRow = styled.div`
     border-bottom: none;
   }
 
-  /* 🔥 A MÁGICA: TRANSFORMA LINHA EM CARTÃO NO MOBILE */
+  /* A TRANSFORMA LINHA EM CARTÃO NO MOBILE */
   @media (max-width: 768px) {
     display: flex;
     flex-direction: column;

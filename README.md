@@ -27,8 +27,10 @@
 
 <br>
 
+<p align="center"><strong>Experimente sem cadastro:</strong> no link acima, entre como <em>gestor</em> ou como <em>cliente</em>. A primeira carga pode levar cerca de 1 minuto (servidor gratuito).</p>
+
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/ce77fd99-d429-48e5-b887-285d3a764090" alt="Dashboard BusinessFlow" width="100%">
+  <img src="docs/prints/inicio.jpg" alt="Início do gestor" width="100%">
 </div>
 
 ---
@@ -47,7 +49,7 @@ Ele centraliza:
 - **Auditoria:** registro de quem fez o quê em cada módulo.
 - **Portal do cliente** e **API pública com chave** para integrações.
 
-Este projeto demonstra isolamento de dados entre empresas, autenticação com JWT e refresh token, validação de entradas e testes de API contra um PostgreSQL de verdade. A demonstração pública usa dados fictícios e é somente leitura. Ela acompanha o calendário: na primeira entrada de um mês novo (ou se ainda não existir), o servidor recarrega os dados de exemplo com as datas do mês corrente, sem rotina agendada e sem manter o servidor acordado.
+Este projeto demonstra isolamento de dados entre empresas, autenticação com JWT e refresh token, validação de entradas e testes de API contra um PostgreSQL de verdade. A demonstração pública usa dados fictícios e é somente leitura. Ela acompanha o calendário: na primeira entrada de um mês novo (ou se ainda não existir), o servidor recarrega os dados de exemplo com as datas do mês corrente, sem rotina agendada para isso (a única rotina externa acorda a API uma vez por dia, para os avisos de cobrança).
 
 ---
 
@@ -80,7 +82,10 @@ Este projeto demonstra isolamento de dados entre empresas, autenticação com JW
 - **Helpdesk:** chamados com troca de mensagens entre o escritório e o cliente.
 - **Auditoria:** registro de quem fez o quê (criar, alterar, excluir) em cada módulo.
 - **API pública com chave** (`x-api-key`), para integrações que precisam listar dados da empresa.
-- **Dois perfis de acesso:** o gestor (ADMIN) e o cliente (CLIENT), que só enxerga o que é da sua empresa.
+- **Perfis de acesso:** gestor e cliente (portal), que só enxerga o que é seu.
+- **Equipe:** dono, sócio e analista, com permissões diferentes.
+- **Verificação em duas etapas** por código enviado por e-mail.
+- **Privacidade (LGPD):** aceite dos termos, exportação dos próprios dados e exclusão do acesso ao portal.
 
 ---
 
@@ -104,6 +109,8 @@ PORT=3001
 # Opcional, só para o envio de e-mails:
 EMAIL_USER=""
 EMAIL_PASS=""
+# Opcional, para testar a demonstração localmente (rode antes: npm run seed:demo):
+DEMO_MODE=true
 ```
 
 Crie as tabelas, carregue os dados de exemplo e inicie:
@@ -170,6 +177,9 @@ erDiagram
     Client ||--o{ Task : "tem"
     Client ||--o{ Ticket : "abre"
     Client ||--o{ User : "acessa por"
+    Company ||--o{ CompanyMember : "tem equipe"
+    User ||--o{ CompanyMember : "participa"
+    Client ||--o{ DocumentRequest : "recebe pedido"
     Ticket ||--o{ TicketMessage : "contém"
 ```
 
@@ -214,21 +224,40 @@ npm test
 
 ## 🔭 Próximos passos
 
-Pontos que eu melhoraria, olhando o código hoje:
-
-- **Ampliar os testes do front-end** para as telas grandes (Financeiro, Perfil, Clientes); hoje cobrem o Início, a Competência, os Pedidos, o Pix e a entrada.
-- **Um só padrão visual nas telas**: hoje há estilos inline, `styles.js` e componentes compartilhados misturados.
+- **Ampliar os testes do front-end** para as telas grandes (Perfil, Clientes, Agenda).
+- **Um só padrão visual nas telas**: ainda há estilos inline, `styles.js` e componentes compartilhados misturados.
 
 ---
 
 ## 📸 Telas da Aplicação
 
-### 🔐 Tela de Login
+### Entrada, com acesso à demonstração
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/78dfd409-c374-4797-91e9-d5c741125919" width="100%">
+  <img src="docs/prints/entrada.jpg" alt="Tela de entrada" width="100%">
 </div>
 
-### 📊 Dashboard & KPIs
+### Mapa da competência
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/ce77fd99-d429-48e5-b887-285d3a764090" width="100%">
+  <img src="docs/prints/competencia.jpg" alt="Mapa da competência" width="100%">
 </div>
+
+### Financeiro
+<div align="center">
+  <img src="docs/prints/financeiro.jpg" alt="Financeiro" width="100%">
+</div>
+
+### Tarefas e prazos
+<div align="center">
+  <img src="docs/prints/tarefas.jpg" alt="Quadro de tarefas" width="100%">
+</div>
+
+### Portal do cliente, no celular
+<div align="center">
+  <img src="docs/prints/portal-celular.jpg" alt="Portal do cliente no celular" width="300">
+</div>
+
+---
+
+## Licença
+
+[MIT](LICENSE)

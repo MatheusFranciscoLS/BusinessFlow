@@ -11,7 +11,7 @@ const router = Router();
 router.use(authMiddleware);
 router.use(companyMiddleware);
 
-// 🔥 2. INTERCEPTOR ZERO TRUST (Prova de Balas)
+// 2. INTERCEPTOR ZERO TRUST ( )
 router.use(async (req, res, next) => {
   try {
     const userId = req.user?.id || req.userId;

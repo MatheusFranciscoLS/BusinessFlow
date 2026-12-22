@@ -44,7 +44,7 @@ export default function Clients() {
   
   const [isSearchingCnpj, setIsSearchingCnpj] = useState(false); 
 
-  // 🤖 O NOVO ROBÔ DA RECEITA FEDERAL (BRASIL API)
+  // O NOVO ROBÔ DA RECEITA FEDERAL (BRASIL API)
   async function handleSearchCNPJ() {
     // Limpa a máscara para enviar apenas os números
     const cleanCnpj = form.document.replace(/\D/g, ''); 
@@ -108,7 +108,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
     }, { total: 0, mrr: 0, inadimplentes: 0 });
   }, [clients]);
 
-  // 🔥 GERA A DATA DE HOJE PARA BLOQUEAR O PASSADO NO INPUT
+  // GERA A DATA DE HOJE PARA BLOQUEAR O PASSADO NO INPUT
 
   function handleOpenNew() {
     setEditingId(null);
@@ -200,7 +200,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
         <PrimaryButton type="button" onClick={handleOpenNew}><Plus size={18} /> Novo Cliente</PrimaryButton>
       </PageHeader>
 
-{/* 🔥 DASHBOARD EXECUTIVO DO CRM */}
+{/* DASHBOARD EXECUTIVO DO CRM */}
       <SummaryGrid>
         <SummaryCard>
           <div className="icon"><Users size={28} /></div>
@@ -247,7 +247,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               onClick={(e) => { if (!e.target.closest('a, button')) setOpenId(openId === client.id ? null : client.id); }}
             >
 <div className="card-header" style={{ gap: 16 }}>
-                {/* 🔥 AVATAR COM A INICIAL DA EMPRESA */}
+                {/* AVATAR COM A INICIAL DA EMPRESA */}
                 <Avatar>{client.fullName.charAt(0).toUpperCase()}</Avatar>
 <div style={{ flex: 1, minWidth: 0 }}>
                   <button type="button" className="client-name" aria-expanded={openId === client.id} onClick={() => setOpenId(openId === client.id ? null : client.id)}>
@@ -314,7 +314,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 <input required value={form.fullName} onChange={e => setForm({...form, fullName: e.target.value})} placeholder="Ex: Clínica Sorriso LTDA" />
               </FormGroup>
 
-              {/* 🔥 MÁGICA 1: O bloco de CNPJ responsivo */}
+              {/* O bloco de CNPJ responsivo */}
               <FormRow $columns="1fr 2fr">
                 <FormGroup>
                   <label>CNPJ da Empresa *</label>
@@ -357,7 +357,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 </FormGroup>
               </FormRow>
 
-              {/* 🔥 MÁGICA 2: Honorários e Status empilhados no mobile */}
+              {/* Honorários e Status empilhados no mobile */}
               <FormRow>
                 <FormGroup>
                   <label>Honorário Mensal (R$)</label>
@@ -373,7 +373,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 </FormGroup>
               </FormRow>
 
-              {/* 🔥 MÁGICA 3: Contatos empilhados no mobile */}
+              {/* Contatos empilhados no mobile */}
               <FormRow>
                 <FormGroup>
                   <label>E-mail Principal</label>

@@ -258,7 +258,7 @@ export const ModalContent = styled.div`
   } /* 🔥 MOBILE: Margens perfeitas */
 `;
 
-/* 🔥 MÁGICA: O EMPILHADOR DE FORMULÁRIOS */
+/* O EMPILHADOR DE FORMULÁRIOS */
 export const FormRow = styled.div`
   display: grid;
   grid-template-columns: ${(props) => props.$columns || "1fr 1fr"};

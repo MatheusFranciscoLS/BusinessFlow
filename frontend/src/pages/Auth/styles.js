@@ -78,7 +78,7 @@ export const FormContainer = styled.div`
   }
 `;
 
-/* 🔥 MÁGICA 1: O Logótipo exclusivo para Telemóvel! */
+/* O Logótipo exclusivo para Telemóvel! */
 export const MobileLogo = styled.h1`
   display: none;
   font-size: 32px;
@@ -96,7 +96,7 @@ export const MobileLogo = styled.h1`
   }
 `;
 
-/* 🔥 MÁGICA 2: O Empilhador de Inputs para o Registo */
+/* O Empilhador de Inputs para o Registo */
 export const FormRow = styled.div`
   display: flex;
   gap: 16px;

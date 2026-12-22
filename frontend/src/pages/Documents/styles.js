@@ -11,7 +11,7 @@ export const Container = styled.div`
   animation: ${fadeIn} 0.4s ease;
 `;
 
-/* 🔥 MÁGICA 1: Contentor de Filtros Inteligente */
+/* Contentor de Filtros Inteligente */
 export const FilterContainer = styled.div`
   display: flex;
   gap: 16px;
@@ -69,7 +69,7 @@ export const SelectFilter = styled.select`
 `;
 
 export const DocsGrid = styled.div`
-  /* 🔥 MÁGICA 2: Largura mínima ajustada para 280px para caber no iPhone SE! */
+  /* Largura mínima ajustada para 280px para caber no iPhone SE! */
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
@@ -88,7 +88,7 @@ export const DocCard = styled.div`
     border-color: var(--bd-cbd5e0, #cbd5e0);
   }
 
-  /* 🔥 MÁGICA 3: O rodapé do documento que não quebra no telemóvel! */
+  /* O rodapé do documento que não quebra no telemóvel! */
   .card-footer {
     border-top: 1px solid ${(props) => props.theme.colors.border};
     padding-top: 16px;

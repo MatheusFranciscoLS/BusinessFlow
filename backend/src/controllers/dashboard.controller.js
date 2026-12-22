@@ -2,7 +2,7 @@ import * as dashboardService from "../services/dashboard.service.js";
 
 export async function getSummary(req, res) {
   try {
-    // 🔥 Capturamos o clientId para isolamento de dados
+    // Capturamos o clientId para isolamento de dados
     const { period, clientId } = req.query;
     const data = await dashboardService.getSummary(
       req.companyId,

@@ -14,7 +14,7 @@ export function startCronJobs() {
   cron.schedule("0 8-18 * * *", remind, { timezone: "America/Sao_Paulo" });
   remind();
 
-  // 🕒 Roda todos os dias às 00:01 (Meia-noite e um)
+  // Roda todos os dias às 00:01 (Meia-noite e um)
   cron.schedule(
     "1 0 * * *",
     async () => {
@@ -26,7 +26,7 @@ export function startCronJobs() {
         today.setHours(0, 0, 0, 0);
 
         // ==========================================
-        // 💰 MISSÃO 1: AUDITORIA FINANCEIRA (Já tínhamos)
+        // MISSÃO 1: AUDITORIA FINANCEIRA (Já tínhamos)
         // ==========================================
         const resultFin = await prisma.transaction.updateMany({
           where: { status: "PENDENTE", date: { lt: today } },
@@ -38,7 +38,7 @@ export function startCronJobs() {
           );
 
         // ==========================================
-        // 👁️ MISSÃO 2: O VIGIA DE CERTIFICADOS (NOVO!)
+        // MISSÃO 2: O VIGIA DE CERTIFICADOS 
         // ==========================================
         // Qual é o dia daqui a exatos 30 dias?
         const targetDate = new Date(today);

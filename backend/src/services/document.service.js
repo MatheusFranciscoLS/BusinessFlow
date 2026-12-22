@@ -45,7 +45,7 @@ export async function signDocument(companyId, documentId, userEmail, ipAddress) 
   });
 }
 
-// 🔥 A Fechadura Zero Trust entra no Service!
+// A Fechadura Zero Trust entra no Service!
 export async function getDocuments(companyId, role, userEmail) {
   let where = { companyId };
 

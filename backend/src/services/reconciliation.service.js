@@ -3,10 +3,10 @@ import { parseMoney, sumMoney } from "../utils/money.js";
 
 // Conciliação bancária no padrão do mercado (como no Omie): para cada movimento do
 // extrato procura o lançamento pendente que o explica, nesta ordem de confiança:
-//   0. valor exato e a descrição diz quem pagou (identificador do Pix, nome ou CPF/CNPJ), até 60 dias
-//   1. valor exato, data com até 3 dias de diferença
-//   2. soma de 2 a 4 lançamentos que dão o valor do banco
-//   3. valor aproximado (até 10% de diferença), data com até 3 dias
+// 0. valor exato e a descrição diz quem pagou (identificador do Pix, nome ou CPF/CNPJ), até 60 dias
+// 1. valor exato, data com até 3 dias de diferença
+// 2. soma de 2 a 4 lançamentos que dão o valor do banco
+// 3. valor aproximado (até 10% de diferença), data com até 3 dias
 
 const DATE_TOLERANCE_DAYS = 3;
 // Quem pagou está identificado: aceita honorário atrasado.

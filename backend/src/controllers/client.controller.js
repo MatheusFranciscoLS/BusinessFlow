@@ -1,5 +1,5 @@
 import * as clientService from "../services/client.service.js";
-import { registerLog } from "../services/audit.service.js"; // 🔥 1. Importamos a Caixa Preta
+import { registerLog } from "../services/audit.service.js"; // 1. Importamos a Caixa Preta
 import prisma from "../config/prisma.js";
 
 
@@ -7,7 +7,7 @@ export async function create(req, res) {
   try {
     const data = await clientService.createClient(req.companyId, req.body);
 
-    // 🔥 2. ESPIÃO: Regista a criação de um novo cliente
+    // 2. Regista a criação de um novo cliente
     await registerLog(
       req.companyId,
       req.actor,
@@ -51,7 +51,7 @@ export async function update(req, res) {
       req.body,
     );
 
-    // 🔥 3. ESPIÃO: Regista a alteração de dados (ex: alteração de honorários)
+    // 3. Regista a alteração de dados (ex: alteração de honorários)
     await registerLog(
       req.companyId,
       req.actor,
@@ -77,7 +77,7 @@ export async function remove(req, res) {
 
     await clientService.deleteClient(req.companyId, req.params.id);
 
-    // 🔥 4. ESPIÃO: Alarme máximo! Um cliente e todo o seu histórico foram apagados.
+    // 4. Alarme máximo! Um cliente e todo o seu histórico foram apagados.
     await registerLog(
       req.companyId,
       req.actor,

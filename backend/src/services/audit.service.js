@@ -16,7 +16,7 @@ export async function registerLog(
       `🚨 [AUDITORIA - ${timestamp}] ${user?.name || "Sistema"} -> [${action}] ${moduleName}`,
     );
 
-    // 2. 🔥 GRAVAÇÃO PERMANENTE NO BANCO DE DADOS
+    // 2. GRAVAÇÃO PERMANENTE NO BANCO DE DADOS
     await prisma.auditLog.create({
       data: {
         companyId,

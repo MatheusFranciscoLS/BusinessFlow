@@ -21,7 +21,7 @@ const app = express();
 app.set("trust proxy", 1);
 
 // ==========================================
-// 🛡️ 1. CAMADAS DE SEGURANÇA GLOBAIS (O Escudo)
+// 1. CAMADAS DE SEGURANÇA GLOBAIS (O Escudo)
 // ==========================================
 
 // Oculta a tecnologia do servidor e protege contra injeções XSS
@@ -43,7 +43,7 @@ app.use(cors(corsOptions));
 app.options("*", cors(corsOptions));
 
 // ==========================================
-// 📦 2. MIDDLEWARES DE DADOS E ARQUIVOS
+// 2. MIDDLEWARES DE DADOS E ARQUIVOS
 // ==========================================
 
 app.use(express.json({ limit: "10mb" }));
@@ -61,7 +61,7 @@ app.use(
 );
 
 // ==========================================
-// 🚀 3. ROTAS DA APLICAÇÃO
+// 3. ROTAS DA APLICAÇÃO
 // ==========================================
 
 app.use("/api", routes);
@@ -75,7 +75,7 @@ app.use("/api", (req, res) => {
 });
 
 // ==========================================
-// 🪂 4. O PARAQUEDAS (Global Error Handler)
+// 4. O PARAQUEDAS (Global Error Handler)
 // ==========================================
 
 app.use((err, req, res, next) => {

@@ -9,9 +9,9 @@ import { generateObligations } from "./obligations.service.js";
 //
 // Segurança:
 // - Só mexe em registros da demo (usuários com e-mail @businessflow.demo e a empresa deles).
-//   Dados reais nunca são lidos nem apagados.
+// Dados reais nunca são lidos nem apagados.
 // - As contas da demo recebem senha aleatória que ninguém conhece: a entrada é só pelo
-//   botão de demonstração (DEMO_MODE=true), e a sessão é somente leitura.
+// botão de demonstração (DEMO_MODE=true), e a sessão é somente leitura.
 
 const COMPANY_NAME = "Contabilidade Modelo (DEMONSTRAÇÃO)";
 

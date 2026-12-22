@@ -81,7 +81,7 @@ export default function TransactionModal({ transaction, clients, categories, com
                         </RadioBox>
                     </TransactionTypeContainer>
 
-                    {/* 🔥 1ª LINHA: Descrição e Valor */}
+                    {/* 1ª LINHA: Descrição e Valor */}
                     <FormRow $columns="2fr 1fr">
                       <FormGroup>
                         <label>Descrição do Lançamento *</label>
@@ -102,7 +102,7 @@ export default function TransactionModal({ transaction, clients, categories, com
                       </select>
                     </FormGroup>
 
-                    {/* 🔥 2ª LINHA: Categoria e Data */}
+                    {/* 2ª LINHA: Categoria e Data */}
                     <FormRow>
                       <FormGroup>
                         <label>Categoria (Selecione ou digite uma nova) *</label>
@@ -148,7 +148,7 @@ export default function TransactionModal({ transaction, clients, categories, com
                       </div>
                     )}
 
-                    {/* 🔥 3ª LINHA: Situação e Meio de Pagamento */}
+                    {/* 3ª LINHA: Situação e Meio de Pagamento */}
                     <FormRow>
                       <FormGroup>
                         <label>Situação</label>

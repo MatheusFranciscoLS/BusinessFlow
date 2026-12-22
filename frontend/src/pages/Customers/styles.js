@@ -38,7 +38,7 @@ export const SearchBar = styled.div`
 `;
 
 export const Grid = styled.div`
-  /* 🔥 MOBILE: Diminuído para 280px para nunca vazar nos iPhones menores! */
+  /* MOBILE: Diminuído para 280px para nunca vazar nos iPhones menores! */
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
@@ -208,7 +208,7 @@ export const ModalContent = styled.div`
   }
 `;
 
-/* 🔥 A GRELHA INTELIGENTE QUE EMPILHA NO MOBILE */
+/* A GRELHA INTELIGENTE QUE EMPILHA NO MOBILE */
 export const FormRow = styled.div`
   display: grid;
   grid-template-columns: ${(props) => props.$columns || "1fr 1fr"};

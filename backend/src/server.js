@@ -13,7 +13,7 @@ startCronJobs();
 checkMail();
 
 // ==========================================
-// 🛡️ DESLIGAMENTO GRACIOSO E PROTEÇÃO CONTRA QUEDAS FATAIS
+// DESLIGAMENTO GRACIOSO E PROTEÇÃO CONTRA QUEDAS FATAIS
 // ==========================================
 
 // Se o servidor cloud pedir para desligar

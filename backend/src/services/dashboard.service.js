@@ -88,7 +88,7 @@ function getDateFilters(period) {
   return { startDate, endDate, prevStartDate, prevEndDate };
 }
 
-// 🔥 Recebe o clientId para aplicar a blindagem
+// Recebe o clientId para aplicar a blindagem
 export async function getSummary(companyId, period = "mes", clientId = null) {
   const { startDate, endDate, prevStartDate, prevEndDate } =
     getDateFilters(period);
@@ -104,7 +104,7 @@ export async function getSummary(companyId, period = "mes", clientId = null) {
     status: "PAGO",
   };
 
-  // 🔥 Se for cliente, trava a query apenas nos dados dele
+  // Se for cliente, trava a query apenas nos dados dele
   if (clientId) {
     currentWhere.clientId = clientId;
     prevWhere.clientId = clientId;
@@ -163,7 +163,7 @@ export async function getSummary(companyId, period = "mes", clientId = null) {
   };
 }
 
-// 🔥 Recebe clientId e blinda
+// Recebe clientId e blinda
 export async function monthly(companyId, period = "mes", clientId = null) {
   const { startDate, endDate } = getDateFilters(period);
   const where = {

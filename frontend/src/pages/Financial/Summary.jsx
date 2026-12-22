@@ -8,7 +8,7 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
         <>
             <SummaryContainer>
                                     {isClient ? (
-                                        /* 🔥 OS CARTÕES EXCLUSIVOS PARA O CLIENTE (Painel de Dívidas) */
+                                        /* OS CARTÕES EXCLUSIVOS PARA O CLIENTE (Painel de Dívidas) */
                                         <>
                                             <SummaryCard>
                                                 <header><span>A Pagar (Pendentes)</span><Clock size={24} color="var(--fg-d69e2e, #d69e2e)" /></header>
@@ -42,7 +42,7 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
                                     )}
                                 </SummaryContainer>
 
-            {/* 🔥 MINI-GRÁFICO DE FLUXO DE CAIXA (DESIGN PREMIUM) */}
+            {/* MINI-GRÁFICO DE FLUXO DE CAIXA (DESIGN PREMIUM) */}
                                 {hasRows && filteredSummary.entradas + filteredSummary.saidas > 0 && (
                                     <div style={{ background: 'var(--bg-ffffff, white)', padding: '18px 20px', borderRadius: 12, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', marginBottom: 16 }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>

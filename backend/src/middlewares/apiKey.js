@@ -19,7 +19,7 @@ export async function apiKeyMiddleware(req, res, next) {
             return res.status(401).json({ error: "API Key inválida ou revogada." });
         }
 
-        // 🔥 AUDITORIA: Atualiza a data de "último uso" para o Gestor saber que a chave está ativa
+        // AUDITORIA: Atualiza a data de "último uso" para o Gestor saber que a chave está ativa
         await prisma.apiKey.update({
             where: { id: validKey.id },
             data: { lastUsed: new Date() }

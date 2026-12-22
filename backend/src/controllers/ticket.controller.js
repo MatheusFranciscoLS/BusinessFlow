@@ -1,5 +1,5 @@
 import * as ticketService from "../services/ticket.service.js";
-import { registerLog } from "../services/audit.service.js"; // 🔥 1. A Caixa Preta
+import { registerLog } from "../services/audit.service.js"; // 1. A Caixa Preta
 import prisma from "../config/prisma.js";
 import { clientBelongsTo } from "../services/client.service.js";
 
@@ -43,7 +43,7 @@ export async function create(req, res) {
       companyId: req.companyId,
     });
 
-    // 🔥 2. ESPIÃO: Abertura de chamado
+    // 2. Abertura de chamado
     await registerLog(
       req.companyId,
       req.actor,
@@ -101,7 +101,7 @@ export async function addMessage(req, res) {
       senderName: req.actor.name,
     });
 
-    // 🔥 3. ESPIÃO: Resposta no chamado
+    // 3. Resposta no chamado
     await registerLog(
       req.companyId,
       req.actor,
@@ -138,7 +138,7 @@ export async function updateStatus(req, res) {
       req.body,
     );
 
-    // 🔥 4. ESPIÃO: Mudança de Status (Ex: Fechou o chamado)
+    // 4. Mudança de Status (Ex: Fechou o chamado)
     await registerLog(
       req.companyId,
       req.actor,

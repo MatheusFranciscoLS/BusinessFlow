@@ -76,7 +76,7 @@ Status: **Passou** (executado e conferido em 13/11/2026; "Passou (local, 21/12)"
 | CT-35 | Pix de cobrança em aberto | Financeiro > botão Pix de uma cobrança não paga | Código copia e cola com valor certo, botão "Copiar código Pix" e QR | A | PM, E2E-06 | Passou (local, 21/12) |
 | CT-36 | Só cobrança em aberto, só com chave | Pedir Pix de cobrança paga, ou de empresa sem chave cadastrada | 409 com mensagem clara, sem gerar código | A | Vitest (`pix-endpoint.test.js`) | Passou |
 | CT-37 | Código confere com o padrão | Montar o código com a chave do exemplo do manual do Banco Central | Texto idêntico ao do manual, CRC `1D3D` | A | Vitest (`pix.test.js`) | Passou |
-| CT-38 | Cliente envia o comprovante | No modal do Pix, enviar o comprovante | Comprovante guardado e cobrança "Em análise" | A | - | **Falhou** (BUG-002), aberto |
+| CT-38 | Cliente envia o comprovante | No modal do Pix, enviar o comprovante | Comprovante guardado e cobrança "Em análise" | A | - | **Falhou** (BUG-002), corrigido |
 | CT-39 | Colar o código no app de um banco | Copiar o código e colar em "Pix copia e cola" num banco real | O banco mostra o recebedor e o valor | A | - | **A executar** (nunca foi feito com banco real) |
 
 ## Demonstração sempre atual

@@ -187,7 +187,7 @@ export const Table = styled.table`
     background: ${(props) => props.theme.colors.background};
   }
 
-  /* 🔥 A MÁGICA DO NUBANK NO MOBILE: Redesenho total do Cartão usando Flex Order */
+  /* A DO NUBANK NO MOBILE: Redesenho total do Cartão usando Flex Order */
   @media (max-width: 768px) {
     min-width: 100%;
     &,
@@ -379,13 +379,13 @@ export const ModalContent = styled.div`
     font-weight: 700;
   }
 
-  /* 🔥 CORREÇÃO DA FOTO 3: Ajuste de padding para não espremer no Mobile */
+  /* DA FOTO 3: Ajuste de padding para não espremer no Mobile */
   @media (max-width: 768px) {
     padding: 24px 20px;
   }
 `;
 
-/* 🔥 A NOVA GRELHA PARA O FORMULÁRIO (Substitui os styles inline que estavam a espremer os inputs) */
+/* A NOVA GRELHA PARA O FORMULÁRIO (Substitui os styles inline que estavam a espremer os inputs) */
 export const FormRow = styled.div`
   display: grid;
   grid-template-columns: ${(props) => props.$columns || "1fr 1fr"};

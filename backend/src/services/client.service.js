@@ -11,7 +11,7 @@ export async function createClient(companyId, data) {
       status: data.status || "ATIVO",
       email: data.email || null,
       phone: data.phone || null,
-      certificateExpiry: data.certificateExpiry || null, // 🔥 AQUI ESTÁ A CORREÇÃO!
+      certificateExpiry: data.certificateExpiry || null,
       companyId,
     },
   });
@@ -44,7 +44,7 @@ export async function updateClient(companyId, id, data) {
       status: data.status,
       email: data.email,
       phone: data.phone,
-      certificateExpiry: data.certificateExpiry || null, // 🔥 AQUI TAMBÉM!
+      certificateExpiry: data.certificateExpiry || null,
     },
   });
 }

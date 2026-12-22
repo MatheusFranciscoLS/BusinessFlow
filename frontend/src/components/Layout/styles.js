@@ -54,14 +54,14 @@ export const Overlay = styled.div`
 
 export const SidebarContainer = styled.aside`
   width: 260px;
-  /* 🔥 A MÁGICA VISUAL: O Gradiente Premium que liga tudo! */
+  /* A VISUAL: O Gradiente Premium que liga tudo! */
   background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 100%);
   padding: 32px 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 
-  /* 🔥 A MÁGICA DO SCROLL TRAVADO AQUI 🔥 */
+  /* A DO SCROLL TRAVADO AQUI */
   position: sticky;
   top: 0;
   height: 100vh;
@@ -139,7 +139,7 @@ export const StyledNavLink = styled(NavLink)`
   }
   &.active {
     color: white;
-    /* 🔥 Design Apple-like: Barra lateral e gradiente suave */
+    /* Design Apple-like: Barra lateral e gradiente suave */
     background: linear-gradient(
       90deg,
       rgba(49, 130, 206, 0.4) 0%,
@@ -170,10 +170,10 @@ export const LogoutButton = styled.button`
   }
 `;
 
-// 🔥 NOVO ESTILO DO SELETOR DE EMPRESAS
+// NOVO ESTILO DO SELETOR DE EMPRESAS
 export const CompanySelector = styled.select`
   width: 100%;
-  /* 🔥 Efeito Glassmorphism (Vidro) */
+  /* Efeito Glassmorphism (Vidro) */
   background: rgba(255, 255, 255, 0.05);
   color: white;
   border: 1px solid rgba(255, 255, 255, 0.1);
