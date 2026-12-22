@@ -12,6 +12,16 @@ describe("sugestão de conciliação (regras)", () => {
     expect(suggestions).toEqual([{ bankId: "b1", kind: "exata", transactionIds: ["t1"], difference: 0 }]);
   });
 
+  it("reconhece quem pagou pela descrição do Pix, mesmo atrasado", () => {
+    const fee = (id, name, d) => ({ ...pending(id, 650, d), client: { fullName: name, document: "12.345.678/0001-90" } });
+    const pix = (description) => ({ ...bankMove("b1", 650, 28), description });
+    const list = [fee("t1", "Oficina Rápida Ltda", 28), { ...fee("t2", "Padaria Pão Quente Ltda", 2), client: { fullName: "Padaria Pão Quente Ltda" } }];
+
+    expect(suggestMatches([pix("PIX RECEBIDO PADARIA PAO QUENTE")], list).suggestions[0]).toMatchObject({ kind: "identificada", transactionIds: ["t2"] });
+    expect(suggestMatches([pix("PIX 12345678000190")], list).suggestions[0]).toMatchObject({ kind: "identificada", transactionIds: ["t1"] });
+    expect(suggestMatches([pix("PIX RECEBIDO")], list).suggestions[0]).toMatchObject({ kind: "exata", transactionIds: ["t1"] });
+  });
+
   it("não casa data distante nem tipo diferente", () => {
     const { suggestions, unmatched } = suggestMatches(
       [bankMove("b1", 100, 10)],
