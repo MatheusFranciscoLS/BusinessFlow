@@ -57,7 +57,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                 const isNotPaid = t.status !== 'PAGO'; 
 
                 return (
-                    <tr key={t.id} data-open={openId === t.id} style={{ opacity: isNotPaid ? 0.8 : 1, background: t.status === 'ATRASADO' ? 'var(--bg-fff5f5, #fff5f5)' : selectedIds.includes(t.id) ? 'var(--bg-ebf8ff, #ebf8ff)' : 'transparent', borderLeft: t.status === 'ATRASADO' ? '4px solid #c53030' : '4px solid transparent' }}>
+                    <tr key={t.id} data-open={openId === t.id} style={{ background: t.status === 'ATRASADO' ? 'var(--bg-fff5f5, #fff5f5)' : selectedIds.includes(t.id) ? 'var(--bg-ebf8ff, #ebf8ff)' : 'transparent', borderLeft: t.status === 'ATRASADO' ? '4px solid #c53030' : '4px solid transparent' }}>
 
                         {!isClient && (
                           <td className="col-checkbox">
