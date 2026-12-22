@@ -1,0 +1,4 @@
+ALTER TABLE "User" ADD COLUMN "twoFactor" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN "loginCodeHash" TEXT,
+ADD COLUMN "loginCodeExpiresAt" TIMESTAMP(3),
+ADD COLUMN "loginCodeAttempts" INTEGER NOT NULL DEFAULT 0;

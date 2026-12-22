@@ -6,6 +6,7 @@ import {
   Upload, Trash2, Building2, Plus, Edit, Key, X, Shield, Users, FileText, Copy, ShieldCheck
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import TwoFactor from '../../components/TwoFactor';
 import {
   Container, Header, ProfileCard, AvatarSection, FormGrid, FormGroup, ActionButton,
   SectionTitle, CompanyList, CompanyItem, AddButton, ModalOverlay, ModalContent, ModalActions,
@@ -324,6 +325,8 @@ export default function Profile() {
           </div>
         </form>
       </ProfileCard>
+
+      <TwoFactor />
 
       {/* ========================================== */}
       {/* 2. EMPRESAS E CONTROLE DE ACESSOS            */}

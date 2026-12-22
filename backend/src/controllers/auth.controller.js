@@ -1,6 +1,7 @@
 import * as authService from "../services/auth.service.js";
 import { z } from "zod";
 import { isDemoEnabled } from "../utils/demo.js";
+import { setTwoFactor } from "../services/twoFactor.service.js";
 
 const validationError = (res, error, title) =>
   res.status(400).json({
@@ -50,12 +51,29 @@ export async function demoLogin(req, res) {
 export async function login(req, res) {
   try {
     const result = await authService.login(req.body);
+    if (result.twoFactor) return res.status(200).json(result);
     return sendSession(res, result);
   } catch (error) {
     if (error instanceof z.ZodError) {
       return validationError(res, error, "Dados inválidos");
     }
-    return res.status(401).json({ error: error.message });
+    return res.status(error.status || 401).json({ error: error.message });
+  }
+}
+
+export async function loginCode(req, res) {
+  try {
+    return sendSession(res, await authService.loginWithCode(req.body));
+  } catch (error) {
+    return res.status(error.status || 401).json({ error: error.message });
+  }
+}
+
+export async function twoFactor(req, res) {
+  try {
+    return res.json(await setTwoFactor(req.user.id, req.body || {}));
+  } catch (error) {
+    return res.status(error.status || 500).json({ error: error.status ? error.message : "Não foi possível salvar." });
   }
 }
 

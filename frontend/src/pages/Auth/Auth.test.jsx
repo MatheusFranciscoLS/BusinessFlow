@@ -1,16 +1,18 @@
 import '@testing-library/jest-dom/vitest';
 import React from 'react';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import Login from './index';
 import api from '../../services/api';
 import { isApiWaking, retryWhileWaking } from './demoAccess';
 
+const authMock = vi.hoisted(() => ({}));
+
 // react-router-dom 7 usa "exports", que o Jest do react-scripts 5 não resolve: simulamos só o Link.
 vi.mock('react-router-dom', () => ({ Link: ({ to, children }) => <a href={to}>{children}</a> }), { virtual: true });
 vi.mock('../../services/api', () => ({ __esModule: true, default: { get: vi.fn() } }));
 vi.mock('../../contexts/AuthContext', () => ({
-  useAuth: () => ({ signIn: vi.fn(), signInDemo: vi.fn() }),
+  useAuth: () => authMock,
 }));
 vi.mock('react-hot-toast', () => {
   const toast = vi.fn();
@@ -105,4 +107,19 @@ describe('retryWhileWaking', () => {
     await expect(retryWhileWaking(action, { attempts: 3, wait: noWait })).rejects.toBe(waking);
     expect(action).toHaveBeenCalledTimes(3);
   });
+});
+
+test('com duas etapas, a senha certa pede o código antes de entrar', async () => {
+  api.get.mockResolvedValue({ data: {} });
+  authMock.signIn = vi.fn().mockResolvedValue({ twoFactor: true, challenge: 'abc' });
+  authMock.signInCode = vi.fn().mockResolvedValue();
+  renderLogin();
+
+  fireEvent.change(screen.getByPlaceholderText('contato@empresa.com'), { target: { value: 'a@b.com' } });
+  fireEvent.change(screen.getByPlaceholderText('••••••••'), { target: { value: 'senha123' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Entrar na Plataforma' }));
+
+  fireEvent.change(await screen.findByLabelText('Código que enviamos para o seu e-mail'), { target: { value: '123456' } });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirmar código' })); });
+  expect(authMock.signInCode).toHaveBeenCalledWith('abc', '123456');
 });

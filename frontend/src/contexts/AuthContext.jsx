@@ -96,12 +96,19 @@ export function AuthProvider({ children }) {
 
   async function signIn({ email, password }) {
     try {
-      const response = await api.post('/auth/login', { email, password });
+      const response = await api.post('/auth/login', { email, password }, { timeout: 30000 });
+      // Com duas etapas ligadas a sessão só abre depois do código.
+      if (response.data.twoFactor) return response.data;
       await startSession(response.data);
     } catch (error) {
       console.error("Erro no login:", error);
       throw error;
     }
+  }
+
+  async function signInCode(challenge, code) {
+    const response = await api.post('/auth/login-code', { challenge, code });
+    await startSession(response.data);
   }
 
   // Entrada na demonstração (sem senha), quando o servidor a ativa.
@@ -128,7 +135,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{ 
-      signed: !!user, user, loading, signIn, signInDemo, signOut,
+      signed: !!user, user, loading, signIn, signInCode, signInDemo, signOut,
       companies, selectedCompany, changeCompany, updateUserData 
     }}>
       {children}

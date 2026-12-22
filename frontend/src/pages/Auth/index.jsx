@@ -12,7 +12,9 @@ import api from '../../services/api';
 import { retryWhileWaking } from './demoAccess';
 
 export default function Login() {
-  const { signIn, signInDemo } = useAuth();
+  const { signIn, signInCode, signInDemo } = useAuth();
+  const [challenge, setChallenge] = useState(null);
+  const [code, setCode] = useState('');
   // O link de cadastro só aparece quando o servidor está com o cadastro aberto.
   // O carregamento do servidor é tratado à parte: as opções da demonstração não dependem dele.
   const { data: config, error: configError } = useSWR(
@@ -49,12 +51,13 @@ export default function Login() {
 
     toast.promise(loginPromise, {
       loading: 'A autenticar credenciais...',
-      success: 'Bem-vindo ao BusinessFlow!',
+      success: (step) => (step?.twoFactor ? 'Enviamos um código para o seu e-mail.' : 'Bem-vindo ao BusinessFlow!'),
       error: (err) => err.response?.data?.error || 'Falha ao iniciar sessão. Verifique os dados.'
     });
 
     try {
-      await loginPromise;
+      const step = await loginPromise;
+      if (step?.twoFactor) setChallenge(step.challenge);
     } catch (err) {
       console.error(err);
     } finally {
@@ -84,6 +87,18 @@ export default function Login() {
     }
   }
 
+  async function handleCode(e) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await signInCode(challenge, code.trim());
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'Não foi possível conferir o código.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <Container>
       <LeftPanel>
@@ -98,6 +113,16 @@ export default function Login() {
           <h2>Bem-vindo de volta!</h2>
           <p>Insira as suas credenciais para aceder ao portal.</p>
 
+          {challenge ? (
+          <Form onSubmit={handleCode}>
+            <InputGroup>
+              <label htmlFor="codigo">Código que enviamos para o seu e-mail</label>
+              <input id="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus required value={code} onChange={e => setCode(e.target.value)} />
+            </InputGroup>
+            <Button type="submit" disabled={loading}>{loading ? 'Conferindo...' : 'Confirmar código'}</Button>
+            <button type="button" onClick={() => { setChallenge(null); setCode(''); }} style={{ background: 'none', border: 'none', color: '#2b6cb0', cursor: 'pointer', marginTop: 8 }}>Voltar</button>
+          </Form>
+          ) : (
           <Form onSubmit={handleLogin}>
             <InputGroup>
               <label>E-mail Corporativo</label>
@@ -122,6 +147,7 @@ export default function Login() {
                <ShieldCheck size={16} color="#38a169" /> Ambiente Seguro e Criptografado
             </div>
           </Form>
+          )}
 
           {showDemo && (
             <div style={{ marginTop: 20, padding: 16, border: '1px dashed #90cdf4', background: '#ebf8ff', borderRadius: 12, textAlign: 'center' }}>

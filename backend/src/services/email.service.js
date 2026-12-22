@@ -51,6 +51,22 @@ export async function sendPasswordResetEmail(user, token) {
   });
 }
 
+export async function sendLoginCode(user, code) {
+  await transporter.sendMail({
+    from: sender("BusinessFlow Segurança"),
+    to: user.email,
+    subject: "Seu código de acesso - BusinessFlow",
+    html: `
+      <div style="font-family: Arial, sans-serif; color: #2d3748; padding: 24px; max-width: 600px;">
+        <p>Olá, ${escapeHtml(user.name)}!</p>
+        <p>Seu código de acesso é:</p>
+        <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;">${escapeHtml(code)}</p>
+        <p style="font-size: 12px; color: #718096;">Vale por 10 minutos. Se não foi você que pediu, troque a sua senha.</p>
+      </div>
+    `,
+  });
+}
+
 export async function sendDocumentNotification(
   clientEmail,
   clientName,
