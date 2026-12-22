@@ -61,7 +61,7 @@ export const Badge = styled.span`
         : "var(--bg-c6f6d5, #c6f6d5)"};
   color: ${(props) =>
     props.$status === "ABERTO"
-      ? "var(--fg-c53030, #c53030)"
+      ? "var(--fg-9b2c2c, #9b2c2c)"
       : props.$status === "EM_ANDAMENTO"
         ? "var(--fg-975a16, #975a16)"
         : "var(--fg-22543d, #22543d)"};

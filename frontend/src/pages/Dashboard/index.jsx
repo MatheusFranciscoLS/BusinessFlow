@@ -148,8 +148,8 @@ export default function Dashboard() {
             <div className="icon-area" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
               <div style={{ background: '#b34d0e', color: 'white', padding: 16, borderRadius: 12 }}><AlertTriangle size={28} /></div>
               <div style={{ textAlign: 'left' }}>
-                <h3 style={{ margin: '0 0 6px 0', color: 'var(--fg-975a16, #975a16)', fontSize: 18, fontWeight: 800 }}>Atenção: Você tem {pendingClientBills.length} fatura(s) pendente(s).</h3>
-                <p style={{ margin: 0, color: 'var(--fg-b7791f, #b7791f)', fontWeight: 600, fontSize: 15 }}>Valor total em aberto: {formatCurrency(totalPendingAmount)}</p>
+                <h2 style={{ margin: '0 0 6px 0', color: 'var(--fg-975a16, #975a16)', fontSize: 18, fontWeight: 800 }}>Atenção: Você tem {pendingClientBills.length} fatura(s) pendente(s).</h2>
+                <p style={{ margin: 0, color: 'var(--fg-975a16, #975a16)', fontWeight: 600, fontSize: 15 }}>Valor total em aberto: {formatCurrency(totalPendingAmount)}</p>
               </div>
             </div>
             <button onClick={() => navigate('/app/financeiro')} style={{ background: '#27774b', color: 'white', border: 'none', padding: '14px 28px', borderRadius: 12, fontWeight: 800, fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: '0.2s', boxShadow: '0 4px 10px rgba(56, 161, 105, 0.3)' }}>

@@ -34,7 +34,7 @@ function MonthSummary({ month, unpaid = [] }) {
   ];
   return (
     <div style={card}>
-      <h3 style={title}>Resumo do mês</h3>
+      <h2 style={title}>Resumo do mês</h2>
       <dl style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 32px', margin: 0 }}>
         {facts.map(([label, value]) => (
           <div key={label}>
@@ -59,7 +59,7 @@ export default function PortalPending() {
   return (
     <>
     <div style={card}>
-      <h3 style={title}>O que falta resolver</h3>
+      <h2 style={title}>O que falta resolver</h2>
       {items.length === 0 ? (
         <p style={{ margin: 0, color: 'var(--fg-38a169, #27774b)', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
           <CheckCircle size={18} /> Tudo em dia por aqui.
