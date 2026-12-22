@@ -6,21 +6,26 @@ import { sendLoginCode } from "./email.service.js";
 
 // Verificação em duas etapas: código de 6 dígitos por e-mail, opcional por usuário.
 const CODE_TTL_MS = 10 * 60 * 1000;
-const MAX_ATTEMPTS = 5;
+const MAX_ATTEMPTS = 10;
+const LOCK_MS = 24 * 60 * 60 * 1000;
 
 // Chave própria: o desafio não pode valer como token de acesso.
 const challengeKey = () => `${process.env.JWT_SECRET}:2fa`;
 const hashCode = (code) => crypto.createHmac("sha256", challengeKey()).update(String(code)).digest("hex");
 const fail = (message, status) => Object.assign(new Error(message), { status });
 
-// Enquanto houver um código válido não sai outro: as tentativas erradas se acumulam
-// e quem tem a senha não ganha chances novas pedindo mais códigos.
+// As tentativas erradas se acumulam entre um código e outro: só zeram quando um código
+// é aceito ou depois de 24 horas. Quem tem a senha não ganha chances novas.
 async function issueCode(user) {
+  const recent = Boolean(user.loginCodeExpiresAt) && Date.now() - user.loginCodeExpiresAt < LOCK_MS;
+  if (recent && user.loginCodeAttempts >= MAX_ATTEMPTS) {
+    throw fail("Muitos códigos errados. Tente de novo amanhã.", 429);
+  }
   if (user.loginCodeHash && user.loginCodeExpiresAt > new Date()) return;
   const code = String(crypto.randomInt(0, 1000000)).padStart(6, "0");
   await prisma.user.update({
     where: { id: user.id },
-    data: { loginCodeHash: hashCode(code), loginCodeExpiresAt: new Date(Date.now() + CODE_TTL_MS), loginCodeAttempts: 0 },
+    data: { loginCodeHash: hashCode(code), loginCodeExpiresAt: new Date(Date.now() + CODE_TTL_MS), loginCodeAttempts: recent ? user.loginCodeAttempts : 0 },
   });
   try {
     await sendLoginCode(user, code);
@@ -37,7 +42,7 @@ async function useCode(userId, code) {
     where: { id: userId, loginCodeHash: { not: null }, loginCodeExpiresAt: { gt: new Date() }, loginCodeAttempts: { lt: MAX_ATTEMPTS } },
     data: { loginCodeAttempts: { increment: 1 } },
   });
-  if (!counted.count) throw fail("Código vencido ou com tentativas demais. Espere 10 minutos e entre de novo.", 401);
+  if (!counted.count) throw fail("Código vencido ou com tentativas demais. Entre de novo.", 401);
   const used = await prisma.user.updateMany({
     where: { id: userId, loginCodeHash: hashCode(String(code ?? "").trim()) },
     data: { loginCodeHash: null, loginCodeExpiresAt: null, loginCodeAttempts: 0 },
@@ -63,7 +68,7 @@ export async function solveChallenge(challenge, code) {
 
 // Ligar ou desligar pede a senha. Para ligar, é preciso digitar um código que chegou:
 // assim ninguém fica trancado fora por causa de um e-mail que não existe.
-export async function setTwoFactor(userId, { enabled, password, code }) {
+export async function setTwoFactor(userId, { enabled, password, code }, keepTokenHash) {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user || !(await bcrypt.compare(String(password ?? ""), user.password))) {
     throw fail("Senha atual incorreta.", 400);
@@ -76,6 +81,10 @@ export async function setTwoFactor(userId, { enabled, password, code }) {
     // Aqui o erro não pode ser 401, senão a tela entende que a sessão expirou.
     await useCode(userId, code).catch((err) => { throw fail(err.message, 400); });
   }
-  await prisma.user.update({ where: { id: userId }, data: { twoFactor: enabled === true } });
+  // Mudou a proteção da conta: as outras sessões abertas caem.
+  await prisma.$transaction([
+    prisma.user.update({ where: { id: userId }, data: { twoFactor: enabled === true } }),
+    prisma.refreshToken.deleteMany({ where: { userId, NOT: { token: keepTokenHash } } }),
+  ]);
   return { twoFactor: enabled === true };
 }
