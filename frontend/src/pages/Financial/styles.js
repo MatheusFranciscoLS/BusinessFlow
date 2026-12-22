@@ -174,7 +174,8 @@ export const Table = styled.table`
     tr {
       display: block;
     }
-    thead tr {
+    /* o thead inteiro: esconder só o tr perde para o "display: flex !important" abaixo */
+    thead {
       display: none;
     }
 
@@ -195,6 +196,7 @@ export const Table = styled.table`
       width: 100%;
       display: flex;
       align-items: center;
+      background: transparent !important;
     }
 
     /* Ocultamos pseudo-elementos antigos */
@@ -207,7 +209,7 @@ export const Table = styled.table`
     /* 1. Descrição no Topo (Damos margem direita para não bater no Status) */
     .col-desc {
       order: 1;
-      padding-right: 90px;
+      padding-right: 100px !important;
       margin-bottom: 12px;
     }
 
