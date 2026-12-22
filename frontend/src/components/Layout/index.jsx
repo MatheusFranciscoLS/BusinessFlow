@@ -1,5 +1,5 @@
 import React, { useState, Suspense } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
 import useSWR from 'swr';
@@ -16,11 +16,13 @@ import {
 import NotificationBell from '../NotificationBell';
 import GlobalSearch from '../GlobalSearch';
 import ThemeToggle from '../ThemeToggle';
+import LoadError from '../LoadError';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
 export default function Layout() {
   const { signOut, user, companies = [], selectedCompany, changeCompany } = useAuth();
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
@@ -182,11 +184,13 @@ export default function Layout() {
             Modo demonstração: dados fictícios e somente leitura. Nada do que você clicar é salvo.
           </div>
         )}
+        <LoadError key={pathname}>
         <Suspense fallback={
           <div style={{ padding: 40, color: 'var(--fg-a0aec0, #a0aec0)', display: 'flex', justifyContent: 'center' }}>A carregar módulo...</div>
         }>
           <Outlet />
         </Suspense>
+        </LoadError>
       </MainContent>
     </Container>
   );

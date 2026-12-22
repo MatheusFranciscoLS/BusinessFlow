@@ -4,6 +4,9 @@ import { ThemeProvider } from "styled-components";
 import { AppRoutes } from "./routes";
 import GlobalStyles from "./styles/global";
 import { theme } from "./styles/theme";
+import { reloadOnStaleChunk } from "./utils/reloadOnStaleChunk";
+
+window.addEventListener("vite:preloadError", () => reloadOnStaleChunk());
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(
