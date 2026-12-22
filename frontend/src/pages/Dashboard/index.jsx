@@ -18,6 +18,7 @@ import {
   Container, Header, GridTop, StatCard, MainGrid, Panel, ListItem, ActionGrid, ActionShortcut,
   ClientAlertBanner, ClientPromoPanel
 } from './styles';
+import { PageHeader } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -131,10 +132,12 @@ export default function Dashboard() {
   if (isClient) {
     return (
       <Container>
-        <Header>
-          <h1>Bem-vindo ao seu Portal, {user?.name.split(' ')[0]}!</h1>
-          <p>O seu canal direto e seguro com o seu escritório de contabilidade.</p>
-        </Header>
+        <PageHeader>
+          <div>
+            <h1>Bem-vindo ao seu Portal, {user?.name.split(' ')[0]}!</h1>
+            <p>O seu canal direto e seguro com o seu escritório de contabilidade.</p>
+          </div>
+        </PageHeader>
 
         <PortalPending />
 

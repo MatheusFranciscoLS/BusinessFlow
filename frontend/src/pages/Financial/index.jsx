@@ -314,7 +314,7 @@ function toggleSelectAll() {
                       </select>
                     )}
 
-                    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                         <MonthNavigator style={{ opacity: showAllTime ? 0.4 : 1, pointerEvents: showAllTime ? 'none' : 'auto', margin: 0 }}>
                           <button onClick={handlePreviousMonth}><ChevronLeft size={20} /></button>
                           <span>{MONTHS_BR[currentMonth - 1]} de {currentYear}</span>

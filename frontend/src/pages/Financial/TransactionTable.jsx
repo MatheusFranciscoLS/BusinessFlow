@@ -93,7 +93,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                         )}
 
                         <td className="col-value">
-                          <span style={{ color: displayAsIncome ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e52e4d, #e52e4d)', display: 'block' }}>
+                          <span style={{ color: displayAsIncome ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e52e4d, #e52e4d)', display: 'block', whiteSpace: 'nowrap' }}>
                             {!displayAsIncome && '- '} {formatCurrency(amount)}
                           </span>
                         </td>
@@ -118,7 +118,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                         <td className="col-actions">
                             {isClient ? (
                                 (isNotPaid && !displayAsIncome) ? (
-                                    <ActionButton onClick={() => onPix(t)} style={{ background: '#38a169', color: 'white', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                                    <ActionButton onClick={() => onPix(t)} style={{ background: '#38a169', color: 'white', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
                                         <QrCode size={16} /> Pagar via PIX
                                     </ActionButton>
                                 ) : (

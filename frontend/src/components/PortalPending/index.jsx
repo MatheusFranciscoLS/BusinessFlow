@@ -9,11 +9,11 @@ const fetcher = (url) => api.get(url).then((res) => res.data);
 export function pendingItems(data) {
   const requested = (data.documentRequests || []).reduce((sum, r) => sum + r.items.filter((i) => i.status === 'PENDENTE').length, 0);
   return [
-    { icon: FileInput, label: 'documentos pedidos pelo escritório', count: requested, to: '/app/documentos' },
-    { icon: FileSignature, label: 'documentos para assinar', count: data.documentsToSign.length, to: '/app/documentos' },
-    { icon: FileText, label: 'documentos novos para ler', count: data.unreadDocuments, to: '/app/documentos' },
-    { icon: LifeBuoy, label: 'chamados com resposta nova', count: data.ticketsWithReply, to: '/app/helpdesk' },
-    { icon: CalendarClock, label: 'tarefas em aberto', count: data.openTasks.length, to: '/app/agenda' },
+    { icon: FileInput, label: requested === 1 ? 'documento pedido pelo escritório' : 'documentos pedidos pelo escritório', count: requested, to: '/app/documentos' },
+    { icon: FileSignature, label: data.documentsToSign.length === 1 ? 'documento para assinar' : 'documentos para assinar', count: data.documentsToSign.length, to: '/app/documentos' },
+    { icon: FileText, label: data.unreadDocuments === 1 ? 'documento novo para ler' : 'documentos novos para ler', count: data.unreadDocuments, to: '/app/documentos' },
+    { icon: LifeBuoy, label: data.ticketsWithReply === 1 ? 'chamado com resposta nova' : 'chamados com resposta nova', count: data.ticketsWithReply, to: '/app/helpdesk' },
+    { icon: CalendarClock, label: data.openTasks.length === 1 ? 'tarefa em aberto' : 'tarefas em aberto', count: data.openTasks.length, to: '/app/agenda' },
   ].filter((item) => item.count > 0);
 }
 
@@ -70,7 +70,7 @@ export default function PortalPending() {
             <button
               key={label}
               onClick={() => navigate(to)}
-              style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: 8, cursor: 'pointer', color: 'var(--fg-2d3748, #2d3748)', fontSize: 14 }}
+              style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: 8, cursor: 'pointer', color: 'var(--fg-2d3748, #2d3748)', fontSize: 14, textAlign: 'left' }}
             >
               <Icon size={18} color="var(--fg-3182ce, #3182ce)" />
               <strong>{count}</strong> {label}
