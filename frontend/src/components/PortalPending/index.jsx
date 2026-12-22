@@ -6,6 +6,17 @@ import api from '../../services/api';
 
 const fetcher = (url) => api.get(url).then((res) => res.data);
 
+export function pendingItems(data) {
+  const requested = (data.documentRequests || []).reduce((sum, r) => sum + r.items.filter((i) => i.status === 'PENDENTE').length, 0);
+  return [
+    { icon: FileInput, label: 'documentos pedidos pelo escritório', count: requested, to: '/app/documentos' },
+    { icon: FileSignature, label: 'documentos para assinar', count: data.documentsToSign.length, to: '/app/documentos' },
+    { icon: FileText, label: 'documentos novos para ler', count: data.unreadDocuments, to: '/app/documentos' },
+    { icon: LifeBuoy, label: 'chamados com resposta nova', count: data.ticketsWithReply, to: '/app/helpdesk' },
+    { icon: CalendarClock, label: 'tarefas em aberto', count: data.openTasks.length, to: '/app/agenda' },
+  ].filter((item) => item.count > 0);
+}
+
 // "O que falta resolver" do portal do cliente: documentos para assinar ou ler,
 // chamados com resposta nova e tarefas em aberto. Os dados vêm só do próprio cliente.
 export default function PortalPending() {
@@ -13,14 +24,7 @@ export default function PortalPending() {
   const { data } = useSWR('/portal/pending', fetcher);
   if (!data) return null;
 
-  const requested = (data.documentRequests || []).reduce((sum, r) => sum + r.items.filter((i) => i.status === 'PENDENTE').length, 0);
-  const items = [
-    { icon: FileInput, label: 'documentos pedidos pelo escritório', count: requested, to: '/app/documentos' },
-    { icon: FileSignature, label: 'documentos para assinar', count: data.documentsToSign.length, to: '/app/documentos' },
-    { icon: FileText, label: 'documentos novos para ler', count: data.unreadDocuments, to: '/app/documentos' },
-    { icon: LifeBuoy, label: 'chamados com resposta nova', count: data.ticketsWithReply, to: '/app/helpdesk' },
-    { icon: CalendarClock, label: 'tarefas em aberto', count: data.openTasks.length, to: '/app/agenda' },
-  ].filter((item) => item.count > 0);
+  const items = pendingItems(data);
 
   return (
     <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: 12, padding: '16px 20px', marginBottom: 24 }}>

@@ -198,3 +198,19 @@ export const CompanySelector = styled.select`
     color: white;
   }
 `;
+
+// Logo e sininho na mesma linha; no celular o sininho fica no cabeçalho.
+export const BellRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+  > div:first-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 768px) {
+    > div:last-child {
+      display: none;
+    }
+  }
+`;

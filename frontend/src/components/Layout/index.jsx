@@ -11,8 +11,9 @@ import {
 import {
   Container, SidebarContainer, MainContent, Logo, NavMenu,
   StyledNavLink, LogoutButton, MobileHeader, HamburgerButton, Overlay,
-  CompanySelector
+  CompanySelector, BellRow
 } from './styles';
+import NotificationBell from '../NotificationBell';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -43,14 +44,20 @@ export default function Layout() {
     <Container>
       <MobileHeader>
         <Logo style={{ fontSize: 20, margin: 0 }}>Business<span>Flow</span></Logo>
-        <HamburgerButton onClick={toggleMenu}>{isOpen ? <X size={24} /> : <Menu size={24} />}</HamburgerButton>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <NotificationBell isClient={isClient} companyId={activeCompanyId} align="right" />
+          <HamburgerButton onClick={toggleMenu} aria-label="Menu">{isOpen ? <X size={24} /> : <Menu size={24} />}</HamburgerButton>
+        </div>
       </MobileHeader>
 
       {isOpen && <Overlay onClick={closeMenu} />}
 
       <SidebarContainer $isOpen={isOpen}>
         <div>
-          <Logo>Business<span>Flow</span></Logo>
+          <BellRow>
+            <Logo>Business<span>Flow</span></Logo>
+            <NotificationBell isClient={isClient} companyId={activeCompanyId} align="right" />
+          </BellRow>
 
           {!isClient && companies?.length > 0 && (
             <div style={{ marginBottom: 32 }}>
