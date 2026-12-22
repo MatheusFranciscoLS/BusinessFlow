@@ -10,7 +10,7 @@ const OUTCOME = ["saida", "outcome"];
 const CLIENT_UPLOAD_CATEGORY = "Enviado pelo cliente";
 
 const utcDay = (date) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-const monthRange = (year, month) => ({ gte: new Date(Date.UTC(year, month - 1, 1)), lt: new Date(Date.UTC(year, month, 1)) });
+export const monthRange = (year, month) => ({ gte: new Date(Date.UTC(year, month - 1, 1)), lt: new Date(Date.UTC(year, month, 1)) });
 const pad = (n) => String(n).padStart(2, "0");
 
 function growth(current, previous) {
