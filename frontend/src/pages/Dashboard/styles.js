@@ -179,7 +179,7 @@ export const ActionShortcut = styled.button`
 
   &:hover {
     border-color: ${(props) => props.theme.colors.primary};
-    color: ${(props) => props.theme.colors.primary};
+    color: var(--fg-3182ce, ${(props) => props.theme.colors.primary});
     transform: translateY(-4px);
     box-shadow: 0 10px 15px -3px rgba(49, 130, 206, 0.1);
   }
@@ -192,8 +192,8 @@ export const ActionShortcut = styled.button`
 `;
 
 export const ClientAlertBanner = styled.div`
-  background: #fffaf0;
-  border: 1px solid #fbd38d;
+  background: var(--bg-fffaf0, #fffaf0);
+  border: 1px solid var(--bd-fbd38d, #fbd38d);
   padding: 20px 24px;
   borderradius: 16px;
   margin-bottom: 32px;

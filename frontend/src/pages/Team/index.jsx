@@ -8,8 +8,8 @@ import { useAuth } from '../../contexts/AuthContext';
 const fetcher = (url) => api.get(url).then((res) => res.data);
 
 const ROLE_LABELS = { OWNER: 'Dono', SOCIO: 'Sócio', ANALISTA: 'Analista' };
-const card = { background: 'white', border: '1px solid #e2e8f0', borderRadius: 12, padding: 24, marginBottom: 24 };
-const input = { padding: 12, borderRadius: 8, border: '1px solid #cbd5e0', width: '100%', boxSizing: 'border-box' };
+const card = { background: 'var(--bg-ffffff, white)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: 12, padding: 24, marginBottom: 24 };
+const input = { padding: 12, borderRadius: 8, border: '1px solid var(--bd-cbd5e0, #cbd5e0)', width: '100%', boxSizing: 'border-box' };
 
 export default function Team() {
   const { selectedCompany } = useAuth();
@@ -56,10 +56,10 @@ export default function Team() {
 
   return (
     <div style={{ maxWidth: 860, margin: '0 auto', padding: '32px 24px' }}>
-      <h1 style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 8px 0', color: '#1a202c' }}>
-        <UsersRound color="#3182ce" size={32} /> Equipe do escritório
+      <h1 style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 8px 0', color: 'var(--fg-1a202c, #1a202c)' }}>
+        <UsersRound color="var(--fg-3182ce, #3182ce)" size={32} /> Equipe do escritório
       </h1>
-      <p style={{ color: '#718096', margin: '0 0 24px 0' }}>
+      <p style={{ color: 'var(--fg-718096, #718096)', margin: '0 0 24px 0' }}>
         Quem trabalha nesta empresa. O <strong>sócio</strong> faz tudo, menos adicionar outros sócios. O <strong>analista</strong> cuida do dia a dia, mas não apaga registros nem vê a auditoria e as chaves de API.
       </p>
 
@@ -68,22 +68,22 @@ export default function Team() {
       {data && (
         <div style={card}>
           {data.team.map((person) => (
-            <div key={person.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid #edf2f7', gap: 12, flexWrap: 'wrap' }}>
+            <div key={person.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid var(--bd-edf2f7, #edf2f7)', gap: 12, flexWrap: 'wrap' }}>
               <div>
-                <strong style={{ color: '#2d3748' }}>{person.name}</strong>
-                <div style={{ color: '#718096', fontSize: 13 }}>{person.email}</div>
+                <strong style={{ color: 'var(--fg-2d3748, #2d3748)' }}>{person.name}</strong>
+                <div style={{ color: 'var(--fg-718096, #718096)', fontSize: 13 }}>{person.email}</div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 {isOwner && person.role !== 'OWNER' ? (
-                  <select value={person.role} onChange={(e) => handleRole(person, e.target.value)} style={{ padding: 8, borderRadius: 8, border: '1px solid #cbd5e0' }}>
+                  <select value={person.role} onChange={(e) => handleRole(person, e.target.value)} style={{ padding: 8, borderRadius: 8, border: '1px solid var(--bd-cbd5e0, #cbd5e0)' }}>
                     <option value="SOCIO">Sócio</option>
                     <option value="ANALISTA">Analista</option>
                   </select>
                 ) : (
-                  <span style={{ background: '#edf2f7', padding: '4px 10px', borderRadius: 12, fontSize: 13, fontWeight: 600 }}>{ROLE_LABELS[person.role]}</span>
+                  <span style={{ background: 'var(--bg-edf2f7, #edf2f7)', padding: '4px 10px', borderRadius: 12, fontSize: 13, fontWeight: 600 }}>{ROLE_LABELS[person.role]}</span>
                 )}
                 {canManage && person.role !== 'OWNER' && (person.role === 'ANALISTA' || isOwner) && (
-                  <button onClick={() => handleRemove(person)} title="Remover da equipe" style={{ background: '#fff5f5', border: '1px solid #feb2b2', color: '#e53e3e', borderRadius: 8, padding: 8, cursor: 'pointer' }}>
+                  <button onClick={() => handleRemove(person)} title="Remover da equipe" style={{ background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-feb2b2, #feb2b2)', color: 'var(--fg-e53e3e, #e53e3e)', borderRadius: 8, padding: 8, cursor: 'pointer' }}>
                     <Trash2 size={16} />
                   </button>
                 )}

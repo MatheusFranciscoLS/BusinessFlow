@@ -14,29 +14,29 @@ const Table = styled.table`
   th {
     font-size: 13px;
     font-weight: 600;
-    color: #475569;
+    color: var(--fg-475569, #475569);
     text-align: left;
     padding: 10px 10px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--bd-e2e8f0, #e2e8f0);
     white-space: nowrap;
-    background: #ffffff;
+    background: var(--bg-ffffff, #ffffff);
   }
-  th small { display: block; font-weight: 400; font-size: 12px; color: #64748b; }
-  td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; font-size: 14px; white-space: nowrap; }
-  tbody tr:hover td { background: #f8fafc; }
+  th small { display: block; font-weight: 400; font-size: 12px; color: var(--fg-64748b, #64748b); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--bd-f1f5f9, #f1f5f9); font-size: 14px; white-space: nowrap; }
+  tbody tr:hover td { background: var(--bg-f8fafc, #f8fafc); }
   th:first-child, td:first-child { padding-left: 20px; }
-  .client { font-weight: 600; color: #0f172a; white-space: normal; }
-  .client small { display: block; font-weight: 400; color: #64748b; font-size: 12.5px; }
+  .client { font-weight: 600; color: var(--fg-0f172a, #0f172a); white-space: normal; }
+  .client small { display: block; font-weight: 400; color: var(--fg-64748b, #64748b); font-size: 12.5px; }
 
   /* Celular: cada cliente vira um cartão, sem rolar para o lado. */
   @media (max-width: 640px) {
     min-width: 0;
     thead { position: absolute; left: -9999px; }
     tbody, tr { display: block; }
-    tr { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; }
+    tr { padding: 12px 14px; border-bottom: 1px solid var(--bd-e2e8f0, #e2e8f0); }
     th.client { display: block; padding: 0 0 6px; border: 0 !important; font-size: 15px; }
     td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; border: 0; white-space: normal; font-size: 13.5px; }
-    td::before { content: attr(data-label); color: #64748b; font-size: 12.5px; }
+    td::before { content: attr(data-label); color: var(--fg-64748b, #64748b); font-size: 12.5px; }
     td.skip { display: none; }
     td:first-child { padding-left: 0; }
     tbody tr:hover td { background: transparent; }
@@ -101,7 +101,7 @@ export default function CompetenceTable({ data, limit }) {
   const rows = limit ? sorted.slice(0, limit) : sorted;
 
   if (data.rows.length === 0) {
-    return <p style={{ padding: '8px 20px 20px', margin: 0, color: '#475569' }}>Nenhum cliente ativo. Cadastre clientes em <Link to="/app/clientes">Clientes</Link> para acompanhar as entregas do mês.</p>;
+    return <p style={{ padding: '8px 20px 20px', margin: 0, color: 'var(--fg-475569, #475569)' }}>Nenhum cliente ativo. Cadastre clientes em <Link to="/app/clientes">Clientes</Link> para acompanhar as entregas do mês.</p>;
   }
 
   return (
@@ -119,7 +119,7 @@ export default function CompetenceTable({ data, limit }) {
         <tbody>
           {rows.map((row) => (
             <tr key={row.client.id}>
-              <th scope="row" className="client" style={{ borderBottom: '1px solid #f1f5f9' }}>
+              <th scope="row" className="client" style={{ borderBottom: '1px solid var(--bd-f1f5f9, #f1f5f9)' }}>
                 {row.client.name}
                 <small>{row.client.regime || 'Regime não informado'}</small>
               </th>

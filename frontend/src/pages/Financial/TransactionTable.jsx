@@ -54,7 +54,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                 const isNotPaid = t.status !== 'PAGO'; 
 
                 return (
-                    <tr key={t.id} style={{ opacity: isNotPaid ? 0.8 : 1, background: t.status === 'ATRASADO' ? '#fff5f5' : selectedIds.includes(t.id) ? '#ebf8ff' : 'transparent', borderLeft: t.status === 'ATRASADO' ? '4px solid #e53e3e' : '4px solid transparent' }}>
+                    <tr key={t.id} style={{ opacity: isNotPaid ? 0.8 : 1, background: t.status === 'ATRASADO' ? 'var(--bg-fff5f5, #fff5f5)' : selectedIds.includes(t.id) ? 'var(--bg-ebf8ff, #ebf8ff)' : 'transparent', borderLeft: t.status === 'ATRASADO' ? '4px solid #e53e3e' : '4px solid transparent' }}>
 
                         {!isClient && (
                           <td className="col-checkbox">
@@ -70,9 +70,9 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                             {/* Retiramos aquele ícone repetitivo de Arrow para limpar a interface */}
                             <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                <span style={{ fontWeight: 700, color: '#2D3748', fontSize: '15px' }}>{t.description || t.title}</span>
+                                <span style={{ fontWeight: 700, color: 'var(--fg-2d3748, #2D3748)', fontSize: '15px' }}>{t.description || t.title}</span>
                                 {t.paymentMethod && (
-                                    <span style={{ fontSize: 12, color: '#718096', display: 'flex', alignItems: 'center', gap: 4, marginTop: 4 }}>
+                                    <span style={{ fontSize: 12, color: 'var(--fg-718096, #718096)', display: 'flex', alignItems: 'center', gap: 4, marginTop: 4 }}>
                                       <CreditCard size={12}/> {t.paymentMethod}
                                     </span>
                                 )}
@@ -84,7 +84,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                             <td className="col-client">
                                 {t.client ? (
                                     <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
-                                        <User size={14} color="#a0aec0" /> {t.client.fullName}
+                                        <User size={14} color="var(--fg-a0aec0, #a0aec0)" /> {t.client.fullName}
                                     </span>
                                 ) : (
                                     <span style={{ color: '#cbd5e0', fontStyle: 'italic' }}>Caixa Agência</span>
@@ -93,13 +93,13 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                         )}
 
                         <td className="col-value">
-                          <span style={{ color: displayAsIncome ? '#12a454' : '#e52e4d', display: 'block' }}>
+                          <span style={{ color: displayAsIncome ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e52e4d, #e52e4d)', display: 'block' }}>
                             {!displayAsIncome && '- '} {formatCurrency(amount)}
                           </span>
                         </td>
 
                         <td className="col-category">
-                          <span style={{ background: '#EDF2F7', color: '#4A5568', padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase' }}>
+                          <span style={{ background: 'var(--bg-edf2f7, #EDF2F7)', color: 'var(--fg-4a5568, #4A5568)', padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase' }}>
                             {t.category || 'GERAL'}
                           </span>
                         </td>
@@ -108,7 +108,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                             Vence a {formatDateDisplay(t.date)}
                             {(t.installments > 1 || t.title?.includes('(Mês') || t.description?.includes('(Mês')) && (
-                              <span title="Lançamento Recorrente"><Repeat size={14} color="#3182ce" /></span>
+                              <span title="Lançamento Recorrente"><Repeat size={14} color="var(--fg-3182ce, #3182ce)" /></span>
                             )}
                           </div>
                         </td>
@@ -123,28 +123,28 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                                     </ActionButton>
                                 ) : (
                                     t.fileUrl ? (
-                                      <button onClick={() => openAttachment(t.id)} style={{ background: '#ebf8ff', border: 'none', padding: '6px', borderRadius: '6px', cursor: 'pointer', color: '#3182ce', display: 'inline-flex', alignItems: 'center' }}>
+                                      <button onClick={() => openAttachment(t.id)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', border: 'none', padding: '6px', borderRadius: '6px', cursor: 'pointer', color: 'var(--fg-3182ce, #3182ce)', display: 'inline-flex', alignItems: 'center' }}>
                                         <Paperclip size={18} /> Ver Documento
                                       </button>
-                                    ) : <span style={{ color: '#a0aec0', fontSize: 12 }}>-</span>
+                                    ) : <span style={{ color: 'var(--fg-a0aec0, #a0aec0)', fontSize: 12 }}>-</span>
                                 )
                             ) : (
                                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 16 /* Aumentámos o gap para segurança dos dedos */ }}>
                                     {isNotPaid && displayAsIncome && (
-                                        <ActionButton onClick={() => onPix(t)} color="#38a169" title="Pix copia e cola"><QrCode size={18} /></ActionButton>
+                                        <ActionButton onClick={() => onPix(t)} color="var(--fg-38a169, #38a169)" title="Pix copia e cola"><QrCode size={18} /></ActionButton>
                                     )}
                                     {isNotPaid && t.client && (
-                                        <ActionButton onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${t.client.fullName.split(' ')[0]}...`)}`, '_blank')} color="#25D366" title="Cobrar WhatsApp" style={{ background: '#f0fff4', border: '1px solid #9ae6b4' }}>
+                                        <ActionButton onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${t.client.fullName.split(' ')[0]}...`)}`, '_blank')} color="var(--fg-25d366, #25D366)" title="Cobrar WhatsApp" style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }}>
                                             <MessageCircle size={18} />
                                         </ActionButton>
                                     )}
 
-                                    {isNotPaid && <ActionButton onClick={() => onPay(t)} color="#12a454" title="Baixa Manual"><CheckCircle size={18} /></ActionButton>}
-                                    {t.fileUrl && <ActionButton onClick={() => openAttachment(t.id)} color="#805ad5" title="Anexo"><Paperclip size={18} /></ActionButton>}
-                                    {t.receiptUrl && <ActionButton onClick={() => openAttachment(t.id, '?kind=receipt')} color="#2b6cb0" title="Comprovante do cliente"><Receipt size={18} /></ActionButton>}
-                                    {t.reconciledAt && <ActionButton onClick={() => onUndoReconcile(t.id)} color="#dd6b20" title="Desfazer conciliação com o banco"><LinkIcon size={18} /></ActionButton>}
-                                    <ActionButton onClick={() => onEdit(t)} color="#3182ce" title="Editar"><Edit size={18} /></ActionButton>
-                                    {isNotPaid && <ActionButton onClick={() => onDelete(t.id)} color="#e53e3e" title="Excluir"><Trash2 size={18} /></ActionButton>}
+                                    {isNotPaid && <ActionButton onClick={() => onPay(t)} color="var(--fg-12a454, #12a454)" title="Baixa Manual"><CheckCircle size={18} /></ActionButton>}
+                                    {t.fileUrl && <ActionButton onClick={() => openAttachment(t.id)} color="var(--fg-805ad5, #805ad5)" title="Anexo"><Paperclip size={18} /></ActionButton>}
+                                    {t.receiptUrl && <ActionButton onClick={() => openAttachment(t.id, '?kind=receipt')} color="var(--fg-2b6cb0, #2b6cb0)" title="Comprovante do cliente"><Receipt size={18} /></ActionButton>}
+                                    {t.reconciledAt && <ActionButton onClick={() => onUndoReconcile(t.id)} color="var(--fg-dd6b20, #dd6b20)" title="Desfazer conciliação com o banco"><LinkIcon size={18} /></ActionButton>}
+                                    <ActionButton onClick={() => onEdit(t)} color="var(--fg-3182ce, #3182ce)" title="Editar"><Edit size={18} /></ActionButton>
+                                    {isNotPaid && <ActionButton onClick={() => onDelete(t.id)} color="var(--fg-e53e3e, #e53e3e)" title="Excluir"><Trash2 size={18} /></ActionButton>}
                                 </div>
                             )}
                         </td>

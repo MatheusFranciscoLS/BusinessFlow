@@ -120,7 +120,7 @@ export default function Documents() {
   return (
     <Container>
       <Header>
-        <h1><FolderLock color="#3182ce" size={32} /> Cofre Digital (GED)</h1>
+        <h1><FolderLock color="var(--fg-3182ce, #3182ce)" size={32} /> Cofre Digital (GED)</h1>
         <ActionButton onClick={() => setIsModalOpen(true)}>
           <UploadCloud size={18} /> {isClient ? 'Enviar ao escritório' : 'Novo Documento'}
         </ActionButton>
@@ -131,11 +131,11 @@ export default function Documents() {
       {/* 🔥 FILTROS QUE ESTICAM NO MOBILE */}
       <FilterContainer>
         <SearchBar>
-          <Search size={18} color="#a0aec0" style={{ marginRight: 8 }} />
+          <Search size={18} color="var(--fg-a0aec0, #a0aec0)" style={{ marginRight: 8 }} />
           <input placeholder="Procurar por nome do documento ou cliente..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
         </SearchBar>
         <div className="select-wrapper">
-          <Filter size={18} color="#718096" style={{ marginRight: 8 }} />
+          <Filter size={18} color="var(--fg-718096, #718096)" style={{ marginRight: 8 }} />
           <SelectFilter value={filterCategory} onChange={e => setFilterCategory(e.target.value)}>
             <option value="">Todas as Pastas</option>
             {FILTER_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -144,12 +144,12 @@ export default function Documents() {
       </FilterContainer>
 
       {!documents ? (
-        <p style={{ color: '#a0aec0', textAlign: 'center' }}>A abrir o cofre...</p>
+        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>A abrir o cofre...</p>
       ) : filteredDocs.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: 80, background: 'white', borderRadius: 12, border: '1px dashed #cbd5e0' }}>
+        <div style={{ textAlign: 'center', padding: 80, background: 'var(--bg-ffffff, white)', borderRadius: 12, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
           <Folder size={48} color="#cbd5e0" style={{ marginBottom: 16 }} />
-          <h3 style={{ color: '#4a5568', margin: '0 0 8px 0' }}>Cofre Vazio</h3>
-          <p style={{ color: '#a0aec0', margin: 0 }}>{isClient ? "O seu contador ainda não partilhou documentos consigo." : "Nenhum documento encontrado. Clique em Novo Documento para começar."}</p>
+          <h3 style={{ color: 'var(--fg-4a5568, #4a5568)', margin: '0 0 8px 0' }}>Cofre Vazio</h3>
+          <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', margin: 0 }}>{isClient ? "O seu contador ainda não partilhou documentos consigo." : "Nenhum documento encontrado. Clique em Novo Documento para começar."}</p>
         </div>
       ) : (
         <DocsGrid>
@@ -157,8 +157,8 @@ export default function Documents() {
             const isPdf = doc.fileUrl?.toLowerCase().includes('.pdf') || doc.name.toLowerCase().includes('.pdf');
             const isImage = doc.fileUrl?.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null || doc.name.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null;
 
-            const iconBg = isPdf ? '#fff5f5' : isImage ? '#faf5ff' : '#ebf8ff';
-            const iconColor = isPdf ? '#e53e3e' : isImage ? '#805ad5' : '#3182ce';
+            const iconBg = isPdf ? 'var(--bg-fff5f5, #fff5f5)' : isImage ? 'var(--bg-faf5ff, #faf5ff)' : 'var(--bg-ebf8ff, #ebf8ff)';
+            const iconColor = isPdf ? 'var(--fg-e53e3e, #e53e3e)' : isImage ? 'var(--fg-805ad5, #805ad5)' : 'var(--fg-3182ce, #3182ce)';
             const IconComponent = isImage ? ImageIcon : FileText;
 
             return (
@@ -168,8 +168,8 @@ export default function Documents() {
                     <IconComponent size={24} />
                   </div>
                   <div style={{ flex: 1 }}>
-                    <h4 style={{ margin: '0 0 4px 0', color: '#2d3748', fontSize: 16 }}>{doc.name}</h4>
-                    <span style={{ fontSize: 11, fontWeight: 700, background: '#edf2f7', padding: '2px 8px', borderRadius: 12, color: '#4a5568' }}>{doc.category}</span>
+                    <h4 style={{ margin: '0 0 4px 0', color: 'var(--fg-2d3748, #2d3748)', fontSize: 16 }}>{doc.name}</h4>
+                    <span style={{ fontSize: 11, fontWeight: 700, background: 'var(--bg-edf2f7, #edf2f7)', padding: '2px 8px', borderRadius: 12, color: 'var(--fg-4a5568, #4a5568)' }}>{doc.category}</span>
                   </div>
                 </div>
 
@@ -183,11 +183,11 @@ export default function Documents() {
 
                       {!isClient && (
                         doc.readAt ? (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#f0fff4', color: '#2f855a', padding: '2px 8px', borderRadius: 12, fontWeight: 700, fontSize: 10 }} title={`Lido em ${new Date(doc.readAt).toLocaleString('pt-BR')}`}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-2f855a, #2f855a)', padding: '2px 8px', borderRadius: 12, fontWeight: 700, fontSize: 10 }} title={`Lido em ${new Date(doc.readAt).toLocaleString('pt-BR')}`}>
                             <CheckCircle size={10} /> Lido
                           </span>
                         ) : (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#fffff0', color: '#d69e2e', padding: '2px 8px', borderRadius: 12, fontWeight: 700, fontSize: 10, border: '1px solid #fbd38d' }} title="O cliente ainda não confirmou leitura">
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'var(--bg-fffff0, #fffff0)', color: 'var(--fg-d69e2e, #d69e2e)', padding: '2px 8px', borderRadius: 12, fontWeight: 700, fontSize: 10, border: '1px solid var(--bd-fbd38d, #fbd38d)' }} title="O cliente ainda não confirmou leitura">
                             <Clock size={10} /> Não lido
                           </span>
                         )
@@ -197,7 +197,7 @@ export default function Documents() {
 
                   <div className="footer-actions">
                     {doc.isSigned ? (
-                      <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: '#f0fff4', color: '#2f855a', padding: '6px 12px', borderRadius: 16, fontWeight: 700, fontSize: 12, border: '1px solid #9ae6b4' }} title="Assinado Eletronicamente">
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-2f855a, #2f855a)', padding: '6px 12px', borderRadius: 16, fontWeight: 700, fontSize: 12, border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }} title="Assinado Eletronicamente">
                         <CheckCircle size={14} /> Assinado
                       </span>
                     ) : isClient ? (
@@ -206,17 +206,17 @@ export default function Documents() {
                       </button>
                     ) : null}
                     {isClient && !doc.readAt && (
-                      <button onClick={() => handleConfirmRead(doc.id)} style={{ background: '#f0fff4', border: '1px solid #9ae6b4', padding: 8, borderRadius: 6, color: '#2f855a', cursor: 'pointer', transition: '0.2s' }} title="Confirmar leitura">
+                      <button onClick={() => handleConfirmRead(doc.id)} style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)', padding: 8, borderRadius: 6, color: 'var(--fg-2f855a, #2f855a)', cursor: 'pointer', transition: '0.2s' }} title="Confirmar leitura">
                         <CheckCircle size={18} />
                       </button>
                     )}
 
-                    <button onClick={() => openProtectedFile(`/documents/${doc.id}/file`).catch(() => toast.error('Não foi possível abrir o arquivo.'))} style={{ background: '#f7fafc', border: '1px solid #e2e8f0', padding: 8, borderRadius: 6, color: '#3182ce', display: 'flex', transition: '0.2s', cursor: 'pointer' }} title="Baixar/Visualizar">
+                    <button onClick={() => openProtectedFile(`/documents/${doc.id}/file`).catch(() => toast.error('Não foi possível abrir o arquivo.'))} style={{ background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', padding: 8, borderRadius: 6, color: 'var(--fg-3182ce, #3182ce)', display: 'flex', transition: '0.2s', cursor: 'pointer' }} title="Baixar/Visualizar">
                       <Download size={18} />
                     </button>
 
                     {!isClient && (
-                      <button onClick={() => handleDelete(doc.id)} style={{ background: '#fff5f5', border: '1px solid #fed7d7', padding: 8, borderRadius: 6, color: '#e53e3e', cursor: 'pointer', transition: '0.2s' }} title="Eliminar Documento">
+                      <button onClick={() => handleDelete(doc.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: 8, borderRadius: 6, color: 'var(--fg-e53e3e, #e53e3e)', cursor: 'pointer', transition: '0.2s' }} title="Eliminar Documento">
                         <Trash2 size={18} />
                       </button>
                     )}
@@ -232,7 +232,7 @@ export default function Documents() {
       {isModalOpen && (
         <ModalOverlay>
           <ModalContent>
-            <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8 }}><UploadCloud color="#3182ce" /> {isClient ? 'Enviar documento ao escritório' : 'Guardar Documento'}</h2>
+            <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8 }}><UploadCloud color="var(--fg-3182ce, #3182ce)" /> {isClient ? 'Enviar documento ao escritório' : 'Guardar Documento'}</h2>
             <form onSubmit={handleUpload}>
 
               {!isClient && (
@@ -261,10 +261,10 @@ export default function Documents() {
 
               <FormGroup style={{ marginTop: 16 }}>
                 <label>Anexar o PDF ou Imagem</label>
-                <div style={{ border: '2px dashed #cbd5e0', padding: '24px', borderRadius: '8px', textAlign: 'center', cursor: 'pointer', position: 'relative', background: '#f7fafc' }}>
+                <div style={{ border: '2px dashed var(--bd-cbd5e0, #cbd5e0)', padding: '24px', borderRadius: '8px', textAlign: 'center', cursor: 'pointer', position: 'relative', background: 'var(--bg-f7fafc, #f7fafc)' }}>
                   <input type="file" onChange={e => setForm({ ...form, file: e.target.files[0] })} accept={isClient ? ".pdf,.png,.jpg,.jpeg,.xml,.ofx,.csv,.xlsx,.xls,.docx,.doc,.txt" : "image/*,application/pdf"} style={{ opacity: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', cursor: 'pointer' }} required />
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: '#4a5568' }}>
-                    <UploadCloud size={28} style={{ marginBottom: 8, color: '#3182ce' }} />
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: 'var(--fg-4a5568, #4a5568)' }}>
+                    <UploadCloud size={28} style={{ marginBottom: 8, color: 'var(--fg-3182ce, #3182ce)' }} />
                     <span style={{ fontSize: 14, fontWeight: 600 }}>{form.file ? form.file.name : "Clique ou arraste o ficheiro para aqui"}</span>
                   </div>
                 </div>

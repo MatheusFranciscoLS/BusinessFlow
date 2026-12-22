@@ -1,4 +1,5 @@
 import { createGlobalStyle } from "styled-components";
+import dark from "./dark";
 
 export default createGlobalStyle`
   * {
@@ -9,10 +10,12 @@ export default createGlobalStyle`
   }
 
   body {
-    background: #f7fafc; 
+    background: var(--bg-pagina, #f7fafc); 
     -webkit-font-smoothing: antialiased;
-    color: #1a202c;
+    color: var(--fg-1a202c, #1a202c);
   }
+
+  ${dark}
 
   body, button, textarea, select {
     font-family: 'Inter', 'Segoe UI', sans-serif;
@@ -38,10 +41,10 @@ export default createGlobalStyle`
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #cbd5e0;
+    background: var(--bg-cbd5e0, #cbd5e0);
     border-radius: 10px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #a0aec0;
+    background: var(--bg-a0aec0, #a0aec0);
   }
 `;

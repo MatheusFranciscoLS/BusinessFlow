@@ -36,9 +36,9 @@ export default function NotificationBell({ isClient, companyId, align = 'left' }
         )}
       </button>
       {open && (
-        <div style={{ position: 'absolute', top: '100%', [align]: 0, width: 212, maxHeight: '60vh', overflowY: 'auto', background: 'white', color: '#2d3748', borderRadius: 10, boxShadow: '0 8px 24px rgba(15,23,42,.35)', zIndex: 1100, fontSize: 14, textAlign: 'left' }}>
+        <div style={{ position: 'absolute', top: '100%', [align]: 0, width: 212, maxHeight: '60vh', overflowY: 'auto', background: 'var(--bg-ffffff, white)', color: 'var(--fg-2d3748, #2d3748)', borderRadius: 10, boxShadow: '0 8px 24px rgba(15,23,42,.35)', zIndex: 1100, fontSize: 14, textAlign: 'left' }}>
           {items.map((item) => (
-            <Link key={item.text} to={item.to} onClick={() => setOpen(false)} style={{ display: 'block', padding: '12px 14px', color: '#2d3748', textDecoration: 'none', borderBottom: '1px solid #edf2f7' }}>
+            <Link key={item.text} to={item.to} onClick={() => setOpen(false)} style={{ display: 'block', padding: '12px 14px', color: 'var(--fg-2d3748, #2d3748)', textDecoration: 'none', borderBottom: '1px solid var(--bd-edf2f7, #edf2f7)' }}>
               {item.text}
             </Link>
           ))}

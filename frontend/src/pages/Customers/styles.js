@@ -103,7 +103,7 @@ export const Card = styled.div`
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   &:hover {
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
-    border-color: #cbd5e0;
+    border-color: var(--bd-cbd5e0, #cbd5e0);
     transform: translateY(-2px);
   }
 
@@ -178,7 +178,7 @@ export const Badge = styled.span`
     props.$status === "ATIVO"
       ? props.theme.colors.success
       : props.$status === "INADIMPLENTE"
-        ? props.theme.colors.danger
+        ? "var(--fg-ef4444, #ef4444)"
         : props.theme.colors.textSecondary};
 `;
 
@@ -211,7 +211,7 @@ export const ModalContent = styled.div`
     width: 8px;
   }
   &::-webkit-scrollbar-thumb {
-    background-color: #cbd5e0;
+    background-color: var(--bg-cbd5e0, #cbd5e0);
     border-radius: 4px;
   }
   @media (max-width: 768px) {
@@ -305,7 +305,7 @@ export const SummaryCard = styled.div`
       ? props.theme.colors.dangerLight
       : props.theme.colors.surface};
   border: 1px solid
-    ${(props) => (props.$danger ? "#fed7d7" : props.theme.colors.border)};
+    ${(props) => (props.$danger ? "var(--bg-fed7d7, #fed7d7)" : props.theme.colors.border)};
   border-radius: 16px;
   padding: 24px;
   display: flex;
@@ -322,7 +322,7 @@ export const SummaryCard = styled.div`
     padding: 16px;
     border-radius: 12px;
     background: ${(props) =>
-      props.$danger ? "#fed7d7" : props.theme.colors.primaryLight};
+      props.$danger ? "var(--bg-fed7d7, #fed7d7)" : props.theme.colors.primaryLight};
     color: ${(props) =>
       props.$danger ? props.theme.colors.danger : props.theme.colors.primary};
   }

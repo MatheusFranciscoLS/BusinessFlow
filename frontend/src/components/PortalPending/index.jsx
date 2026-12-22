@@ -27,10 +27,10 @@ export default function PortalPending() {
   const items = pendingItems(data);
 
   return (
-    <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: 12, padding: '16px 20px', marginBottom: 24 }}>
-      <h3 style={{ margin: '0 0 12px 0', fontSize: 16, color: '#2d3748' }}>O que falta resolver</h3>
+    <div style={{ background: 'var(--bg-ffffff, white)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: 12, padding: '16px 20px', marginBottom: 24 }}>
+      <h3 style={{ margin: '0 0 12px 0', fontSize: 16, color: 'var(--fg-2d3748, #2d3748)' }}>O que falta resolver</h3>
       {items.length === 0 ? (
-        <p style={{ margin: 0, color: '#38a169', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
+        <p style={{ margin: 0, color: 'var(--fg-38a169, #38a169)', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
           <CheckCircle size={18} /> Tudo em dia por aqui.
         </p>
       ) : (
@@ -39,9 +39,9 @@ export default function PortalPending() {
             <button
               key={label}
               onClick={() => navigate(to)}
-              style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: '#f7fafc', border: '1px solid #e2e8f0', borderRadius: 8, cursor: 'pointer', color: '#2d3748', fontSize: 14 }}
+              style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: 8, cursor: 'pointer', color: 'var(--fg-2d3748, #2d3748)', fontSize: 14 }}
             >
-              <Icon size={18} color="#3182ce" />
+              <Icon size={18} color="var(--fg-3182ce, #3182ce)" />
               <strong>{count}</strong> {label}
             </button>
           ))}

@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 export const Container = styled.div`
   display: flex;
   min-height: 100vh;
-  background: #f7fafc;
+  background: var(--bg-pagina, #f7fafc);
   @media (max-width: 768px) {
     flex-direction: column;
   }

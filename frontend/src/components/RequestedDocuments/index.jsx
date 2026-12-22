@@ -44,7 +44,7 @@ export default function RequestedDocuments({ onUploaded }) {
           </Muted>
           <ul style={{ listStyle: 'none', margin: '4px 0 0', padding: 0 }}>
             {request.items.map((item) => (
-              <li key={item.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 10px', padding: '10px 0', borderTop: '1px solid #f1f5f9' }}>
+              <li key={item.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 10px', padding: '10px 0', borderTop: '1px solid var(--bd-f1f5f9, #f1f5f9)' }}>
                 <span style={{ flex: '1 1 160px', minWidth: 0, fontSize: 15, overflowWrap: 'anywhere' }}>{item.label}</span>
                 {item.status === 'RECEBIDO' ? (
                   <StatusChip tone="ok">Recebido</StatusChip>

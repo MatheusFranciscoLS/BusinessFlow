@@ -32,7 +32,7 @@ export default function Audit() {
   return (
     <Container>
       <Header>
-        <h1><ShieldCheck size={28} color="#2563eb" /> Trilha de Auditoria</h1>
+        <h1><ShieldCheck size={28} color="var(--fg-2563eb, #2563eb)" /> Trilha de Auditoria</h1>
         <p>Monitoramento em tempo real de todas as ações de segurança e alterações críticas no sistema.</p>
       </Header>
 
@@ -45,13 +45,13 @@ export default function Audit() {
         </TableHeader>
 
         {loading && (
-          <div style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
+          <div style={{ padding: '40px', textAlign: 'center', color: 'var(--fg-94a3b8, #94a3b8)' }}>
             <Loader2 size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto' }} />
           </div>
         )}
 
         {!loading && logs.length === 0 && (
-          <div style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
+          <div style={{ padding: '40px', textAlign: 'center', color: 'var(--fg-94a3b8, #94a3b8)' }}>
             Nenhum evento registrado ainda na caixa preta.
           </div>
         )}

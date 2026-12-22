@@ -15,6 +15,7 @@ import {
 } from './styles';
 import NotificationBell from '../NotificationBell';
 import GlobalSearch from '../GlobalSearch';
+import ThemeToggle from '../ThemeToggle';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -66,7 +67,7 @@ export default function Layout() {
 
           {!isClient && companies?.length > 0 && (
             <div style={{ marginBottom: 32 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#a0aec0', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8, fontWeight: 700 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--fg-a0aec0, #a0aec0)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8, fontWeight: 700 }}>
                 <Building2 size={14} /> Empresa Ativa
               </div>
               <CompanySelector value={selectedCompany?.id || ''} onChange={(e) => changeCompany(e.target.value)}>
@@ -77,14 +78,14 @@ export default function Layout() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 40 }}>
             {/* 🔥 Borda azul iluminada e fundo de vidro */}
-            <div style={{ width: 42, height: 42, borderRadius: '50%', overflow: 'hidden', background: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #60a5fa', boxShadow: '0 0 10px rgba(96, 165, 250, 0.2)' }}>
+            <div style={{ width: 42, height: 42, borderRadius: '50%', overflow: 'hidden', background: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid var(--bd-60a5fa, #60a5fa)', boxShadow: '0 0 10px rgba(96, 165, 250, 0.2)' }}>
               {user?.avatarUrl ? (
                 <img src={`${api.defaults.baseURL.replace('/api', '')}${user.avatarUrl}`} alt="User" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
                 <CircleUser size={28} color="#cbd5e1" strokeWidth={1.5} />
               )}
             </div>
-            <div style={{ color: '#94a3b8', fontSize: 13, fontWeight: 500 }}>
+            <div style={{ color: 'var(--fg-94a3b8, #94a3b8)', fontSize: 13, fontWeight: 500 }}>
               {isClient ? 'Área do Cliente' : 'Olá,'} <br />
               <strong style={{ color: 'white', fontSize: 14 }}>{user?.name || 'Gestor'}</strong>
             </div>
@@ -167,19 +168,22 @@ export default function Layout() {
           </NavMenu>
         </div>
 
-        <LogoutButton onClick={signOut}>
-          <LogOut size={18} /> Sair do Sistema
-        </LogoutButton>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <ThemeToggle />
+          <LogoutButton onClick={signOut}>
+            <LogOut size={18} /> Sair do Sistema
+          </LogoutButton>
+        </div>
       </SidebarContainer>
 
       <MainContent>
         {user?.email?.toLowerCase().endsWith('@businessflow.demo') && (
-          <div style={{ background: '#ebf8ff', borderBottom: '1px solid #bee3f8', color: '#2c5282', padding: '10px 24px', fontSize: 14, fontWeight: 600, textAlign: 'center' }}>
+          <div style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', borderBottom: '1px solid var(--bd-bee3f8, #bee3f8)', color: 'var(--fg-2c5282, #2c5282)', padding: '10px 24px', fontSize: 14, fontWeight: 600, textAlign: 'center' }}>
             Modo demonstração: dados fictícios e somente leitura. Nada do que você clicar é salvo.
           </div>
         )}
         <Suspense fallback={
-          <div style={{ padding: 40, color: '#a0aec0', display: 'flex', justifyContent: 'center' }}>A carregar módulo...</div>
+          <div style={{ padding: 40, color: 'var(--fg-a0aec0, #a0aec0)', display: 'flex', justifyContent: 'center' }}>A carregar módulo...</div>
         }>
           <Outlet />
         </Suspense>

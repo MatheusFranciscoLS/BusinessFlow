@@ -45,26 +45,26 @@ function SearchDialog({ isClient, user, companyId, onClose }) {
 
   return createPortal(
     <div onClick={onClose} onKeyDown={(e) => e.key === 'Escape' && onClose()} style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,.5)', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: '72px 16px', zIndex: 1200 }}>
-      <div role="dialog" aria-modal="true" aria-label="Busca" onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 560, maxHeight: '100%', display: 'flex', flexDirection: 'column', background: 'white', color: '#2d3748', borderRadius: 12, overflow: 'hidden' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 12, borderBottom: '1px solid #e2e8f0' }}>
-          <input type="search" autoFocus aria-label="Buscar" placeholder="Cliente, documento, lançamento, tarefa..." value={term} onChange={(e) => setTerm(e.target.value)} style={{ flex: 1, minWidth: 0, minHeight: 40, border: '1px solid #cbd5e1', borderRadius: 8, padding: '0 12px', fontSize: 16 }} />
+      <div role="dialog" aria-modal="true" aria-label="Busca" onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 560, maxHeight: '100%', display: 'flex', flexDirection: 'column', background: 'var(--bg-ffffff, white)', color: 'var(--fg-2d3748, #2d3748)', borderRadius: 12, overflow: 'hidden' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 12, borderBottom: '1px solid var(--bd-e2e8f0, #e2e8f0)' }}>
+          <input type="search" autoFocus aria-label="Buscar" placeholder="Cliente, documento, lançamento, tarefa..." value={term} onChange={(e) => setTerm(e.target.value)} style={{ flex: 1, minWidth: 0, minHeight: 40, border: '1px solid var(--bd-cbd5e1, #cbd5e1)', borderRadius: 8, padding: '0 12px', fontSize: 16 }} />
           <button type="button" onClick={onClose} aria-label="Fechar busca" style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: 8, display: 'flex' }}><X size={20} /></button>
         </div>
         <div style={{ overflowY: 'auto', textAlign: 'left' }}>
-          {failed && <p role="alert" style={{ margin: 0, padding: 14, color: '#991b1b' }}>Parte da busca não carregou. Feche e tente de novo.</p>}
+          {failed && <p role="alert" style={{ margin: 0, padding: 14, color: 'var(--fg-991b1b, #991b1b)' }}>Parte da busca não carregou. Feche e tente de novo.</p>}
           {groups.map((g) => (
             <section key={g.title}>
-              <h3 style={{ margin: 0, padding: '10px 14px 4px', fontSize: 12, textTransform: 'uppercase', color: '#64748b' }}>{g.title}</h3>
+              <h3 style={{ margin: 0, padding: '10px 14px 4px', fontSize: 12, textTransform: 'uppercase', color: 'var(--fg-64748b, #64748b)' }}>{g.title}</h3>
               {g.items.map((item) => (
-                <Link key={item.id} to={item.to} onClick={onClose} style={{ display: 'block', padding: '8px 14px', color: '#2d3748', textDecoration: 'none', fontSize: 14 }}>
+                <Link key={item.id} to={item.to} onClick={onClose} style={{ display: 'block', padding: '8px 14px', color: 'var(--fg-2d3748, #2d3748)', textDecoration: 'none', fontSize: 14 }}>
                   {item.text}
-                  {item.detail && <span style={{ display: 'block', color: '#64748b', fontSize: 12.5 }}>{item.detail}</span>}
+                  {item.detail && <span style={{ display: 'block', color: 'var(--fg-64748b, #64748b)', fontSize: 12.5 }}>{item.detail}</span>}
                 </Link>
               ))}
             </section>
           ))}
           {groups.length === 0 && (
-            <p style={{ margin: 0, padding: 14, color: '#64748b', fontSize: 14 }}>
+            <p style={{ margin: 0, padding: 14, color: 'var(--fg-64748b, #64748b)', fontSize: 14 }}>
               {term.trim().length < 2 ? 'Digite pelo menos 2 letras.' : loading ? 'Procurando...' : 'Nada encontrado.'}
             </p>
           )}

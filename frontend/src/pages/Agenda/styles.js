@@ -128,7 +128,7 @@ export const TabButton = styled.button`
   &:hover {
     color: ${(props) =>
       props.$active
-        ? props.theme.colors.primaryHover
+        ? "var(--fg-2b6cb0, #2b6cb0)"
         : props.theme.colors.textSecondary};
   }
 `;
@@ -146,7 +146,7 @@ export const KanbanBoard = styled.div`
     height: 8px;
   }
   &::-webkit-scrollbar-thumb {
-    background: #cbd5e0;
+    background: var(--bg-cbd5e0, #cbd5e0);
     border-radius: 8px;
   }
 `;
@@ -171,7 +171,7 @@ export const ColumnHeader = styled.div`
   font-weight: 800;
   font-size: 15px;
   color: ${(props) => props.$color};
-  border-bottom: 2px solid ${(props) => props.$color}30;
+  border-bottom: 2px solid color-mix(in srgb, ${(props) => props.$color} 19%, transparent);
   display: flex;
   justify-content: space-between;
   align-items: center;

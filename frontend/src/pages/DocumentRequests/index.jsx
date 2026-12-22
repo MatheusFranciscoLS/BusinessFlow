@@ -51,11 +51,11 @@ function NewRequest({ reference, clients, onClose, onCreated }) {
     }
   }
 
-  const field = { width: '100%', boxSizing: 'border-box', minHeight: 44, border: '1px solid #cbd5e1', borderRadius: 8, padding: '0 12px', font: 'inherit', fontSize: 15, background: '#fff' };
+  const field = { width: '100%', boxSizing: 'border-box', minHeight: 44, border: '1px solid var(--bd-cbd5e1, #cbd5e1)', borderRadius: 8, padding: '0 12px', font: 'inherit', fontSize: 15, background: 'var(--bg-ffffff, #fff)' };
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="novo-pedido" style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', zIndex: 50 }} onClick={onClose}>
-      <form onSubmit={submit} onClick={(e) => e.stopPropagation()} style={{ background: '#fff', width: '100%', maxWidth: 480, maxHeight: '92vh', overflowY: 'auto', borderRadius: '16px 16px 0 0', padding: 18, boxSizing: 'border-box' }}>
+      <form onSubmit={submit} onClick={(e) => e.stopPropagation()} style={{ background: 'var(--bg-ffffff, #fff)', width: '100%', maxWidth: 480, maxHeight: '92vh', overflowY: 'auto', borderRadius: '16px 16px 0 0', padding: 18, boxSizing: 'border-box' }}>
         <h2 id="novo-pedido" style={{ margin: '0 0 4px', fontSize: 18 }}>Novo pedido de documentos</h2>
         <Muted>{refLabel(reference)}</Muted>
 
@@ -77,7 +77,7 @@ function NewRequest({ reference, clients, onClose, onCreated }) {
         </label>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
           {COMMON_ITEMS.map((label) => (
-            <button key={label} type="button" onClick={() => addCommon(label)} style={{ minHeight: 36, padding: '0 10px', borderRadius: 999, border: '1px solid #cbd5e1', background: '#f8fafc', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>+ {label}</button>
+            <button key={label} type="button" onClick={() => addCommon(label)} style={{ minHeight: 36, padding: '0 10px', borderRadius: 999, border: '1px solid var(--bd-cbd5e1, #cbd5e1)', background: 'var(--bg-f8fafc, #f8fafc)', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>+ {label}</button>
           ))}
         </div>
 
@@ -120,7 +120,7 @@ function RequestCard({ request, onChange }) {
         {request.items.map((item) => {
           const [itemTone, itemLabel] = ITEM_CHIP[item.status];
           return (
-            <li key={item.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 10px', padding: '10px 0', borderTop: '1px solid #f1f5f9' }}>
+            <li key={item.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 10px', padding: '10px 0', borderTop: '1px solid var(--bd-f1f5f9, #f1f5f9)' }}>
               <span style={{ flex: '1 1 150px', minWidth: 0, fontSize: 14.5, overflowWrap: 'anywhere' }}>{item.label}</span>
               <StatusChip tone={itemTone}>{itemLabel}</StatusChip>
               <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -182,11 +182,11 @@ export default function DocumentRequests() {
       </FilterGroup>
 
       {error && <Card role="alert" style={{ marginTop: 12 }}>Não foi possível carregar os pedidos. Tente de novo.</Card>}
-      {!data && !error && <p style={{ color: '#64748b' }}>Carregando...</p>}
+      {!data && !error && <p style={{ color: 'var(--fg-64748b, #64748b)' }}>Carregando...</p>}
 
       {data && rows.length === 0 && (
         <Card style={{ marginTop: 12 }}>
-          <p style={{ margin: 0, color: '#475569' }}>
+          <p style={{ margin: 0, color: 'var(--fg-475569, #475569)' }}>
             {data.requests.length === 0
               ? 'Ainda não há pedidos nesta competência. Toque em "Novo pedido" para listar o que cada cliente precisa enviar.'
               : 'Nenhum pedido com esse filtro.'}

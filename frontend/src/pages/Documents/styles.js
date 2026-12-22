@@ -127,7 +127,7 @@ export const DocCard = styled.div`
   transition: 0.2s;
   &:hover {
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
-    border-color: #cbd5e0;
+    border-color: var(--bd-cbd5e0, #cbd5e0);
     transform: translateY(-2px);
   }
 
