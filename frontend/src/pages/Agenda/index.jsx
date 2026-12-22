@@ -10,11 +10,12 @@ import {
 } from 'lucide-react';
 
 import {
-  Container, Header, ActionGroup, Button, CardsGrid, StatCard,
+  Container, ActionGroup, CardsGrid, StatCard,
   TabsContainer, TabButton, KanbanBoard, Column, ColumnHeader, Card,
   RadarGrid, RadarCard, ModalOverlay, ModalContent, FormGroup,
   FormRow
 } from './styles';
+import { PageHeader, PrimaryButton, SecondaryButton } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -187,26 +188,26 @@ export default function Agenda() {
 
   return (
     <Container>
-      <Header>
-        <h1><Calendar color="var(--fg-3182ce, #3182ce)" size={32} /> Gestão de Tarefas e Prazos</h1>
+      <PageHeader>
+        <h1>Gestão de Tarefas e Prazos</h1>
         {!isClient && (
           <ActionGroup>
             {activeTab === 'KANBAN' && (
-              <Button onClick={handleGenerateObligations} style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-276749, #276749)', border: '1px solid var(--bd-c6f6d5, #c6f6d5)' }}>
+              <SecondaryButton type="button" onClick={handleGenerateObligations}>
                 <Repeat size={18} /> Gerar obrigações do mês
-              </Button>
+              </SecondaryButton>
             )}
             {activeTab === 'KANBAN' && (
-              <Button onClick={handleAutoScan} disabled={isScanning} style={{ background: 'var(--bg-fffaf0, #fffaf0)', color: 'var(--fg-dd6b20, #dd6b20)', border: '1px solid var(--bd-fbd38d, #fbd38d)' }}>
+              <SecondaryButton type="button" onClick={handleAutoScan} disabled={isScanning}>
                 <Zap size={18} /> {isScanning ? 'A verificar...' : 'Varredura de Prazos'}
-              </Button>
+              </SecondaryButton>
             )}
-            <Button onClick={() => setIsModalOpen(true)} style={{ background: '#3182ce', color: 'white' }}>
+            <PrimaryButton type="button" onClick={() => setIsModalOpen(true)}>
               <Plus size={18} /> Nova Tarefa
-            </Button>
+            </PrimaryButton>
           </ActionGroup>
         )}
-      </Header>
+      </PageHeader>
 
       <CardsGrid>
         <StatCard>

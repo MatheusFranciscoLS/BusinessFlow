@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import api from '../../services/api';
-import { ShieldCheck, Loader2 } from 'lucide-react';
-import { Container, Header, LogTable, TableHeader, LogRow, Badge, TextCol } from './styles';
+import { Loader2 } from 'lucide-react';
+import { Container, LogTable, TableHeader, LogRow, Badge, TextCol } from './styles';
+import { PageHeader } from '../../components/ui';
 
 export default function Audit() {
   const [logs, setLogs] = useState([]);
@@ -31,10 +32,12 @@ export default function Audit() {
 
   return (
     <Container>
-      <Header>
-        <h1><ShieldCheck size={28} color="var(--fg-2563eb, #2563eb)" /> Trilha de Auditoria</h1>
-        <p>Monitoramento em tempo real de todas as ações de segurança e alterações críticas no sistema.</p>
-      </Header>
+      <PageHeader>
+        <div>
+          <h1>Trilha de Auditoria</h1>
+          <p>Monitoramento em tempo real de todas as ações de segurança e alterações críticas no sistema.</p>
+        </div>
+      </PageHeader>
 
       <LogTable>
 <TableHeader>

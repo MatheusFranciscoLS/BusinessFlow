@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import useSWR from 'swr';
 import toast from 'react-hot-toast';
-import { UsersRound, UserPlus, Trash2 } from 'lucide-react';
+import { UserPlus, Trash2 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
+import { Page, PageHeader } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then((res) => res.data);
 
@@ -55,13 +56,13 @@ export default function Team() {
   }
 
   return (
-    <div style={{ maxWidth: 860, margin: '0 auto', padding: '32px 24px' }}>
-      <h1 style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 8px 0', color: 'var(--fg-1a202c, #1a202c)' }}>
-        <UsersRound color="var(--fg-3182ce, #3182ce)" size={32} /> Equipe do escritório
-      </h1>
-      <p style={{ color: 'var(--fg-718096, #718096)', margin: '0 0 24px 0' }}>
-        Quem trabalha nesta empresa. O <strong>sócio</strong> faz tudo, menos adicionar outros sócios. O <strong>analista</strong> cuida do dia a dia, mas não apaga registros nem vê a auditoria e as chaves de API.
-      </p>
+    <Page style={{ maxWidth: 860 }}>
+      <PageHeader>
+        <div>
+          <h1>Equipe do escritório</h1>
+          <p>Quem trabalha nesta empresa. O <strong>sócio</strong> faz tudo, menos adicionar outros sócios. O <strong>analista</strong> cuida do dia a dia, mas não apaga registros nem vê a auditoria e as chaves de API.</p>
+        </div>
+      </PageHeader>
 
       {error && <div style={card}>Não foi possível carregar a equipe.</div>}
 
@@ -110,6 +111,6 @@ export default function Team() {
           </button>
         </form>
       )}
-    </div>
+    </Page>
   );
 }

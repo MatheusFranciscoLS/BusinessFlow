@@ -11,47 +11,6 @@ export const Container = styled.div`
   animation: ${fadeIn} 0.4s ease;
 `;
 
-export const Header = styled.header`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-  gap: 16px;
-  h1 {
-    font-size: 26px;
-    color: ${(props) => props.theme.colors.text};
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-`;
-
-export const ActionButton = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 14px;
-  border: none;
-  cursor: pointer;
-  transition: 0.2s;
-  background: ${(props) => props.theme.colors.primary};
-  color: white;
-  box-shadow: 0 4px 6px rgba(49, 130, 206, 0.2);
-  &:hover {
-    background: ${(props) => props.theme.colors.primaryHover};
-    transform: translateY(-2px);
-  }
-  @media (max-width: 768px) {
-    width: 100%;
-  } /* 🔥 MOBILE: Botão gigante e confortável */
-`;
-
 /* 🔥 MÁGICA 1: Contentor de Filtros Inteligente */
 export const FilterContainer = styled.div`
   display: flex;

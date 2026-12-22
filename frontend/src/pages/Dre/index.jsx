@@ -5,9 +5,10 @@ import toast from 'react-hot-toast';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { downloadCsv } from '../../utils/csv';
-import { ChevronLeft, ChevronRight, FileText, PieChart, Filter, ChevronDown, TrendingUp, TrendingDown, DollarSign, AlertCircle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, Filter, ChevronDown, TrendingUp, TrendingDown, DollarSign, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import { Container, Header, DREContainer, DRERow, MonthNavigator, SummaryGrid, SummaryCard } from './styles';
+import { Container, DREContainer, DRERow, MonthNavigator, SummaryGrid, SummaryCard } from './styles';
+import { PageHeader, PrimaryButton, SecondaryButton } from '../../components/ui';
 
 const MONTHS_BR = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 const fetcher = (url) => api.get(url).then(res => res.data);
@@ -178,20 +179,13 @@ const receitaLiquida = receitas - impostos;
 
   return (
     <Container>
-      <Header>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-           <PieChart size={32} color="var(--fg-3182ce, #3182ce)" />
-           <h1 style={{ margin: 0 }}>Análise de Dados e DRE</h1>
-        </div>
+      <PageHeader>
+        <h1>Análise de Dados e DRE</h1>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        <button onClick={exportDRECsv} disabled={!dre} style={{ height: 48, padding: '0 20px', borderRadius: 8, background: 'var(--bg-ffffff, white)', color: 'var(--fg-2b6cb0, #2b6cb0)', fontWeight: 600, border: '1px solid #3182ce', cursor: 'pointer' }}>
-          Excel (CSV)
-        </button>
-        <button onClick={exportDRE} disabled={!dre} style={{ height: 48, padding: '0 20px', borderRadius: 8, background: '#3182ce', color: 'white', fontWeight: 600, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}>
-          <FileText size={18} /> Baixar Relatório (PDF)
-        </button>
+          <SecondaryButton type="button" onClick={exportDRECsv} disabled={!dre}>Excel (CSV)</SecondaryButton>
+          <PrimaryButton type="button" onClick={exportDRE} disabled={!dre}><FileText size={18} /> Baixar Relatório (PDF)</PrimaryButton>
         </div>
-      </Header>
+      </PageHeader>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 16 }}>
         

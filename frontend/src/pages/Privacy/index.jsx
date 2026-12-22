@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import useSWR from 'swr';
 import toast from 'react-hot-toast';
-import { ShieldCheck, Download, CheckCircle, Trash2 } from 'lucide-react';
+import { Download, CheckCircle, Trash2 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
+import { Page, PageHeader } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then((res) => res.data);
 
@@ -55,11 +56,13 @@ export default function Privacy() {
   }
 
   return (
-    <div style={{ maxWidth: 860, margin: '0 auto', padding: '32px 24px' }}>
-      <h1 style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 8px 0', color: 'var(--fg-1a202c, #1a202c)' }}>
-        <ShieldCheck color="var(--fg-3182ce, #3182ce)" size={32} /> Privacidade e seus dados
-      </h1>
-      <p style={{ color: 'var(--fg-718096, #718096)', margin: '0 0 24px 0' }}>Como o BusinessFlow trata os seus dados e o que você pode fazer com eles.</p>
+    <Page style={{ maxWidth: 860 }}>
+      <PageHeader>
+        <div>
+          <h1>Privacidade e seus dados</h1>
+          <p>Como o BusinessFlow trata os seus dados e o que você pode fazer com eles.</p>
+        </div>
+      </PageHeader>
 
       <div style={{ ...card, background: 'var(--bg-fffaf0, #fffaf0)', borderColor: 'var(--bd-fbd38d, #fbd38d)' }}>
         <strong style={{ color: 'var(--fg-975a16, #975a16)' }}>Texto em rascunho.</strong>{' '}
@@ -127,6 +130,6 @@ export default function Privacy() {
           </button>
         </form>
       )}
-    </div>
+    </Page>
   );
 }

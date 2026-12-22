@@ -8,20 +8,6 @@ export const Container = styled.div`
   animation: ${fadeIn} 0.4s ease;
 `;
 
-export const Header = styled.header`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-  gap: 16px;
-  h1 {
-    font-size: 26px;
-    color: var(--fg-1a202c, #1a202c);
-    font-weight: 800;
-  }
-`;
-
 export const MonthNavigator = styled.div`
   display: flex;
   align-items: center;

@@ -3,6 +3,7 @@ import useSWR from 'swr';
 import api from '../../services/api';
 import toast from 'react-hot-toast';
 import { Key, Plus, Copy, Trash2, ShieldCheck } from 'lucide-react';
+import { Page, PageHeader } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -48,11 +49,10 @@ export default function ApiKeys() {
     }
 
     return (
-        <div style={{ padding: '20px', maxWidth: '900px', margin: '0 auto' }}>
-            <header style={{ marginBottom: '32px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Key color="var(--fg-3182ce, #3182ce)" size={32} />
-                <h1 style={{ fontSize: '26px', color: 'var(--fg-2d3748, #2d3748)', margin: 0 }}>Chaves de API</h1>
-            </header>
+        <Page style={{ maxWidth: 900 }}>
+            <PageHeader>
+                <h1>Chaves de API</h1>
+            </PageHeader>
 
             <div style={{ background: 'var(--bg-ffffff, white)', padding: '24px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', marginBottom: '32px' }}>
                 <h3 style={{ marginTop: 0, color: 'var(--fg-4a5568, #4a5568)' }}>Nova Integração</h3>
@@ -102,6 +102,6 @@ export default function ApiKeys() {
                     ))
                 )}
             </div>
-        </div>
+        </Page>
     );
 }

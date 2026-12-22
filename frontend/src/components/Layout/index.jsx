@@ -178,7 +178,7 @@ export default function Layout() {
 
       <MainContent>
         {user?.email?.toLowerCase().endsWith('@businessflow.demo') && (
-          <div style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', borderBottom: '1px solid var(--bd-bee3f8, #bee3f8)', color: 'var(--fg-2c5282, #2c5282)', padding: '10px 24px', fontSize: 14, fontWeight: 600, textAlign: 'center' }}>
+          <div style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', border: '1px solid var(--bd-bee3f8, #bee3f8)', borderRadius: 8, marginBottom: 20, color: 'var(--fg-2c5282, #2c5282)', padding: '10px 24px', fontSize: 14, fontWeight: 600, textAlign: 'center' }}>
             Modo demonstração: dados fictícios e somente leitura. Nada do que você clicar é salvo.
           </div>
         )}

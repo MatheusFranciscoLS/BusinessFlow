@@ -8,20 +8,6 @@ export const Container = styled.div`
   animation: ${fadeIn} 0.4s ease;
 `;
 
-export const Header = styled.header`
-  margin-bottom: 32px;
-  h1 {
-    font-size: 26px;
-    color: var(--fg-1a202c, #1a202c);
-    font-weight: 800;
-  }
-  p {
-    color: var(--fg-718096, #718096);
-    font-size: 14px;
-    margin-top: 4px;
-  }
-`;
-
 export const ProfileCard = styled.div`
   background: var(--bg-ffffff, white);
   border-radius: 16px;
