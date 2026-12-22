@@ -7,17 +7,6 @@ export const Container = styled.div`
   padding-bottom: 40px;
   animation: ${fadeIn} 0.4s ease;
 `;
-export const Header = styled.header`
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 32px;
-  h1 {
-    font-size: 26px;
-    color: ${(props) => props.theme.colors.text};
-    font-weight: 800;
-    margin-bottom: 20px;
-  }
-`;
 export const Toolbar = styled.div`
   display: flex;
   justify-content: space-between;
@@ -28,12 +17,6 @@ export const Toolbar = styled.div`
     flex-direction: column;
     align-items: stretch;
   }
-`;
-export const FilterGroup = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
 `;
 export const SearchContainer = styled.div`
   display: flex;
@@ -62,36 +45,6 @@ export const SearchContainer = styled.div`
   }
   @media (max-width: 768px) {
     max-width: 100%;
-  }
-`;
-export const FilterPillsContainer = styled.div`
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-`;
-export const FilterPill = styled.button`
-  background: ${(props) =>
-    props.$active ? props.theme.colors.primary : props.theme.colors.background};
-  color: ${(props) =>
-    props.$active ? "white" : props.theme.colors.textSecondary};
-  border: none;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  &:hover {
-    background: ${(props) =>
-      props.$active
-        ? props.theme.colors.primaryHover
-        : props.theme.colors.border};
-    transform: translateY(-2px);
   }
 `;
 export const MonthNavigator = styled.div`
@@ -133,91 +86,36 @@ export const MonthNavigator = styled.div`
     width: 100%;
   }
 `;
-export const ButtonGroup = styled.div`
+export const HeaderActions = styled.div`
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
-  align-items: center;
-  @media (max-width: 768px) {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  button {
-    height: 48px;
-    padding: 0 20px;
-    border-radius: ${(props) => props.theme.sizes.borderRadius};
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
-    &.primary {
-      background: ${(props) => props.theme.colors.primary};
-      color: white;
-      box-shadow: 0 4px 6px rgba(49, 130, 206, 0.2);
-      &:hover {
-        background: ${(props) => props.theme.colors.primaryHover};
-        transform: translateY(-2px);
-      }
-    }
-    &.secondary {
-      background: ${(props) => props.theme.colors.surface};
-      color: ${(props) => props.theme.colors.textSecondary};
-      border: 1px solid ${(props) => props.theme.colors.border};
-      &:hover {
-        background: ${(props) => props.theme.colors.background};
-        border-color: var(--bd-cbd5e0, #cbd5e0);
-        transform: translateY(-2px);
-      }
-    }
-  }
+  gap: 8px;
+  @media (max-width: 640px) { width: 100%; > button { flex: 1 1 140px; justify-content: center; } }
 `;
 export const SummaryContainer = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  margin: 32px 0;
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
 `;
 export const SummaryCard = styled.div`
-  background: ${(props) =>
-    props.$highlight ? props.theme.colors.sidebar : props.theme.colors.surface};
-  padding: 24px;
-  border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 130px;
-  border: 1px solid
-    ${(props) => (props.$highlight ? "transparent" : props.theme.colors.border)};
-  transition: all 0.3s ease;
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  }
+  background: ${(props) => props.theme.colors.surface};
+  border: 1px solid ${(props) => props.theme.colors.border};
+  border-radius: 12px;
+  padding: 18px 20px;
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    span {
-      color: ${(props) =>
-        props.$highlight
-          ? "#e2e8f0"
-          : props.theme.colors.textSecondary};
-      font-size: 15px;
-      font-weight: 600;
-    }
+    span { color: var(--fg-64748b, #64748b); font-size: 14px; }
   }
   strong {
+    display: block;
+    margin-top: 6px;
     font-size: 28px;
-    font-weight: 800;
-    color: ${(props) => (props.$highlight ? "white" : props.theme.colors.text)};
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-0f172a, #0f172a);
   }
 `;
 

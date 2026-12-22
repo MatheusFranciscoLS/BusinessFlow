@@ -18,7 +18,7 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
                                                 <header><span>Em Atraso</span><AlertTriangle size={24} color="var(--fg-e53e3e, #e53e3e)" /></header>
                                                 <strong style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(filteredSummary.clientAtrasado)}</strong>
                                             </SummaryCard>
-                                            <SummaryCard $highlight={true}>
+                                            <SummaryCard>
                                                 <header><span>Total Pago (Realizado)</span><CheckCircle size={24} color="var(--fg-48bb78, #48bb78)" /></header>
                                                 <strong>{formatCurrency(filteredSummary.clientPago)}</strong>
                                             </SummaryCard>
@@ -34,8 +34,8 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
                                                 <header><span>Saídas (Realizado)</span><ArrowDownCircle size={24} color="var(--fg-e52e4d, #e52e4d)" /></header>
                                                 <strong style={{ color: 'var(--fg-e52e4d, #e52e4d)' }}>{formatCurrency(filteredSummary.saidas)}</strong>
                                             </SummaryCard>
-                                            <SummaryCard $highlight={true}>
-                                                <header><span>Saldo Disponível</span><DollarSign size={24} color="white" /></header>
+                                            <SummaryCard>
+                                                <header><span>Saldo Disponível</span><DollarSign size={24} color="var(--fg-64748b, #64748b)" /></header>
                                                 <strong>{formatCurrency(filteredSummary.total)}</strong>
                                             </SummaryCard>
                                         </>
@@ -44,7 +44,7 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
 
             {/* 🔥 MINI-GRÁFICO DE FLUXO DE CAIXA (DESIGN PREMIUM) */}
                                 {hasRows && (
-                                    <div style={{ background: 'var(--bg-ffffff, white)', padding: '20px 24px', borderRadius: 16, border: '1px solid var(--bd-edf2f7, #edf2f7)', marginBottom: 32, boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+                                    <div style={{ background: 'var(--bg-ffffff, white)', padding: '18px 20px', borderRadius: 12, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', marginBottom: 16 }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
                                             <span style={{ fontWeight: 800, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
                                                 Fluxo de Caixa (Visão do Período)
