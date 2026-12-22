@@ -80,6 +80,7 @@ describe("chamados", () => {
     expect(res.status).toBe(201);
     expect(res.body.clientId).toBe(a.client.id);
     expect(res.body.hasUnreadAdmin).toBe(true);
+    expect(Date.parse(res.body.createdAt)).toBeGreaterThan(0); // a tela mostra esta data
   });
 
   it("o gestor não abre chamado para cliente de outra empresa", async () => {

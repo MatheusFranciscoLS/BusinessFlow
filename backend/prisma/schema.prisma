@@ -318,7 +318,7 @@ model Ticket {
   
   messages        TicketMessage[]
   
-reatedAt       DateTime        @default(now())
+  createdAt       DateTime        @default(now()) @map("reatedAt") // a coluna nasceu sem o "c"
   updatedAt       DateTime        @updatedAt
 
   @@index([companyId])
