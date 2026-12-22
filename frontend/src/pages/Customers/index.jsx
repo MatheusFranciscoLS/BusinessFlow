@@ -64,9 +64,10 @@ export default function Clients() {
       // Injeta os dados magicamente no formulário
       setForm(prev => ({
         ...prev,
-        fullName: data.razao_social || prev.fullName,
-        email: data.email || prev.email,
-        phone: data.ddd_telefone_1 || prev.phone
+        // A busca só preenche o que está vazio: não apaga o que já foi digitado.
+        fullName: prev.fullName || data.razao_social || '',
+        email: prev.email || data.email || '',
+        phone: prev.phone || data.ddd_telefone_1 || ''
       }));
 
       toast.success("Dados preenchidos magicamente!", { id: tId });
@@ -345,7 +346,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 </FormGroup>
 
                 <FormGroup>
-                  <label>Nome Fantasia</label>
+                  <label>Nome da empresa (Razão Social)</label>
                   <input value={form.fullName} onChange={e => setForm({...form, fullName: e.target.value})} required placeholder="Ex: TechX Inovações" />
                 </FormGroup>
               </FormRow>

@@ -2,6 +2,7 @@ import { Router } from "express";
 import * as dashboardController from "../controllers/dashboard.controller.js";
 import { authMiddleware } from "../middlewares/auth.js";
 import { companyMiddleware } from "../middlewares/company.js";
+import { requireManager } from "../middlewares/roles.js";
 import prisma from "../config/prisma.js";
 
 const router = Router();
@@ -50,7 +51,8 @@ router.get("/summary", dashboardController.getSummary);
 router.get("/by-category", dashboardController.byCategory);
 router.get("/daily", dashboardController.daily);
 router.get("/monthly", dashboardController.monthly);
-router.get("/top-clients", dashboardController.topClients);
+// Traz nome e faturamento de outros clientes: só o escritório.
+router.get("/top-clients", requireManager, dashboardController.topClients);
 router.get("/recent", dashboardController.recent);
 
 export default router;
