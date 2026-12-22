@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import api from '../../services/api';
 import toast from 'react-hot-toast';
@@ -23,6 +24,10 @@ export default function Clients() {
   const isClient = user?.role === 'CLIENT';
 
   const [searchTerm, setSearchTerm] = useState('');
+  const [params] = useSearchParams();
+  useEffect(() => {
+    if (params.has('busca')) setSearchTerm(params.get('busca'));
+  }, [params]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   

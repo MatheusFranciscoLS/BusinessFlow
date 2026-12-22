@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import toast from 'react-hot-toast';
 import styled, { keyframes } from 'styled-components';
@@ -45,6 +46,15 @@ export default function Financial() {
     const [filterCategory, setFilterCategory] = useState('Todos');
     const [statusFilter, setStatusFilter] = useState('Todos');
     const [clientFilter, setClientFilter] = useState(''); 
+
+    // Vindo da busca: mostra o histórico todo, para o lançamento não ficar escondido em outro mês.
+    const [params] = useSearchParams();
+    useEffect(() => {
+        if (!params.has('busca')) return;
+        setSearchTerm(params.get('busca'));
+        setShowAllTime(true);
+        setClientFilter(params.get('caixa') === 'interno' ? 'INTERNO' : '');
+    }, [params]);
 
     // --- ESTADOS DE AÇÕES EM MASSA E PIX ---
     const [selectedIds, setSelectedIds] = useState([]); 

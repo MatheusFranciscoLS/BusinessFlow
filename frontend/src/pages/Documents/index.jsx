@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import useSWR from 'swr';
 import api, { openProtectedFile } from '../../services/api';
 import toast from 'react-hot-toast';
@@ -32,6 +33,10 @@ export default function Documents() {
   const { data: documents, mutate } = useSWR(queryParams ? `/documents${queryParams}` : null, fetcher);
 
   const [searchTerm, setSearchTerm] = useState('');
+  const [params] = useSearchParams();
+  useEffect(() => {
+    if (params.has('busca')) setSearchTerm(params.get('busca'));
+  }, [params]);
   const [filterCategory, setFilterCategory] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form, setForm] = useState({ name: '', category: 'Societário (Contrato Social)', clientId: '', file: null });

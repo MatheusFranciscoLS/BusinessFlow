@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SWRConfig } from 'swr';
+import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider } from 'styled-components';
 import { theme } from '../../styles/theme';
 import Financial from './index';
@@ -15,7 +16,7 @@ vi.mock('../../contexts/AuthContext', () => ({ useAuth: () => mockAuth }));
 
 const fee = { id: 't1', title: 'Honorários', amount: 500, type: 'entrada', status: 'PENDENTE', category: 'Serviços', date: '2026-12-10T12:00:00Z', clientId: 'c1', client: { fullName: 'Padaria' }, receiptUrl: 'db:x/r.pdf' };
 
-const renderPage = () => render(<ThemeProvider theme={theme}><SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}><Financial /></SWRConfig></ThemeProvider>);
+const renderPage = () => render(<ThemeProvider theme={theme}><SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}><MemoryRouter><Financial /></MemoryRouter></SWRConfig></ThemeProvider>);
 
 beforeEach(() => {
   mockAuth = { user: { role: 'ADMIN', name: 'Gestor' }, selectedCompany: { id: 'e1' } };
