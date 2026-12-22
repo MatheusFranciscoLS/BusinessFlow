@@ -10,9 +10,10 @@ import {
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import {
-    Container, Header, SummaryContainer, TableContainer,
-    SearchContainer, ButtonGroup, FilterPillsContainer, FilterPill, MonthNavigator
+    Container, SummaryContainer, TableContainer,
+    SearchContainer, MonthNavigator, HeaderActions
 } from './styles';
+import { Page, PageHeader, PrimaryButton, SecondaryButton, FilterGroup, FilterButton } from '../../components/ui';
 import { MONTHS_BR, isIncomeType } from './format';
 import { exportCSV, exportPDF } from './exportReports';
 import Summary from './Summary';
@@ -254,36 +255,36 @@ function toggleSelectAll() {
     }
 
     return (
-        <Container>
-            <Header style={{ marginBottom: 32 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
-                    <h1 style={{ margin: 0, fontSize: 26, color: 'var(--fg-1a202c, #1a202c)', fontWeight: 800 }}>Financeiro</h1>
-<ButtonGroup>
+        <Page>
+            <PageHeader>
+                <h1>Financeiro</h1>
+                    <HeaderActions>
                         {!isClient && (
-                          <button className="secondary" onClick={() => { setIsOfxModalOpen(true); }} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', borderColor: 'var(--bd-bee3f8, #bee3f8)' }}>
+                          <SecondaryButton type="button" onClick={() => { setIsOfxModalOpen(true); }}>
                             <LinkIcon size={18} /> Conciliar Extrato (OFX)
-                          </button>
+                          </SecondaryButton>
                         )}
                         {!isClient && !showAllTime && (
-                          <button className="secondary" onClick={handleGenerateFees} style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-276749, #276749)', borderColor: 'var(--bd-c6f6d5, #c6f6d5)' }}>
+                          <SecondaryButton type="button" onClick={handleGenerateFees}>
                             <Repeat size={18} /> Gerar honorários do mês
-                          </button>
+                          </SecondaryButton>
                         )}
-                        <button className="secondary" onClick={() => exportCSV(reportData)} disabled={!transactions}>
+                        <SecondaryButton type="button" onClick={() => exportCSV(reportData)} disabled={!transactions}>
                           <Download size={18} /> Excel (CSV)
-                        </button>
-                        <button className="secondary" onClick={() => exportPDF(reportData)} disabled={!transactions}>
+                        </SecondaryButton>
+                        <SecondaryButton type="button" onClick={() => exportPDF(reportData)} disabled={!transactions}>
                           <FileText size={18} /> Relatório PDF
-                        </button>
+                        </SecondaryButton>
                         {!isClient && (
-                          <button className="primary" onClick={handleOpenNew} disabled={!transactions}>
+                          <PrimaryButton type="button" onClick={handleOpenNew} disabled={!transactions}>
                             <Plus size={20} /> Nova Transação
-                          </button>
+                          </PrimaryButton>
                         )}
-                    </ButtonGroup>
-                </div>
+                    </HeaderActions>
+            </PageHeader>
 
-<div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', width: '100%', marginBottom: 16 }}>
+            <div style={{ marginBottom: 24 }}>
+                <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', width: '100%', marginBottom: 16 }}>
                     <SearchContainer style={{ flex: '1 1 250px', maxWidth: 'none', margin: 0 }}>
                       <Search size={20} color="var(--fg-a0aec0, #a0aec0)" />
                       <input placeholder="Procurar por descrição ou cliente..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} disabled={!transactions} />
@@ -325,21 +326,14 @@ function toggleSelectAll() {
                     </div>
                 </div>
 
-<FilterPillsContainer style={{ marginTop: 16, borderTop: '1px solid var(--bd-edf2f7, #edf2f7)', paddingTop: 16, marginBottom: 16 }}>
-                  {/* 🔥 BOTÕES DE AUDITORIA: Encontrar quem não pagou (Agora com espaço de sobra!) */}
-                  <div style={{ display: 'flex', gap: 12 }}>
-                    <FilterPill $active={statusFilter === 'Todos'} onClick={() => setStatusFilter('Todos')} style={{ padding: '10px 20px' }}>
-                      Todas as Situações
-                    </FilterPill>
-                    <FilterPill $active={statusFilter === 'Pendentes'} onClick={() => setStatusFilter('Pendentes')} style={{ padding: '10px 20px', color: statusFilter === 'Pendentes' ? 'white' : 'var(--fg-d69e2e, #d69e2e)', background: statusFilter === 'Pendentes' ? '#d69e2e' : 'var(--bg-fffff0, #fffff0)', border: '1px solid var(--bd-fbd38d, #fbd38d)' }}>
-                      Apenas Pendentes
-                    </FilterPill>
-                    <FilterPill $active={statusFilter === 'Pagos'} onClick={() => setStatusFilter('Pagos')} style={{ padding: '10px 20px', color: statusFilter === 'Pagos' ? 'white' : 'var(--fg-38a169, #38a169)', background: statusFilter === 'Pagos' ? '#38a169' : 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }}>
-                      Apenas Pagos
-                    </FilterPill>
-                  </div>
-                </FilterPillsContainer>
-            </Header>
+                <FilterGroup role="group" aria-label="Situação" style={{ flexWrap: 'wrap' }}>
+                  {[['Todos', 'Todas as Situações'], ['Pendentes', 'Apenas Pendentes'], ['Pagos', 'Apenas Pagos']].map(([value, label]) => (
+                    <FilterButton key={value} type="button" aria-pressed={statusFilter === value} onClick={() => setStatusFilter(value)}>
+                      {label}
+                    </FilterButton>
+                  ))}
+                </FilterGroup>
+            </div>
 
             {!transactions ? (
                <><SummaryContainer><SkeletonRow style={{ height: 120 }} /><SkeletonRow style={{ height: 120 }} /><SkeletonRow style={{ height: 120 }} /></SummaryContainer><TableContainer style={{ padding: 24 }}><SkeletonRow /><SkeletonRow /><SkeletonRow /><SkeletonRow /></TableContainer></>
@@ -377,6 +371,6 @@ function toggleSelectAll() {
                     onClose={() => setIsModalOpen(false)} onSaved={mutate}
                 />
             )}
-        </Container>
+        </Page>
     );
 }
