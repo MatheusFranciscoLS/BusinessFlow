@@ -371,9 +371,9 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 <FormGroup>
                   <label>Status do Cliente</label>
                   <select value={form.status} onChange={e => setForm({...form, status: e.target.value})}>
-                    <option value="ATIVO">✅ Ativo (Em Dia)</option>
-                    <option value="INADIMPLENTE">⚠️ Inadimplente</option>
-                    <option value="SUSPENSO">🛑 Suspenso / Cancelado</option>
+                    <option value="ATIVO">Ativo (Em Dia)</option>
+                    <option value="INADIMPLENTE">Inadimplente</option>
+                    <option value="SUSPENSO">Suspenso / Cancelado</option>
                   </select>
                 </FormGroup>
               </FormRow>

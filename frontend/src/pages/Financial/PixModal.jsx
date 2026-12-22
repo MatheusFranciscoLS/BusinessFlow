@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
-import { QrCode, UploadCloud } from 'lucide-react';
+import { UploadCloud } from 'lucide-react';
+import PixIcon from '@mui/icons-material/Pix';
 import api from '../../services/api';
 import PixPayment from '../../components/PixPayment';
 import { ModalOverlay, ModalContent } from './styles';
@@ -39,7 +40,7 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
         <ModalOverlay>
           <ModalContent style={{ textAlign: 'center', maxWidth: 400 }}>
             <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-22543d, #22543d)', padding: 16, borderRadius: 12, marginBottom: 24, display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
-              <QrCode size={24} /> Pagamento Rápido via PIX
+              <PixIcon style={{ fontSize: 24 }} /> Pagamento Rápido via PIX
             </div>
             <p style={{ color: 'var(--fg-718096, #718096)', marginBottom: 16, fontSize: 14 }}>Pague <strong>{transaction.title || transaction.description}</strong> copiando o código abaixo e colando no app do seu banco (Pix copia e cola), ou escaneie o QR de outro aparelho.</p>
 

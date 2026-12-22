@@ -184,7 +184,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, height: '50vh' }}>
                           <div style={{ display: 'flex', flexDirection: 'column', background: 'var(--bg-ffffff, white)', borderRadius: 12, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', overflow: 'hidden' }}>
                               <div style={{ padding: 16, background: 'var(--bg-edf2f7, #edf2f7)', borderBottom: '1px solid var(--bd-e2e8f0, #e2e8f0)', fontWeight: 700, color: 'var(--fg-2d3748, #2d3748)' }}>
-                                🏦 Restantes no Banco ({bankTransactions.length})
+                                Restantes no Banco ({bankTransactions.length})
                               </div>
                               <div style={{ flex: 1, overflowY: 'auto', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
                                   {bankTransactions.map(bt => (
@@ -201,7 +201,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
 
                           <div style={{ display: 'flex', flexDirection: 'column', background: 'var(--bg-ffffff, white)', borderRadius: 12, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', overflow: 'hidden' }}>
                               <div style={{ padding: 16, background: 'var(--bg-fefcbf, #fefcbf)', borderBottom: '1px solid var(--bd-e2e8f0, #e2e8f0)', fontWeight: 700, color: 'var(--fg-975a16, #975a16)' }}>
-                                ⏳ Pendentes no BusinessFlow
+                                Pendentes no BusinessFlow
                               </div>
                               <div style={{ flex: 1, overflowY: 'auto', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
                                   {pendingTransactions.length === 0 ? (<div style={{ textAlign: 'center', padding: 40, color: 'var(--fg-a0aec0, #a0aec0)' }}>Nenhuma conta pendente para conciliar!</div>) : (

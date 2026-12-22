@@ -244,8 +244,8 @@ const receitaLiquida = receitas - impostos;
                 {/* O TERMÔMETRO FINANCEIRO PARA A DONA ANA */}
                 <span>
                   {dre.lucroLiquido < 0 ? <><AlertCircle size={14} style={{marginBottom: -2}}/> Prejuízo</> : 
-                   dre.margemLucro > 20 ? 'Excelente 🚀' : 
-                   dre.margemLucro > 10 ? 'Saudável ✅' : 'Atenção ⚠️'}
+                   dre.margemLucro > 20 ? 'Excelente' : 
+                   dre.margemLucro > 10 ? 'Saudável' : 'Atenção'}
                 </span>
               </div>
             </SummaryCard>

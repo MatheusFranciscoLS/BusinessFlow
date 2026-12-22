@@ -203,7 +203,7 @@ export default function Documents() {
                       </span>
                     ) : isClient ? (
                       <button onClick={() => handleSignDocument(doc.id)} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#2563eb', color: 'white', padding: '6px 12px', borderRadius: 6, fontWeight: 700, fontSize: 12, border: 'none', cursor: 'pointer', transition: '0.2s' }}>
-                        ✍️ Assinar
+                        Assinar
                       </button>
                     ) : null}
                     {isClient && !doc.readAt && (

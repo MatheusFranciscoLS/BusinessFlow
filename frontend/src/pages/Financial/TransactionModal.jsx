@@ -153,8 +153,8 @@ export default function TransactionModal({ transaction, clients, categories, com
                       <FormGroup>
                         <label>Situação</label>
                         <select value={status} onChange={e => setStatus(e.target.value)} style={selectStyle}>
-                          <option value="PAGO">✅ Pago (Em Caixa)</option>
-                          <option value="PENDENTE">⏳ Pendente</option>
+                          <option value="PAGO">Pago (Em Caixa)</option>
+                          <option value="PENDENTE">Pendente</option>
                         </select>
                       </FormGroup>
                       <FormGroup>
