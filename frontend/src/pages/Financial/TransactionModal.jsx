@@ -46,7 +46,7 @@ export default function TransactionModal({ transaction, clients, categories, com
         formData.append('companyId', companyId);
 
         if (paymentMethod) formData.append('paymentMethod', paymentMethod); 
-        if (clientId) formData.append('clientId', clientId); 
+        if (clientId || transaction) formData.append('clientId', clientId); 
         if (!transaction && isRecurring) formData.append('installments', installments);
         if (file) formData.append('file', file);
 
@@ -155,6 +155,8 @@ export default function TransactionModal({ transaction, clients, categories, com
                         <select value={status} onChange={e => setStatus(e.target.value)} style={selectStyle}>
                           <option value="PAGO">Pago (Em Caixa)</option>
                           <option value="PENDENTE">Pendente</option>
+                          <option value="ATRASADO">Atrasado</option>
+                          <option value="EM ANÁLISE">Em análise</option>
                         </select>
                       </FormGroup>
                       <FormGroup>

@@ -20,9 +20,11 @@ export async function exportPDF({ transactions, filteredTransactions, filteredSu
     doc.setFontSize(11); doc.setFont("helvetica", "normal");
 
     let clientName = isClient ? user.name : (selectedCompany?.name || 'Visão Geral (Escritório)');
-    if (!isClient && clientFilter && clients && clientFilter !== "INTERNO") {
+    if (!isClient && clientFilter && clients && clientFilter !== "INTERNO" && clientFilter !== "CLIENTES") {
        const c = clients.find(cl => cl.id === clientFilter);
        if (c) clientName = c.fullName;
+    } else if (clientFilter === "CLIENTES") {
+       clientName = "Consolidado de Clientes";
     } else if (clientFilter === "INTERNO") {
        clientName = "Caixa Interno da Agência";
     }

@@ -122,9 +122,11 @@ export default function Layout() {
             </StyledNavLink>
 
             {/* De burocracia para inteligência executiva */}
-            <StyledNavLink to="/app/dre" onClick={closeMenu}>
-              <PieChart size={20} /> Resultados (DRE)
-            </StyledNavLink>
+            {!isClient && (
+              <StyledNavLink to="/app/dre" onClick={closeMenu}>
+                <PieChart size={20} /> Resultados (DRE)
+              </StyledNavLink>
+            )}
 
             {/* Clareza na comunicação */}
             <StyledNavLink to="/app/helpdesk" onClick={closeMenu}>

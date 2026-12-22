@@ -1,3 +1,4 @@
+import { isPastDay } from '../../utils/isPastDay';
 import React, { useState, useMemo } from 'react';
 import useSWR from 'swr';
 import api from '../../services/api';
@@ -96,7 +97,7 @@ export default function Agenda() {
     }
   };
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = new Date().toLocaleDateString('en-CA');
 
   async function handleCreateTask(e) {
     e.preventDefault();
@@ -186,8 +187,8 @@ export default function Agenda() {
 
   const sortedTasks = useMemo(() => {
     return [...visibleTasks].sort((a, b) => {
-      const aOverdue = new Date(a.dueDate).setHours(0,0,0,0) < new Date().setHours(0,0,0,0) && a.status !== 'CONCLUIDO';
-      const bOverdue = new Date(b.dueDate).setHours(0,0,0,0) < new Date().setHours(0,0,0,0) && b.status !== 'CONCLUIDO';
+      const aOverdue = isPastDay(a.dueDate) && a.status !== 'CONCLUIDO';
+      const bOverdue = isPastDay(b.dueDate) && b.status !== 'CONCLUIDO';
       
       if (aOverdue && !bOverdue) return -1;
       if (!aOverdue && bOverdue) return 1;
@@ -200,7 +201,7 @@ export default function Agenda() {
   }, [visibleTasks]);
   
   const pendingTasksCount = visibleTasks.filter(t => t.status !== 'CONCLUIDO').length;
-  const overdueTasksCount = visibleTasks.filter(t => new Date(t.dueDate).setHours(0,0,0,0) < new Date().setHours(0,0,0,0) && t.status !== 'CONCLUIDO').length;
+  const overdueTasksCount = visibleTasks.filter(t => isPastDay(t.dueDate) && t.status !== 'CONCLUIDO').length;
   const toPayCount = pendingTransactions.filter(t => t.type === 'saida' || t.type === 'outcome').length;
   const toReceiveCount = pendingTransactions.filter(t => t.type === 'entrada' || t.type === 'income').length;
 
@@ -290,7 +291,7 @@ export default function Agenda() {
                   <div style={{ flex: 1, padding: '8px 0', overflowY: 'auto' }}>
                     {/* 🔥 Troca visibleTasks por sortedTasks */}
                     {sortedTasks.filter(t => t.status === col.id).map(task => {
-                      const isOverdue = new Date(task.dueDate).setHours(0,0,0,0) < new Date().setHours(0,0,0,0) && task.status !== 'CONCLUIDO';
+                      const isOverdue = isPastDay(task.dueDate) && task.status !== 'CONCLUIDO';
                       
                       return (
                         <Card 
@@ -354,7 +355,7 @@ export default function Agenda() {
             <RadarGrid>
               {pendingTransactions.map(t => {
                 const isIncome = t.type === 'entrada' || t.type === 'income';
-                const isOverdue = new Date(t.date).setHours(0,0,0,0) < new Date().setHours(0,0,0,0);
+                const isOverdue = isPastDay(t.date);
 
                 return (
                   <RadarCard key={t.id} $isIncome={isIncome}>

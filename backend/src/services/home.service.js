@@ -1,5 +1,6 @@
 import prisma from "../config/prisma.js";
 import { sumMoney } from "../utils/money.js";
+import { brazilNow } from "../utils/brazilTime.js";
 import { regimeKey } from "./obligations.service.js";
 
 // Dados da tela de início do gestor e do mapa da competência.
@@ -19,7 +20,8 @@ function growth(current, previous) {
 }
 
 // Início do gestor: números do mês, o que fazer hoje e o fechamento.
-export async function overview(companyId, now = new Date()) {
+export async function overview(companyId, instant = new Date()) {
+  const now = brazilNow(instant);
   const today = utcDay(now);
   const year = now.getUTCFullYear();
   const month = now.getUTCMonth() + 1;
@@ -118,7 +120,7 @@ export async function competence(companyId, month, year, now = new Date()) {
   if (!Number.isInteger(m) || m < 1 || m > 12 || !Number.isInteger(y) || y < 2000 || y > 2100) {
     throw new Error("Informe um mês (1 a 12) e um ano válidos.");
   }
-  const today = utcDay(now);
+  const today = utcDay(brazilNow(now));
   const due = m === 12 ? { year: y + 1, month: 1 } : { year: y, month: m + 1 };
   const dueKey = `${due.year}-${pad(due.month)}`;
 
