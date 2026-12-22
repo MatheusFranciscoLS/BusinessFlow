@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import toast from 'react-hot-toast';
-import { CheckCircle, CreditCard, Edit, Link as LinkIcon, MessageCircle, Paperclip, QrCode, Receipt, Repeat, Trash2, User } from 'lucide-react';
+import { CheckCircle, CreditCard, Edit, MoreHorizontal, Link as LinkIcon, MessageCircle, Paperclip, QrCode, Receipt, Repeat, Trash2, User } from 'lucide-react';
 import { openProtectedFile } from '../../services/api';
 import { TableContainer, Table, ActionButton } from './styles';
 import { formatCurrency, formatDateDisplay, isIncomeType } from './format';
@@ -11,6 +11,7 @@ function openAttachment(transactionId, kind = '') {
 }
 
 export default function TransactionTable({ filteredTransactions, isClient, selectedIds, onToggle, onToggleAll, onPix, onPay, onUndoReconcile, onEdit, onDelete }) {
+    const [openId, setOpenId] = useState(null); // no celular, a linha com todas as ações
     return (
                                 <TableContainer>
                                     <Table>
@@ -54,7 +55,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                 const isNotPaid = t.status !== 'PAGO'; 
 
                 return (
-                    <tr key={t.id} style={{ opacity: isNotPaid ? 0.8 : 1, background: t.status === 'ATRASADO' ? 'var(--bg-fff5f5, #fff5f5)' : selectedIds.includes(t.id) ? 'var(--bg-ebf8ff, #ebf8ff)' : 'transparent', borderLeft: t.status === 'ATRASADO' ? '4px solid #e53e3e' : '4px solid transparent' }}>
+                    <tr key={t.id} data-open={!isNotPaid || openId === t.id} style={{ opacity: isNotPaid ? 0.8 : 1, background: t.status === 'ATRASADO' ? 'var(--bg-fff5f5, #fff5f5)' : selectedIds.includes(t.id) ? 'var(--bg-ebf8ff, #ebf8ff)' : 'transparent', borderLeft: t.status === 'ATRASADO' ? '4px solid #e53e3e' : '4px solid transparent' }}>
 
                         {!isClient && (
                           <td className="col-checkbox">
@@ -131,20 +132,23 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                             ) : (
                                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 6, minWidth: 110 }}>
                                     {isNotPaid && displayAsIncome && (
-                                        <ActionButton onClick={() => onPix(t)} color="var(--fg-38a169, #38a169)" title="Pix copia e cola"><QrCode size={18} /></ActionButton>
+                                        <ActionButton onClick={() => onPix(t)} color="var(--fg-38a169, #38a169)" title="Pix copia e cola" className="secondary"><QrCode size={18} /><span className="label">Pix</span></ActionButton>
                                     )}
                                     {isNotPaid && t.client && (
                                         <ActionButton onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${t.client.fullName.split(' ')[0]}...`)}`, '_blank')} color="var(--fg-25d366, #25D366)" title="Cobrar WhatsApp" style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }}>
-                                            <MessageCircle size={18} />
+                                            <MessageCircle size={18} /><span className="label">Cobrar</span>
                                         </ActionButton>
                                     )}
 
-                                    {isNotPaid && <ActionButton onClick={() => onPay(t)} color="var(--fg-12a454, #12a454)" title="Baixa Manual"><CheckCircle size={18} /></ActionButton>}
-                                    {t.fileUrl && <ActionButton onClick={() => openAttachment(t.id)} color="var(--fg-805ad5, #805ad5)" title="Anexo"><Paperclip size={18} /></ActionButton>}
-                                    {t.receiptUrl && <ActionButton onClick={() => openAttachment(t.id, '?kind=receipt')} color="var(--fg-2b6cb0, #2b6cb0)" title="Comprovante do cliente"><Receipt size={18} /></ActionButton>}
-                                    {t.reconciledAt && <ActionButton onClick={() => onUndoReconcile(t.id)} color="var(--fg-dd6b20, #dd6b20)" title="Desfazer conciliação com o banco"><LinkIcon size={18} /></ActionButton>}
-                                    <ActionButton onClick={() => onEdit(t)} color="var(--fg-3182ce, #2563eb)" title="Editar"><Edit size={18} /></ActionButton>
-                                    {isNotPaid && <ActionButton onClick={() => onDelete(t.id)} color="var(--fg-e53e3e, #e53e3e)" title="Excluir"><Trash2 size={18} /></ActionButton>}
+                                    {isNotPaid && <ActionButton onClick={() => onPay(t)} color="var(--fg-12a454, #12a454)" title="Baixa Manual"><CheckCircle size={18} /><span className="label">{displayAsIncome ? 'Receber' : 'Pagar'}</span></ActionButton>}
+                                    {t.fileUrl && <ActionButton onClick={() => openAttachment(t.id)} color="var(--fg-805ad5, #805ad5)" title="Anexo" className="secondary"><Paperclip size={18} /><span className="label">Anexo</span></ActionButton>}
+                                    {t.receiptUrl && <ActionButton onClick={() => openAttachment(t.id, '?kind=receipt')} color="var(--fg-2b6cb0, #2b6cb0)" title="Comprovante do cliente" className="secondary"><Receipt size={18} /><span className="label">Comprovante</span></ActionButton>}
+                                    {t.reconciledAt && <ActionButton onClick={() => onUndoReconcile(t.id)} color="var(--fg-dd6b20, #dd6b20)" title="Desfazer conciliação com o banco" className="secondary"><LinkIcon size={18} /><span className="label">Desfazer</span></ActionButton>}
+                                    <ActionButton onClick={() => onEdit(t)} color="var(--fg-3182ce, #2563eb)" title="Editar" className="secondary"><Edit size={18} /><span className="label">Editar</span></ActionButton>
+                                    {isNotPaid && (
+                                        <ActionButton type="button" className="more" onClick={() => setOpenId(openId === t.id ? null : t.id)} title="Mais ações" aria-label="Mais ações" aria-expanded={openId === t.id}><MoreHorizontal size={18} /></ActionButton>
+                                    )}
+                                    {isNotPaid && <ActionButton onClick={() => onDelete(t.id)} color="var(--fg-e53e3e, #e53e3e)" title="Excluir" className="secondary"><Trash2 size={18} /><span className="label">Excluir</span></ActionButton>}
                                 </div>
                             )}
                         </td>

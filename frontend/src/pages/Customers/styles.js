@@ -103,11 +103,31 @@ export const Card = styled.div`
     padding-top: 16px;
   }
 
-  .more {
-    display: none;
+  .client-name {
+    display: block;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    font-family: inherit;
+    svg {
+      display: none;
+    }
+  }
+  .contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
-  /* No celular o cartão começa curto; "Ver mais" mostra o resto. */
+  /* No celular o cartão começa curto; tocar nele mostra o resto. */
   @media (max-width: 768px) {
     padding: 14px 16px;
     gap: 10px;
@@ -115,14 +135,16 @@ export const Card = styled.div`
       gap: 8px;
       padding-top: 10px;
     }
-    .more {
-      display: block;
-      background: none;
-      border: 0;
-      padding: 6px;
-      font-weight: 600;
-      color: var(--fg-3182ce, #2563eb);
-      cursor: pointer;
+    cursor: pointer;
+    .client-name svg {
+      display: inline;
+      vertical-align: middle;
+    }
+    &[data-open='true'] .client-name svg {
+      transform: rotate(180deg);
+    }
+    .contact {
+      padding: 6px 0;
     }
     .card-footer {
       padding-top: 10px;
@@ -251,6 +273,13 @@ export const SummaryGrid = styled.div`
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
   margin-bottom: 22px;
+
+  /* No celular os três totais cabem em uma linha. */
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
 `;
 
 export const SummaryCard = styled.div`
@@ -282,6 +311,22 @@ export const SummaryCard = styled.div`
     font-variant-numeric: tabular-nums;
     color: ${(props) =>
       props.$danger ? props.theme.colors.danger : "var(--fg-0f172a, #0f172a)"};
+  }
+
+  /* No celular: sem ícone e com letra menor, para os três caberem lado a lado. */
+  @media (max-width: 768px) {
+    padding: 10px 6px;
+    min-width: 0;
+    .icon {
+      display: none;
+    }
+    .label {
+      font-size: 11px;
+      padding-right: 0;
+    }
+    .value {
+      font-size: 13px;
+    }
   }
 `;
 

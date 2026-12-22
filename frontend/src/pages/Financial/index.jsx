@@ -5,13 +5,13 @@ import toast from 'react-hot-toast';
 import styled, { keyframes } from 'styled-components';
 import {
   Plus, Search, FileText, ChevronLeft, ChevronRight, CheckCircle, Repeat,
-  Link as LinkIcon, ShieldAlert, Download
+  Link as LinkIcon, ShieldAlert, Download, SlidersHorizontal
 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import {
     Container, SummaryContainer, TableContainer,
-    SearchContainer, MonthNavigator, HeaderActions
+    SearchContainer, MonthNavigator, HeaderActions, Filters
 } from './styles';
 import { Page, PageHeader, PrimaryButton, SecondaryButton, FilterGroup, FilterButton } from '../../components/ui';
 import { MONTHS_BR, isIncomeType } from './format';
@@ -46,6 +46,7 @@ export default function Financial() {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterCategory, setFilterCategory] = useState('Todos');
     const [statusFilter, setStatusFilter] = useState('Todos');
+    const [showFilters, setShowFilters] = useState(false);
     const [clientFilter, setClientFilter] = useState(''); 
 
     // Vindo da busca: mostra o histórico todo, para o lançamento não ficar escondido em outro mês.
@@ -283,15 +284,19 @@ function toggleSelectAll() {
                     </HeaderActions>
             </PageHeader>
 
-            <div style={{ marginBottom: 24 }}>
+            <Filters data-open={showFilters} style={{ marginBottom: 24 }}>
                 <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', width: '100%', marginBottom: 16 }}>
                     <SearchContainer style={{ flex: '1 1 250px', maxWidth: 'none', margin: 0 }}>
                       <Search size={20} color="var(--fg-a0aec0, #a0aec0)" />
                       <input placeholder="Procurar por descrição ou cliente..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} disabled={!transactions} />
                     </SearchContainer>
+                    <SecondaryButton type="button" className="toggle" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
+                      <SlidersHorizontal size={18} /> {showFilters ? 'Esconder filtros' : 'Filtros'}
+                    </SecondaryButton>
                     
                     {/* 🔥 O NOVO FILTRO DE CATEGORIAS EM FORMATO DROPDOWN */}
                     <select 
+                      className="extra"
                       value={filterCategory} 
                       onChange={e => setFilterCategory(e.target.value)} 
                       style={filterStyle}
@@ -304,6 +309,7 @@ function toggleSelectAll() {
                     {/* SELECT DE CLIENTES */}
                     {!isClient && (
                       <select 
+                        className="extra"
                         value={clientFilter} 
                         onChange={e => setClientFilter(e.target.value)} 
                         style={filterStyle}
@@ -320,20 +326,20 @@ function toggleSelectAll() {
                           <span>{MONTHS_BR[currentMonth - 1]} de {currentYear}</span>
                           <button onClick={handleNextMonth}><ChevronRight size={20} /></button>
                         </MonthNavigator>
-                        <button onClick={() => setShowAllTime(!showAllTime)} style={{ height: 48, padding: '0 16px', borderRadius: 8, border: '1px solid', background: showAllTime ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', color: showAllTime ? 'var(--fg-3182ce, #2563eb)' : 'var(--fg-718096, #718096)', borderColor: showAllTime ? '#2563eb' : 'var(--bd-e2e8f0, #e2e8f0)', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
+                        <button className="extra" onClick={() => setShowAllTime(!showAllTime)} style={{ height: 48, padding: '0 16px', borderRadius: 8, border: '1px solid', background: showAllTime ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', color: showAllTime ? 'var(--fg-3182ce, #2563eb)' : 'var(--fg-718096, #718096)', borderColor: showAllTime ? '#2563eb' : 'var(--bd-e2e8f0, #e2e8f0)', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
                           {showAllTime ? 'Filtrar por Mês' : 'Todo o Histórico'}
                         </button>
                     </div>
                 </div>
 
-                <FilterGroup role="group" aria-label="Situação" style={{ flexWrap: 'wrap' }}>
+                <FilterGroup className="extra" role="group" aria-label="Situação" style={{ flexWrap: 'wrap' }}>
                   {[['Todos', 'Todas as Situações'], ['Pendentes', 'Apenas Pendentes'], ['Pagos', 'Apenas Pagos']].map(([value, label]) => (
                     <FilterButton key={value} type="button" aria-pressed={statusFilter === value} onClick={() => setStatusFilter(value)}>
                       {label}
                     </FilterButton>
                   ))}
                 </FilterGroup>
-            </div>
+            </Filters>
 
             {!transactions ? (
                <><SummaryContainer><SkeletonRow style={{ height: 120 }} /><SkeletonRow style={{ height: 120 }} /><SkeletonRow style={{ height: 120 }} /></SummaryContainer><TableContainer style={{ padding: 24 }}><SkeletonRow /><SkeletonRow /><SkeletonRow /><SkeletonRow /></TableContainer></>

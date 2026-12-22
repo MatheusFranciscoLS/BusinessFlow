@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { 
   Users, Search, Plus, Edit, Trash2, ShieldAlert,
   Building2, DollarSign, Mail, Phone, CalendarClock, Briefcase,
-  TrendingUp, AlertTriangle, MessageCircle
+  TrendingUp, AlertTriangle, MessageCircle, ChevronDown
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import {
@@ -240,14 +240,18 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
       ) : (
         <Grid>
           {filteredClients.map(client => (
-            <Card key={client.id} data-open={openId === client.id}>
+            <Card
+              key={client.id}
+              data-open={openId === client.id}
+              onClick={(e) => { if (!e.target.closest('a, button')) setOpenId(openId === client.id ? null : client.id); }}
+            >
 <div className="card-header" style={{ gap: 16 }}>
                 {/* 🔥 AVATAR COM A INICIAL DA EMPRESA */}
                 <Avatar>{client.fullName.charAt(0).toUpperCase()}</Avatar>
 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div className="client-name">
-                    {client.fullName}
-                  </div>
+                  <button type="button" className="client-name" aria-expanded={openId === client.id} onClick={() => setOpenId(openId === client.id ? null : client.id)}>
+                    {client.fullName} <ChevronDown size={16} />
+                  </button>
                   <div className="client-doc" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
                     <Building2 size={14} style={{ flexShrink: 0, color: 'var(--fg-a0aec0, #a0aec0)' }} />
                     <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--fg-4a5568, #4a5568)' }}>
@@ -261,21 +265,21 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               <div className="card-body">
                 <div className="info-row extra"><Briefcase size={16} color="var(--fg-718096, #718096)" /> {client.taxRegime || 'Não Informado'}</div>
                 <div className="info-row"><DollarSign size={16} color="var(--fg-38a169, #38a169)" /> Honorários: <strong style={{ color: 'var(--fg-38a169, #38a169)' }}>{formatCurrency(client.monthlyFee)}</strong></div>
-                <div className="info-row extra"><Mail size={16} color="var(--fg-718096, #718096)" /> {client.email || '-'}</div>
+                <div className="info-row extra"><Mail size={16} color="var(--fg-718096, #718096)" /> {client.email ? <a className="contact" href={`mailto:${client.email}`}>{client.email}</a> : '-'}</div>
                 
-                {/* 🔥 O NOVO BOTÃO DE COMUNICAÇÃO 1-CLICK */}
-                <div className="info-row" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
-                    <Phone size={16} color="var(--fg-718096, #718096)" /> {maskPhone(client.phone) || '-'}
-                  </div>
-                  {client.phone && (
-                    <SecondaryButton
-                      type="button"
-                      onClick={() => window.open(`https://api.whatsapp.com/send?phone=55${client.phone.replace(/\D/g, '')}&text=${encodeURIComponent(`Olá, sou do escritório ${selectedCompany?.name || 'de contabilidade'}. Tudo bem?`)}`, '_blank')}
-                      title="Chamar no WhatsApp"
+                <div className="info-row">
+                  {client.phone ? (
+                    <a
+                      className="contact"
+                      href={`https://api.whatsapp.com/send?phone=55${client.phone.replace(/\D/g, '')}&text=${encodeURIComponent(`Olá, sou do escritório ${selectedCompany?.name || 'de contabilidade'}. Tudo bem?`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Chamar ${client.fullName} no WhatsApp: ${maskPhone(client.phone)}`}
                     >
-                      <MessageCircle size={14} /> WhatsApp
-                    </SecondaryButton>
+                      <MessageCircle size={16} color="var(--fg-25d366, #25D366)" /> {maskPhone(client.phone)}
+                    </a>
+                  ) : (
+                    <><Phone size={16} color="var(--fg-718096, #718096)" /> -</>
                   )}
                 </div>
                 
@@ -285,10 +289,6 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                   </div>
                 )}
               </div>
-
-              <button type="button" className="more" aria-expanded={openId === client.id} onClick={() => setOpenId(openId === client.id ? null : client.id)}>
-                {openId === client.id ? 'Ver menos' : 'Ver mais'}
-              </button>
 
               <div className="card-footer">
                 <SecondaryButton type="button" onClick={() => handleEdit(client)}><Edit size={16}/> Editar Cadastro</SecondaryButton>
