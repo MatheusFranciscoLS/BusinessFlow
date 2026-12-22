@@ -28,13 +28,60 @@ const CLIENTS = [
   { name: "Consultoria Norte Digital", regime: "Lucro Presumido", fee: 1500 },
   { name: "Transportadora Estrada Certa", regime: "Lucro Real", fee: 3100 },
   { name: "Pet Shop Amigo Fiel", regime: "MEI", fee: 150, status: "SUSPENSO" },
+  // os primeiros 12 são citados por posição mais abaixo: acrescente só no fim
+  ...[
+    ["Farmácia Saúde em Dia", "Simples Nacional", 980], ["Academia Corpo Ativo", "Simples Nacional", 720],
+    ["Autopeças Rota Sul", "Lucro Presumido", 1650], ["Escritório de Advocacia Prado", "Lucro Presumido", 1900],
+    ["Sorveteria Gelato Bom", "MEI", 190], ["Madeireira Três Pinheiros", "Lucro Real", 3600],
+    ["Ótica Visão Clara", "Simples Nacional", 760], ["Hotel Recanto das Águas", "Lucro Presumido", 2800],
+    ["Gráfica Impressão Viva", "Simples Nacional", 840], ["Distribuidora Vale Verde", "Lucro Real", 4500],
+    ["Salão Charme e Cor", "MEI", 170], ["Imobiliária Porto Seguro", "Lucro Presumido", 2100],
+    ["Açougue Corte Nobre", "Simples Nacional", 690], ["Laboratório Diagnose", "Lucro Presumido", 2600],
+    ["Floricultura Jardim Secreto", "MEI", 160], ["Marcenaria Arte em Madeira", "Simples Nacional", 620],
+    ["Agência Criativa Ponto Alto", "Simples Nacional", 1150], ["Posto Boa Viagem", "Lucro Real", 3900],
+    ["Lanchonete Ponto Certo", "Simples Nacional", 580, "INADIMPLENTE"], ["Curso de Idiomas Global", "Simples Nacional", 1300],
+    ["Metalúrgica Ferro Forte", "Lucro Real", 4100], ["Papelaria Rabisco", "Simples Nacional", 540],
+    ["Clínica Odonto Sorriso", "Lucro Presumido", 1750], ["Confeitaria Doce Mel", "Simples Nacional", 670],
+    ["Serralheria Bom Ferro", "MEI", 180, "SUSPENSO"], ["Móveis Casa Nova", "Lucro Presumido", 1550],
+    ["Buffet Festa Feliz", "Simples Nacional", 890], ["Tecnologia Nuvem Azul", "Lucro Presumido", 2400],
+  ].map(([name, regime, fee, status]) => ({ name, regime, fee, status })),
 ];
 
 const EXPENSES = [
-  { title: "Aluguel do escritório", amount: 3500, category: "Despesas fixas", day: 5 },
-  { title: "Folha de pagamento da equipe", amount: 9800, category: "Pessoal", day: 5 },
+  { title: "Aluguel do escritório", amount: 4800, category: "Despesas fixas", day: 5 },
+  { title: "Folha de pagamento da equipe", amount: 18600, category: "Folha de Pagamento", day: 5 },
+  { title: "Pró-labore dos sócios", amount: 7000, category: "Pró-labore", day: 5 },
+  { title: "Vale-transporte e alimentação", amount: 2300, category: "Benefícios", day: 5 },
+  { title: "Simples Nacional do escritório", amount: 3900, category: "Impostos (Simples)", day: 20 },
+  { title: "Tarifas bancárias", amount: 140, category: "Taxas Bancárias", day: 2 },
+  { title: "Marketing e anúncios", amount: 900, category: "Marketing", day: 12 },
+  { title: "Material de escritório", amount: 280, category: "Despesas fixas", day: 18 },
   { title: "Sistemas e licenças", amount: 520, category: "Tecnologia", day: 15 },
   { title: "Energia e internet", amount: 410, category: "Despesas fixas", day: 20 },
+];
+
+const HISTORY_MONTHS = 18;
+
+const SERVICES = [
+  ["Abertura de empresa", 1200], ["Alteração contratual", 850], ["Declaração de Imposto de Renda", 480],
+  ["Regularização fiscal", 1600], ["Consultoria tributária", 2200], ["Certificado digital", 260],
+];
+
+const DOC_TEMPLATES = [
+  ["Guia DAS", "Fiscal e Tributário"], ["Alvará de funcionamento", "Alvarás e Licenças"],
+  ["Contrato social atualizado", "Societário (Contrato Social)"], ["Balancete do trimestre", "Fiscal e Tributário"],
+  ["Certidão negativa de débitos", "Fiscal e Tributário"], ["Recibo da declaração anual", "Fiscal e Tributário"],
+];
+
+// [assunto, departamento, pergunta do cliente, resposta do escritório]
+const TICKET_TEMPLATES = [
+  ["Guia de imposto com valor diferente", "Fiscal", "A guia deste mês veio maior. Podem conferir?", "Conferimos: o faturamento subiu e mudou a faixa. Enviamos a memória de cálculo."],
+  ["Admissão de novo funcionário", "Pessoal", "Vamos contratar uma pessoa na próxima semana. O que preciso enviar?", "Documentos pessoais, exame admissional e o salário combinado."],
+  ["Pedido de decore", "Contábil", "Preciso de um comprovante de rendimentos para o banco.", "Preparamos até sexta-feira."],
+  ["Mudança de endereço", "Societário", "Vamos mudar de ponto. Precisa alterar o contrato?", "Sim. Envie o comprovante do novo endereço."],
+  ["Férias de colaborador", "Pessoal", "Como programo as férias do mês que vem?", "Mande o período desejado com 30 dias de antecedência."],
+  ["Parcelamento de débito", "Fiscal", "Dá para parcelar o imposto atrasado?", "Dá. Vamos simular as parcelas e enviar."],
+  ["Nota fiscal cancelada", "Fiscal", "Cancelei uma nota depois do prazo, e agora?", "Envie o número da nota que fazemos o pedido na prefeitura."],
 ];
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -80,7 +127,7 @@ export async function removeDemo() {
 // Versão do conteúdo da demo. Aumente quando mudar os dados de exemplo: demos carregadas com
 // outra versão são recarregadas na próxima entrada. A versão fica nos dois últimos dígitos do
 // CNPJ fictício da empresa (sem mudar o banco, e sem depender de relógio).
-const DEMO_REVISION = 3;
+const DEMO_REVISION = 4;
 // Chave Pix fictícia (domínio de demonstração): o código gerado na demo não leva dinheiro a lugar nenhum.
 const DEMO_PIX_KEY = "pix@businessflow.demo";
 const DEMO_DOCUMENT = `00.000.000/0001-${String(DEMO_REVISION).padStart(2, "0")}`;
@@ -124,28 +171,23 @@ export async function seedDemo(now = new Date()) {
   const analyst = await prisma.user.create({
     data: { name: "Bruno Lima (demo)", email: DEMO_PROFILES.analista, password: await randomPassword(), role: "ADMIN" },
   });
-  const company = await prisma.company.create({ data: { name: COMPANY_NAME, document: DEMO_DOCUMENT, pixKey: DEMO_PIX_KEY, userId: owner.id } });
+  const company = await prisma.company.create({ data: { name: COMPANY_NAME, document: "carregando", pixKey: DEMO_PIX_KEY, userId: owner.id } });
   await prisma.companyMember.create({ data: { userId: analyst.id, companyId: company.id, role: "ANALISTA" } });
 
   // ----- clientes -----
-  const clients = [];
-  for (const [i, c] of CLIENTS.entries()) {
-    clients.push(
-      await prisma.client.create({
-        data: {
-          fullName: c.name,
-          document: `00.000.0${pad(i + 1)}/0001-00`,
-          taxRegime: c.regime,
-          monthlyFee: c.fee,
-          status: c.status || "ATIVO",
-          email: i === 0 ? DEMO_PROFILES.cliente : `contato${i + 1}@cliente.${DEMO_DOMAIN}`,
-          phone: `(11) 90000-00${pad(i + 1)}`,
-          certificateExpiry: i === 5 ? noon(year, month, 28) : null,
-          companyId: company.id,
-        },
-      }),
-    );
-  }
+  const clients = CLIENTS.map((c, i) => ({
+    id: crypto.randomUUID(),
+    fullName: c.name,
+    document: `00.000.0${pad(i + 1)}/0001-00`,
+    taxRegime: c.regime,
+    monthlyFee: c.fee,
+    status: c.status || "ATIVO",
+    email: i === 0 ? DEMO_PROFILES.cliente : `contato${i + 1}@cliente.${DEMO_DOMAIN}`,
+    phone: `(11) 90000-00${pad(i + 1)}`,
+    certificateExpiry: i === 5 ? noon(year, month, 28) : i % 9 === 4 ? noon(year, month + 1 + (Math.floor(i / 9) % 3), 15) : null,
+    companyId: company.id,
+  }));
+  await prisma.client.createMany({ data: clients });
   // O acesso do portal: o cliente 1, com o mesmo e-mail do cadastro.
   await prisma.user.create({
     data: {
@@ -160,7 +202,7 @@ export async function seedDemo(now = new Date()) {
 
   // ----- financeiro: 6 meses de honorários e despesas -----
   const transactions = [];
-  for (let back = 5; back >= 0; back--) {
+  for (let back = HISTORY_MONTHS - 1; back >= 0; back--) {
     const ref = new Date(Date.UTC(year, month - 1 - back, 1));
     const y = ref.getUTCFullYear();
     const m = ref.getUTCMonth() + 1;
@@ -199,16 +241,19 @@ export async function seedDemo(now = new Date()) {
       });
     }
 
-    if (back % 2 === 1) {
+    // serviços avulsos: um ou dois por mês, variando cliente e serviço
+    for (let n = 0; n <= back % 2; n++) {
+      const [service, amount] = SERVICES[(back + n * 2) % SERVICES.length];
+      const i = (back * 5 + n * 7 + 9) % CLIENTS.length;
       transactions.push({
-        title: "Abertura de empresa - Consultoria Norte Digital",
-        amount: 1200,
+        title: `${service} - ${CLIENTS[i].name}`,
+        amount,
         type: "entrada",
         category: "Serviços avulsos",
-        date: noon(y, m, 18),
+        date: noon(y, m, isCurrent ? Math.min(8 + n, now.getUTCDate()) : 18 + n),
         status: "PAGO",
         paymentMethod: "PIX",
-        clientId: clients[9].id,
+        clientId: clients[i].id,
         companyId: company.id,
       });
     }
@@ -223,24 +268,35 @@ export async function seedDemo(now = new Date()) {
     { client: 5, name: "Balanço patrimonial do ano anterior", file: "balanco-patrimonial.pdf", category: "Fiscal e Tributário" },
     { client: 0, name: "Informe de rendimentos", file: "informe-rendimentos.pdf", category: "Enviado pelo cliente", read: true },
   ];
-  for (const d of docs) {
+  CLIENTS.slice(0, 30).forEach((c, i) => {
+    for (let n = 0; n < (i === 0 ? 6 : 2); n++) {
+      const [name, category] = DOC_TEMPLATES[(i + n) % DOC_TEMPLATES.length];
+      docs.push({ client: i, name: `${name} - ${c.name}`, file: `documento-${i + 1}-${n + 1}.pdf`, category, read: (i + n) % 3 !== 0 });
+    }
+  });
+  const files = docs.map((d) => {
     const buffer = samplePdf(d.name);
-    const stored = await prisma.storedFile.create({ data: { filename: d.file, size: buffer.length, data: buffer, companyId: company.id } });
-    await prisma.document.create({
-      data: {
-        name: d.name,
-        category: d.category,
-        fileUrl: `db:${stored.id}/${d.file}`,
-        clientId: clients[d.client].id,
-        companyId: company.id,
-        readAt: d.read ? noon(year, month, 2) : null,
-        isSigned: Boolean(d.signed),
-        signedAt: d.signed ? noon(year, month, 3) : null,
-        signedByIp: d.signed ? "203.0.113.10" : null, // faixa de endereços reservada para exemplos
-        signatureHash: d.signed ? crypto.createHash("sha256").update(`demo-${d.file}`).digest("hex") : null,
-      },
-    });
-  }
+    return { id: crypto.randomUUID(), filename: d.file, size: buffer.length, data: buffer, companyId: company.id };
+  });
+  await prisma.storedFile.createMany({ data: files });
+  await prisma.document.createMany({
+    data: docs.map((d, i) => {
+      const sentAt = new Date(now.getTime() - (i + 1) * 86400000);
+      return {
+      name: d.name,
+      category: d.category,
+      fileUrl: `db:${files[i].id}/${d.file}`,
+      clientId: clients[d.client].id,
+      companyId: company.id,
+      readAt: d.read ? sentAt : null,
+      isSigned: Boolean(d.signed),
+      signedAt: d.signed ? sentAt : null,
+      signedByIp: d.signed ? "203.0.113.10" : null, // faixa de endereços reservada para exemplos
+      signatureHash: d.signed ? crypto.createHash("sha256").update(`demo-${d.file}`).digest("hex") : null,
+      createdAt: sentAt,
+      };
+    }),
+  });
 
   // ----- pedidos de documentos da competência anterior (a que o escritório fecha agora) -----
   const prev = month === 1 ? { y: year - 1, m: 12 } : { y: year, m: month - 1 };
@@ -251,6 +307,12 @@ export async function seedDemo(now = new Date()) {
     { client: 3, items: [["Extrato bancário", false], ["Notas fiscais de entrada", false], ["Notas fiscais de saída", false]] },
     { client: 7, items: [["Extrato bancário", true], ["Notas fiscais de saída", false]] },
   ];
+  const ITEMS = ["Extrato bancário", "Notas fiscais de entrada", "Notas fiscais de saída", "Folha de pagamento"];
+  for (let i = 9; i < 33; i++) {
+    if (CLIENTS[i].status === "SUSPENSO") continue;
+    // um terço completo, o resto faltando um ou mais itens
+    requestsToCreate.push({ client: i, items: ITEMS.slice(0, 2 + (i % 3)).map((label, n) => [label, i % 3 === 0 || n < i % 3]) });
+  }
   for (const r of requestsToCreate) {
     await prisma.documentRequest.create({
       data: {
@@ -284,6 +346,15 @@ export async function seedDemo(now = new Date()) {
       messages: [["CLIENT", "Construtora Alicerce", "Qual a data limite para enviarmos os documentos do balanço?"]],
     },
   ];
+  for (let n = 0; n < 21; n++) {
+    const [subject, department, question, answer] = TICKET_TEMPLATES[n % TICKET_TEMPLATES.length];
+    const client = (n * 3 + 2) % CLIENTS.length;
+    const status = n < 3 ? "EM_ANDAMENTO" : "RESOLVIDO";
+    tickets.push({
+      client, subject, department, status, unreadClient: false,
+      messages: [["CLIENT", CLIENTS[client].name, question], ["ADMIN", n % 2 ? "Bruno Lima (demo)" : "Ana Souza (demo)", answer]],
+    });
+  }
   for (const t of tickets) {
     const ticket = await prisma.ticket.create({
       data: {
@@ -292,7 +363,7 @@ export async function seedDemo(now = new Date()) {
         description: t.messages[0][2],
         status: t.status,
         hasUnreadClient: t.unreadClient,
-        hasUnreadAdmin: t.status === "EM_ANDAMENTO",
+        hasUnreadAdmin: t.status === "EM_ANDAMENTO" && t.messages.at(-1)[0] === "CLIENT",
         clientId: clients[t.client].id,
         companyId: company.id,
       },
@@ -317,6 +388,15 @@ export async function seedDemo(now = new Date()) {
       { title: "Renovar e-CNPJ - Construtora Alicerce", description: "Certificado vence neste mês.", status: "EM_ANDAMENTO", priority: "URGENTE", dueDate: noon(year, month, 28), clientId: clients[5].id },
       { title: "Fechamento da folha - Escola Aprender Mais", status: "CONCLUIDO", priority: "NORMAL", dueDate: noon(year, month, 1), clientId: clients[6].id },
       { title: "Cobrar honorários em atraso - Loja Moda Viva", status: "A_FAZER", priority: "ALTA", dueDate: noon(year, month, Math.max(now.getUTCDate() - 2, 1)), clientId: clients[8].id },
+      ...["Conciliar extrato", "Enviar guia de impostos", "Conferir notas fiscais", "Fechar folha", "Atualizar alvará", "Reunião de resultados"]
+        .flatMap((title, n) =>
+          [0, 1, 2, 3].map((k) => {
+            const i = (n * 4 + k + 10) % CLIENTS.length;
+            const status = ["A_FAZER", "EM_ANDAMENTO", "CONCLUIDO", "CONCLUIDO"][k];
+            const day = status === "CONCLUIDO" ? Math.max(now.getUTCDate() - n - 1, 1) : now.getUTCDate() + n + 1; // passando do fim do mês, vai para o seguinte
+            return { title: `${title} - ${CLIENTS[i].name}`, status, priority: n % 3 === 0 ? "ALTA" : "NORMAL", dueDate: noon(year, month, day), clientId: clients[i].id };
+          }),
+        ),
     ].map((t) => ({ ...t, companyId: company.id })),
   });
 
@@ -329,12 +409,26 @@ export async function seedDemo(now = new Date()) {
     ["Bruno Lima (demo)", "ADMIN", "CREATE", "DOCUMENTOS", "Fez o upload de um novo documento: Guia DAS do mês anterior"],
     ["Ana Souza (demo)", "ADMIN", "CREATE", "HONORÁRIOS", `Gerou os honorários de ${year}-${pad(month)}`],
   ];
+  for (let n = 0; n < 80; n++) {
+    const who = n % 2 ? "Bruno Lima (demo)" : "Ana Souza (demo)";
+    const client = CLIENTS[(n * 7) % CLIENTS.length].name;
+    const [action, moduleName, details] = [
+      ["CREATE", "DOCUMENTOS", `Fez o upload de um novo documento para ${client}`],
+      ["UPDATE", "FINANCEIRO", `Deu baixa no honorário de ${client}`],
+      ["UPDATE", "CLIENTES", `Atualizou o cadastro de ${client}`],
+      ["CREATE", "TAREFAS", `Criou uma tarefa para ${client}`],
+    ][n % 4];
+    actions.push([who, "ADMIN", action, moduleName, details]);
+  }
   await prisma.auditLog.createMany({
     data: actions.map(([userName, userRole, action, moduleName, details], i) => ({
       userName, userRole, action, module: moduleName, details, companyId: company.id,
       createdAt: new Date(now.getTime() - i * 3 * 3600 * 1000),
     })),
   });
+
+  // Só agora a demo conta como pronta: uma carga interrompida é refeita na próxima entrada.
+  await prisma.company.update({ where: { id: company.id }, data: { document: DEMO_DOCUMENT } });
 
   return {
     company: COMPANY_NAME,
