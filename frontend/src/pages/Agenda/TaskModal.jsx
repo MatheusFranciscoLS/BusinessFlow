@@ -10,10 +10,13 @@ export default function TaskModal({ clients, companyId, onClose, onSaved }) {
   const [isRecurring, setIsRecurring] = useState(false);
   const [installments, setInstallments] = useState(1);
   const todayStr = new Date().toLocaleDateString('en-CA');
-  useEsc(onClose);
+  const [isSaving, setIsSaving] = useState(false);
+  useEsc(isSaving ? null : onClose);
 
   async function handleCreateTask(e) {
     e.preventDefault();
+    if (isSaving) return;
+    setIsSaving(true);
     const tId = toast.loading("Criando prazo...");
     try {
       await api.post('/tasks', { ...form, companyId, installments: isRecurring ? installments : 1 });
@@ -21,6 +24,7 @@ export default function TaskModal({ clients, companyId, onClose, onSaved }) {
       onClose();
       onSaved();
     } catch (err) { toast.error("Erro ao criar obrigação.", { id: tId }); }
+    finally { setIsSaving(false); }
   }
 
   return (
@@ -86,8 +90,8 @@ export default function TaskModal({ clients, companyId, onClose, onSaved }) {
           </FormGroup>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 24 }}>
-            <button type="button" onClick={onClose} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
-            <button type="submit" style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Salvar no Quadro</button>
+            <button type="button" onClick={onClose} disabled={isSaving} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
+            <button type="submit" disabled={isSaving} style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Salvar no Quadro</button>
           </div>
         </form>
       </ModalContent>

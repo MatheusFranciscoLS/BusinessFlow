@@ -41,7 +41,8 @@ export default function Documents() {
   }, [params]);
   const [filterCategory, setFilterCategory] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  useEsc(isModalOpen ? () => setIsModalOpen(false) : null);
+  const [isSaving, setIsSaving] = useState(false);
+  useEsc(isModalOpen && !isSaving ? () => setIsModalOpen(false) : null);
   const [form, setForm] = useState({ name: '', category: 'Societário (Contrato Social)', clientId: '', file: null });
 
   const filteredDocs = useMemo(() => {
@@ -63,6 +64,8 @@ export default function Documents() {
     if (!form.file) return toast.error("Anexe um arquivo.");
     if (!isClient && !form.clientId) return toast.error("Selecione o cliente dono deste documento.");
 
+    if (isSaving) return;
+    setIsSaving(true);
     const tId = toast.loading("Criptografando e enviando para o Cofre...");
     try {
       const formData = new FormData();
@@ -80,6 +83,8 @@ export default function Documents() {
       mutate();
     } catch (err) {
       toast.error("Erro ao fazer upload.", { id: tId });
+    } finally {
+      setIsSaving(false);
     }
   }
 
@@ -275,8 +280,8 @@ export default function Documents() {
 
               {/* BOTÕES DE AÇÃO EMPILHÁVEIS NO MOBILE */}
               <ModalActions>
-                <button type="button" className="cancel" onClick={() => setIsModalOpen(false)}>Cancelar</button>
-                <button type="submit" className="save">Salvar no Cofre</button>
+                <button type="button" className="cancel" onClick={() => setIsModalOpen(false)} disabled={isSaving}>Cancelar</button>
+                <button type="submit" className="save" disabled={isSaving}>Salvar no Cofre</button>
               </ModalActions>
             </form>
           </ModalContent>

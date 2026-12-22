@@ -47,7 +47,8 @@ export default function Helpdesk() {
   }, [tickets, isClient]);
   const [textMessage, setTextMessage] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  useEsc(isModalOpen ? () => setIsModalOpen(false) : null);
+  const [isSaving, setIsSaving] = useState(false);
+  useEsc(isModalOpen && !isSaving ? () => setIsModalOpen(false) : null);
   const messagesEndRef = useRef(null);
 
   const [form, setForm] = useState({ subject: '', department: 'Fiscal e Tributário', description: '', priority: 'NORMAL', clientId: '' });
@@ -81,6 +82,8 @@ export default function Helpdesk() {
     e.preventDefault();
     if (!isClient && !form.clientId) return toast.error("Selecione um cliente.");
 
+    if (isSaving) return;
+    setIsSaving(true);
     const tId = toast.loading("Abrindo chamado...");
     try {
       const payload = {
@@ -100,6 +103,7 @@ export default function Helpdesk() {
       setForm({ subject: '', department: 'Fiscal e Tributário', description: '', priority: 'NORMAL', clientId: '' });
       mutate();
     } catch (err) { toast.error("Erro ao criar chamado.", { id: tId }); }
+    finally { setIsSaving(false); }
   }
 
   async function handleSendMessage(e) {
@@ -331,8 +335,8 @@ export default function Helpdesk() {
               </FormGroup>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 32 }}>
-                <button type="button" onClick={() => setIsModalOpen(false)} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
-                <button type="submit" style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Abrir Chamado</button>
+                <button type="button" onClick={() => setIsModalOpen(false)} disabled={isSaving} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
+                <button type="submit" disabled={isSaving} style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Abrir Chamado</button>
               </div>
             </form>
           </ModalContent>

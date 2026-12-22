@@ -12,10 +12,13 @@ export default function CompanyModal({ company, onClose, onSaved }) {
   const [companyDocument, setCompanyDocument] = useState(company.document || '');
   const [companyPixKey, setCompanyPixKey] = useState(company.pixKey || '');
   const [companyReminders, setCompanyReminders] = useState(!!company.billingReminders);
-  useEsc(onClose);
+  const [isSaving, setIsSaving] = useState(false);
+  useEsc(isSaving ? null : onClose);
 
   async function handleSaveCompany(e) {
     e.preventDefault();
+    if (isSaving) return;
+    setIsSaving(true);
     const tId = toast.loading('Salvando dados da empresa...');
     try {
       const payload = { name: companyName, document: companyDocument, pixKey: companyPixKey, billingReminders: companyReminders };
@@ -30,6 +33,7 @@ export default function CompanyModal({ company, onClose, onSaved }) {
       setTimeout(() => window.location.reload(), 1500);
     } catch (err) {
       toast.error(err.response?.data?.error || 'Erro ao salvar os dados.', { id: tId });
+      setIsSaving(false);
     }
   }
 
@@ -73,8 +77,8 @@ export default function CompanyModal({ company, onClose, onSaved }) {
             )}
           </FormGrid>
           <ModalActions style={{ marginTop: 32 }}>
-            <button type="button" className="cancel" onClick={onClose}>Cancelar</button>
-            <button type="submit" className="save">Confirmar Estrutura</button>
+            <button type="button" className="cancel" onClick={onClose} disabled={isSaving}>Cancelar</button>
+            <button type="submit" className="save" disabled={isSaving}>Confirmar Estrutura</button>
           </ModalActions>
         </form>
       </ModalContent>

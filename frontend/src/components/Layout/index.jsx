@@ -17,11 +17,12 @@ import NotificationBell from '../NotificationBell';
 import GlobalSearch from '../GlobalSearch';
 import ThemeToggle from '../ThemeToggle';
 import LoadError from '../LoadError';
+import NoCompany from '../NoCompany';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
 export default function Layout() {
-  const { signOut, user, companies = [], selectedCompany, changeCompany } = useAuth();
+  const { signOut, user, companies = [], selectedCompany, companiesFailed, changeCompany } = useAuth();
   const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -29,6 +30,7 @@ export default function Layout() {
   const closeMenu = () => setIsOpen(false);
 
   const isClient = user?.role === 'CLIENT';
+  const needsCompany = !isClient && !selectedCompany && !['/app/perfil', '/app/privacidade'].includes(pathname);
   const activeCompanyId = isClient ? user?.companyAccessId : selectedCompany?.id;
 
   // Consultas de Notificações (SWR)
@@ -190,7 +192,7 @@ export default function Layout() {
         <Suspense fallback={
           <div style={{ padding: 40, color: 'var(--fg-a0aec0, #a0aec0)', display: 'flex', justifyContent: 'center' }}>Carregando módulo...</div>
         }>
-          <Outlet />
+          {needsCompany ? <NoCompany failed={companiesFailed} /> : <Outlet />}
         </Suspense>
         </LoadError>
       </MainContent>

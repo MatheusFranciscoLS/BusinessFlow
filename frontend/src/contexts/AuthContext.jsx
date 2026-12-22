@@ -10,6 +10,7 @@ export function AuthProvider({ children }) {
   
   const [companies, setCompanies] = useState([]);
   const [selectedCompany, setSelectedCompany] = useState(null);
+  const [companiesFailed, setCompaniesFailed] = useState(false);
 
   // 2. Subimos o signOut para o topo para que o Intercetor possa usá-lo
   async function signOut() {
@@ -33,6 +34,7 @@ export function AuthProvider({ children }) {
       const storedCompanyId = localStorage.getItem('@BusinessFlow:companyId');
       const compRes = await api.get('/companies');
       setCompanies(compRes.data);
+      setCompaniesFailed(false);
 
       if (compRes.data.length > 0) {
         const companyToSelect = compRes.data.find(c => c.id === storedCompanyId) || compRes.data[0];
@@ -42,6 +44,7 @@ export function AuthProvider({ children }) {
       }
     } catch (error) {
       console.error("Erro ao carregar empresas", error);
+      setCompaniesFailed(true);
     }
   }
 
@@ -136,7 +139,7 @@ export function AuthProvider({ children }) {
   return (
     <AuthContext.Provider value={{ 
       signed: !!user, user, loading, signIn, signInCode, signInDemo, signOut,
-      companies, selectedCompany, changeCompany, updateUserData 
+      companies, selectedCompany, companiesFailed, changeCompany, updateUserData 
     }}>
       {children}
     </AuthContext.Provider>
