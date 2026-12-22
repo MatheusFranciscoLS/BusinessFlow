@@ -113,7 +113,7 @@ export function AuthProvider({ children }) {
 
   // Entrada na demonstração (sem senha), quando o servidor a ativa.
   async function signInDemo(profile) {
-    const response = await api.post('/auth/demo-login', { profile }, { timeout: 25000 });
+    const response = await api.post('/auth/demo-login', { profile }, { timeout: 60000 }); // a 1ª entrada do mês recarrega os dados
     await startSession(response.data);
   }
 
