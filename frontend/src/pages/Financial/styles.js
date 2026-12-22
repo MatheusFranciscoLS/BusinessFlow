@@ -143,6 +143,10 @@ export const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
   min-width: 700px;
+  .label,
+  .more {
+    display: none;
+  }
   th,
   td {
     padding: 16px 12px;
@@ -247,6 +251,26 @@ export const Table = styled.table`
       margin-bottom: 16px;
       font-size: 13px;
       color: ${(props) => props.theme.colors.textSecondary};
+    }
+
+    .col-actions button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      font-weight: 600;
+    }
+    .col-actions .label {
+      display: inline;
+    }
+    .col-actions .more {
+      display: inline-flex;
+    }
+    tr[data-open='false'] .col-actions .secondary {
+      display: none;
+    }
+    .col-checkbox ~ .col-actions {
+      padding-left: 36px !important;
     }
 
     /* 7. Barra de Ações e Checkbox no Rodapé do Cartão */
@@ -421,6 +445,22 @@ export const ModalActions = styled.div`
       &:hover {
         background: ${(props) => props.theme.colors.primaryHover};
       }
+    }
+  }
+`;
+
+/* No celular os filtros ficam atrás do botão "Filtros". */
+export const Filters = styled.div`
+  .toggle {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .toggle {
+      display: inline-flex;
+      justify-content: center;
+    }
+    &[data-open='false'] .extra {
+      display: none !important;
     }
   }
 `;
