@@ -71,7 +71,7 @@ export async function loginCode(req, res) {
 
 export async function twoFactor(req, res) {
   try {
-    return res.json(await setTwoFactor(req.user.id, req.body || {}));
+    return res.json(await setTwoFactor(req.user.id, req.body || {}, authService.hashToken(readCookie(req) || "")));
   } catch (error) {
     return res.status(error.status || 500).json({ error: error.status ? error.message : "Não foi possível salvar." });
   }

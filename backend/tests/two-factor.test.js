@@ -36,14 +36,16 @@ describe("verificação em duas etapas", () => {
     expect(res.status).toBe(401);
   });
 
-  it("cinco erros travam o código, e entrar de novo não dá outras chances", async () => {
+  it("dez erros travam, e nem um código novo depois do vencimento dá outras chances", async () => {
     const user = await enable();
     const { body } = await login(user);
-    for (let i = 0; i < 5; i++) expect((await send(body.challenge, wrongCode())).status).toBe(401);
+    for (let i = 0; i < 10; i++) expect((await send(body.challenge, wrongCode())).status).toBe(401);
     const sent = sendLoginCode.mock.calls.length;
     const again = await login(user);
     expect(sendLoginCode.mock.calls.length).toBe(sent);
-    expect((await send(again.body.challenge, lastCode())).status).toBe(401);
+    expect(again.status).toBe(429);
+    await prisma.user.update({ where: { id: user.id }, data: { loginCodeExpiresAt: new Date(Date.now() - 1000) } });
+    expect((await login(user)).status).toBe(429);
   });
 
   it("ligar pede a senha e um código recebido; desligar pede a senha", async () => {
@@ -55,6 +57,17 @@ describe("verificação em duas etapas", () => {
     expect((await set({ enabled: true, password: "senha123", code: lastCode() })).body).toEqual({ twoFactor: true });
     expect((await set({ enabled: false, password: "errada" })).status).toBe(400);
     expect((await set({ enabled: false, password: "senha123" })).body).toEqual({ twoFactor: false });
+  });
+
+  it("ligar derruba as outras sessões e mantém a atual", async () => {
+    const user = await createUser();
+    const current = sessionCookie(await login(user));
+    await login(user);
+    const set = (body) => api().post("/api/auth/two-factor").set(authHeaders(user)).set("Cookie", current).send(body);
+    await set({ enabled: true, password: "senha123" });
+    await set({ enabled: true, password: "senha123", code: lastCode() });
+    expect(await prisma.refreshToken.count({ where: { userId: user.id } })).toBe(1);
+    expect((await api().post("/api/auth/refresh-token").set("Cookie", current)).status).toBe(200);
   });
 
   it("o perfil não troca o e-mail que recebe os códigos", async () => {

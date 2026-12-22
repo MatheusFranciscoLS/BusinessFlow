@@ -32,7 +32,7 @@ const resetPasswordSchema = z.object({
   newPassword: z.string().min(6, "A senha deve ter pelo menos 6 caracteres"),
 });
 
-const hashToken = (token) =>
+export const hashToken = (token) =>
   crypto.createHash("sha256").update(token).digest("hex");
 
 // O token carrega a identidade do usuário e a empresa a que ele tem acesso.
