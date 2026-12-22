@@ -92,13 +92,13 @@ export const Badge = styled.span`
   /* Usa as cores do nosso Design System! */
   ${(props) =>
     props.$action === "CREATE" &&
-    `background: ${props.theme.colors.successLight}; color: ${props.theme.colors.success};`}
+    `background: ${props.theme.colors.successLight}; color: var(--fg-276749, #276749);`}
   ${(props) =>
     props.$action === "UPDATE" &&
-    `background: ${props.theme.colors.warningLight}; color: ${props.theme.colors.warning};`}
+    `background: ${props.theme.colors.warningLight}; color: var(--fg-975a16, #975a16);`}
   ${(props) =>
     props.$action === "DELETE" &&
-    `background: ${props.theme.colors.dangerLight}; color: var(--fg-ef4444, ${props.theme.colors.danger});`}
+    `background: ${props.theme.colors.dangerLight}; color: var(--fg-b91c1c, #b91c1c);`}
   ${(props) =>
     props.$action === "DOWNLOAD" &&
     `background: ${props.theme.colors.primaryLight}; color: var(--fg-3182ce, ${props.theme.colors.primary});`}

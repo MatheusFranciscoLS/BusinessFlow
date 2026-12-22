@@ -112,7 +112,7 @@ export const TabButton = styled.button`
   font-size: 16px;
   font-weight: 700;
   color: ${(props) =>
-    props.$active ? props.theme.colors.primary : props.theme.colors.textMuted};
+    props.$active ? "var(--fg-2563eb, #2563eb)" : props.theme.colors.textMuted};
   border-bottom: 3px solid
     ${(props) => (props.$active ? props.theme.colors.primary : "transparent")};
   cursor: pointer;

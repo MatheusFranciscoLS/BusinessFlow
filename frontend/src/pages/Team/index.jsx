@@ -76,7 +76,7 @@ export default function Team() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 {isOwner && person.role !== 'OWNER' ? (
-                  <select value={person.role} onChange={(e) => handleRole(person, e.target.value)} style={{ padding: 8, borderRadius: 8, border: '1px solid var(--bd-cbd5e0, #cbd5e0)' }}>
+                  <select aria-label={`Perfil de ${person.name}`} value={person.role} onChange={(e) => handleRole(person, e.target.value)} style={{ padding: 8, borderRadius: 8, border: '1px solid var(--bd-cbd5e0, #cbd5e0)' }}>
                     <option value="SOCIO">Sócio</option>
                     <option value="ANALISTA">Analista</option>
                   </select>
@@ -96,12 +96,12 @@ export default function Team() {
 
       {canManage && (
         <form onSubmit={handleAdd} style={card}>
-          <h3 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}><UserPlus size={20} /> Adicionar pessoa</h3>
+          <h2 style={{ marginTop: 0, fontSize: 18, display: 'flex', alignItems: 'center', gap: 8 }}><UserPlus size={20} /> Adicionar pessoa</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
             <input style={input} placeholder="Nome completo" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
             <input style={input} type="email" placeholder="E-mail" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
             <input style={input} type="password" placeholder="Senha inicial (mín. 6)" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} minLength={6} required autoComplete="new-password" />
-            <select style={input} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
+            <select aria-label="Perfil de acesso" style={input} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
               <option value="ANALISTA">Analista</option>
               {isOwner && <option value="SOCIO">Sócio</option>}
             </select>
