@@ -144,7 +144,7 @@ export default function Documents() {
         </SearchBar>
         <div className="select-wrapper">
           <Filter size={18} color="var(--fg-718096, #5a6678)" style={{ marginRight: 8 }} />
-          <SelectFilter value={filterCategory} onChange={e => setFilterCategory(e.target.value)}>
+          <SelectFilter aria-label="Filtrar por pasta" value={filterCategory} onChange={e => setFilterCategory(e.target.value)}>
             <option value="">Todas as Pastas</option>
             {FILTER_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
           </SelectFilter>
@@ -156,7 +156,7 @@ export default function Documents() {
       ) : filteredDocs.length === 0 ? (
         <div style={{ textAlign: 'center', padding: 80, background: 'var(--bg-ffffff, white)', borderRadius: 12, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
           <Folder size={48} color="#cbd5e0" style={{ marginBottom: 16 }} />
-          <h3 style={{ color: 'var(--fg-4a5568, #4a5568)', margin: '0 0 8px 0' }}>Cofre Vazio</h3>
+          <h2 style={{ color: 'var(--fg-4a5568, #4a5568)', margin: '0 0 8px 0' }}>Cofre Vazio</h2>
           <p style={{ color: 'var(--fg-a0aec0, #66748a)', margin: 0 }}>{isClient ? "O seu contador ainda não partilhou documentos consigo." : "Nenhum documento encontrado. Clique em Novo Documento para começar."}</p>
         </div>
       ) : (
@@ -176,7 +176,7 @@ export default function Documents() {
                     <IconComponent size={24} />
                   </div>
                   <div style={{ flex: 1 }}>
-                    <h4 style={{ margin: '0 0 4px 0', color: 'var(--fg-2d3748, #2d3748)', fontSize: 16 }}>{doc.name}</h4>
+                    <h2 style={{ margin: '0 0 4px 0', color: 'var(--fg-2d3748, #2d3748)', fontSize: 16 }}>{doc.name}</h2>
                     <span style={{ fontSize: 11, fontWeight: 700, background: 'var(--bg-edf2f7, #edf2f7)', padding: '2px 8px', borderRadius: 12, color: 'var(--fg-4a5568, #4a5568)' }}>{doc.category}</span>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export default function Documents() {
 
                       {!isClient && (
                         doc.readAt ? (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-2f855a, #2f855a)', padding: '2px 8px', borderRadius: 12, fontWeight: 700, fontSize: 10 }} title={`Lido em ${new Date(doc.readAt).toLocaleString('pt-BR')}`}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-276749, #276749)', padding: '2px 8px', borderRadius: 12, fontWeight: 700, fontSize: 10 }} title={`Lido em ${new Date(doc.readAt).toLocaleString('pt-BR')}`}>
                             <CheckCircle size={10} /> Lido
                           </span>
                         ) : (
@@ -205,7 +205,7 @@ export default function Documents() {
 
                   <div className="footer-actions">
                     {doc.isSigned ? (
-                      <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-2f855a, #2f855a)', padding: '6px 12px', borderRadius: 12, fontWeight: 700, fontSize: 12, border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }} title="Assinado Eletronicamente">
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-276749, #276749)', padding: '6px 12px', borderRadius: 12, fontWeight: 700, fontSize: 12, border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }} title="Assinado Eletronicamente">
                         <CheckCircle size={14} /> Assinado
                       </span>
                     ) : isClient ? (
@@ -214,7 +214,7 @@ export default function Documents() {
                       </button>
                     ) : null}
                     {isClient && !doc.readAt && (
-                      <button onClick={() => handleConfirmRead(doc.id)} style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)', padding: 8, borderRadius: 6, color: 'var(--fg-2f855a, #2f855a)', cursor: 'pointer', transition: '0.2s' }} title="Confirmar leitura">
+                      <button onClick={() => handleConfirmRead(doc.id)} style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)', padding: 8, borderRadius: 6, color: 'var(--fg-276749, #276749)', cursor: 'pointer', transition: '0.2s' }} title="Confirmar leitura">
                         <CheckCircle size={18} />
                       </button>
                     )}

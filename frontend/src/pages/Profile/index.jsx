@@ -144,7 +144,7 @@ export default function Profile() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: '1 1 220px' }}>
-              <h3 style={{ margin: 0, color: 'var(--fg-2d3748, #2d3748)', fontSize: 20, fontWeight: 700 }}>Identidade Visual (White Label)</h3>
+              <h2 style={{ margin: 0, color: 'var(--fg-2d3748, #2d3748)', fontSize: 20, fontWeight: 700 }}>Identidade Visual (White Label)</h2>
               <p style={{ margin: 0, color: 'var(--fg-718096, #5a6678)', fontSize: 14 }}>Esta é a marca oficial que os seus clientes verão no Portal e impressa nos Relatórios Financeiros (PDF).</p>
 
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 8, flexWrap: 'wrap' }}>
@@ -164,10 +164,10 @@ export default function Profile() {
 
           <FormGrid>
             <div style={{ background: 'var(--bg-ffffff, white)', padding: 24, borderRadius: 12, border: '1px solid var(--bd-edf2f7, #edf2f7)' }}>
-              <h3 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <h2 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, fontSize: 18, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Building2 size={20} color="var(--fg-3182ce, #2563eb)" />
                 White Label (Dados da Agência)
-              </h3>
+              </h2>
               <FormGroup>
                 <label htmlFor="perfil-nome-do-escritorio">Nome do Escritório (Será exibido no DRE e PDF)</label>
                 <input id="perfil-nome-do-escritorio" value={agencyName} onChange={e => setAgencyName(e.target.value)} placeholder="Ex: Contabilidade Premium" />
@@ -175,10 +175,10 @@ export default function Profile() {
             </div>
 
             <div style={{ background: 'var(--bg-ffffff, white)', padding: 24, borderRadius: 12, border: '1px solid var(--bd-edf2f7, #edf2f7)', marginTop: 24 }}>
-              <h3 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <h2 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, fontSize: 18, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Shield size={20} color="var(--fg-38a169, #27774b)" />
                 Segurança do Gestor (Seu Login)
-              </h3>
+              </h2>
               <FormRow $gap="20px">
                 <FormGroup>
                   <label htmlFor="perfil-nome-completo">Nome Completo</label>

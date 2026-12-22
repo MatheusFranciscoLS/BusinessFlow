@@ -60,7 +60,7 @@ export default function ApiKeysSection() {
 
       <ProfileCard style={{ padding: '32px', border: '1px solid var(--bd-edf2f7, #edf2f7)', borderRadius: 12 }}>
         <div style={{ background: 'var(--bg-ffffff, white)', padding: '24px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', marginBottom: '32px' }}>
-          <h3 style={{ marginTop: 0, color: 'var(--fg-4a5568, #4a5568)' }}>Nova Integração</h3>
+          <h2 style={{ marginTop: 0, fontSize: 18, color: 'var(--fg-4a5568, #4a5568)' }}>Nova Integração</h2>
           <p style={{ color: 'var(--fg-718096, #5a6678)', fontSize: '14px', marginBottom: '16px' }}>
             Gere chaves secretas para conectar o BusinessFlow ao Zapier, Make, ou outros ERPs externos.
           </p>
@@ -91,9 +91,9 @@ export default function ApiKeysSection() {
             apiKeys.map(k => (
               <div key={k.id} style={{ background: 'var(--bg-f8fafc, #f8fafc)', padding: '20px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
                 <div>
-                  <h4 style={{ margin: '0 0 8px 0', color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h3 style={{ margin: '0 0 8px 0', color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <ShieldCheck size={16} color="var(--fg-38a169, #27774b)" /> {k.name}
-                  </h4>
+                  </h3>
                   <div style={{ background: 'var(--bg-ffffff, white)', padding: '8px 12px', borderRadius: '6px', fontFamily: 'monospace', fontSize: '13px', color: 'var(--fg-4a5568, #4a5568)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', letterSpacing: '1px' }}>
                     {k.key}
                   </div>

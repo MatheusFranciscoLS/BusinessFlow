@@ -80,6 +80,7 @@ export default `
       --fg-991b1b: #fc8d8d;
       --fg-9b2c2c: #fc8d8d;
       --fg-a0aec0: #8f9dba;
+      --fg-a84d0b: #f3b562;
       --fg-b7791f: #f3b562;
       --fg-b91c1c: #fc8d8d;
       --fg-c53030: #fc8d8d;

@@ -157,9 +157,9 @@ export default function Helpdesk() {
           {/* PAINEL ESQUERDO: Lista de Tickets */}
           <Sidebar $hasSelectedTicket={!!selectedTicket}>
             <div style={{ padding: '20px', borderBottom: '1px solid var(--bd-edf2f7, #edf2f7)', background: 'var(--bg-f8fafc, #f8fafc)' }}>
-              <h3 style={{ margin: 0, fontSize: 16, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <h2 style={{ margin: 0, fontSize: 16, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <MessageSquare size={18} /> Histórico de Conversas
-              </h3>
+              </h2>
             </div>
             <div style={{ flex: 1, overflowY: 'auto' }}>
               {tickets.length === 0 ? (
@@ -179,9 +179,9 @@ export default function Helpdesk() {
                           <Clock size={12} /> {new Date(ticket.createdAt).toLocaleDateString('pt-BR')}
                         </span>
                       </div>
-                      <h4 style={{ margin: '0 0 4px 0', fontSize: 15, color: 'var(--fg-2d3748, #2d3748)', fontWeight: isUnread ? 800 : 600 }}>
+                      <h3 style={{ margin: '0 0 4px 0', fontSize: 15, color: 'var(--fg-2d3748, #2d3748)', fontWeight: isUnread ? 800 : 600 }}>
                         {ticket.subject}
-                      </h4>
+                      </h3>
                       {!isClient && ticket.client && (
                         <div style={{ fontSize: 12, color: 'var(--fg-718096, #5a6678)', display: 'flex', alignItems: 'center', gap: 4, marginTop: 8 }}>
                           <Building2 size={12} /> {ticket.client.fullName}

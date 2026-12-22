@@ -63,7 +63,7 @@ export const Badge = styled.span`
     props.$status === "ABERTO"
       ? "var(--fg-c53030, #c53030)"
       : props.$status === "EM_ANDAMENTO"
-        ? "var(--fg-b7791f, #b7791f)"
+        ? "var(--fg-975a16, #975a16)"
         : "var(--fg-22543d, #22543d)"};
 `;
 

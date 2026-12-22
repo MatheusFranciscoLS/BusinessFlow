@@ -72,25 +72,25 @@ export default function Privacy() {
       </div>
 
       <div style={card}>
-        <h3 style={{ marginTop: 0 }}>Que dados o sistema guarda</h3>
+        <h2 style={{ fontSize: 18, marginTop: 0 }}>Que dados o sistema guarda</h2>
         <ul style={{ color: 'var(--fg-4a5568, #4a5568)', lineHeight: 1.7, paddingLeft: 20, margin: 0 }}>
           <li>Cadastro: nome, e-mail, CPF/CNPJ, telefone, regime tributário e honorário combinado.</li>
           <li>Lançamentos financeiros, comprovantes e documentos enviados ao cofre.</li>
           <li>Chamados, mensagens e tarefas ligadas ao cliente.</li>
           <li>Registro de acesso e de ações importantes (por exemplo, o IP e a data de uma assinatura eletrônica).</li>
         </ul>
-        <h3>Quem vê</h3>
+        <h2 style={{ fontSize: 18 }}>Quem vê</h2>
         <p style={{ color: 'var(--fg-4a5568, #4a5568)', lineHeight: 1.7, margin: 0 }}>
           O escritório de contabilidade responsável pela sua conta e você. Cada cliente do portal vê somente os próprios dados.
         </p>
-        <h3>Seus direitos</h3>
+        <h2 style={{ fontSize: 18 }}>Seus direitos</h2>
         <p style={{ color: 'var(--fg-4a5568, #4a5568)', lineHeight: 1.7, margin: 0 }}>
           Você pode baixar uma cópia dos seus dados, pedir correção ao escritório e, no portal do cliente, apagar o seu acesso. Os registros contábeis e fiscais ficam com o escritório pelo tempo que a lei exigir.
         </p>
       </div>
 
       <div style={card}>
-        <h3 style={{ marginTop: 0 }}>Termos e política de privacidade</h3>
+        <h2 style={{ fontSize: 18, marginTop: 0 }}>Termos e política de privacidade</h2>
         {terms?.upToDate ? (
           <p style={{ color: 'var(--fg-38a169, #27774b)', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600, margin: 0 }}>
             <CheckCircle size={18} /> Aceito em {new Date(terms.acceptedAt).toLocaleDateString('pt-BR')}.
@@ -103,7 +103,7 @@ export default function Privacy() {
       </div>
 
       <div style={card}>
-        <h3 style={{ marginTop: 0 }}>Meus dados</h3>
+        <h2 style={{ fontSize: 18, marginTop: 0 }}>Meus dados</h2>
         <p style={{ color: 'var(--fg-4a5568, #4a5568)', marginTop: 0 }}>Baixe um arquivo com os dados que o sistema guarda sobre você.</p>
         <button onClick={handleDownload} style={{ ...button, background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-2d3748, #2d3748)' }}>
           <Download size={18} /> Baixar meus dados
@@ -112,7 +112,7 @@ export default function Privacy() {
 
       {isClient && (
         <form onSubmit={handleRevoke} style={{ ...card, borderColor: 'var(--bd-feb2b2, #feb2b2)' }}>
-          <h3 style={{ marginTop: 0, color: 'var(--fg-c53030, #c53030)' }}>Apagar meu acesso ao portal</h3>
+          <h2 style={{ fontSize: 18, marginTop: 0, color: 'var(--fg-c53030, #c53030)' }}>Apagar meu acesso ao portal</h2>
           <p style={{ color: 'var(--fg-4a5568, #4a5568)', marginTop: 0 }}>
             Seu login é apagado agora. O seu cadastro e os registros contábeis continuam com o escritório. Digite a sua senha para confirmar.
           </p>

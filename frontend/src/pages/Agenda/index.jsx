@@ -43,6 +43,9 @@ function Descricao({ text, background }) {
   );
 }
 
+// cor do texto da etiqueta: muda no tema escuro (a borda e o fundo seguem getPriorityColor)
+const PRIORITY_TEXT = { URGENTE: 'var(--fg-c53030, #c53030)', ALTA: 'var(--fg-a84d0b, #a84d0b)', NORMAL: 'var(--fg-2563eb, #1d4ed8)' };
+
 export default function Agenda() {
   const { user, selectedCompany } = useAuth();
   const isClient = user?.role === 'CLIENT';
@@ -307,7 +310,7 @@ export default function Agenda() {
                           )}
                           
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, fontWeight: 700 }}>
-                            <span style={{ color: task.priority === 'NORMAL' ? 'var(--fg-2563eb, #1d4ed8)' : getPriorityColor(task.priority), background: `${getPriorityColor(task.priority)}15`, padding: '4px 8px', borderRadius: 6 }}>
+                            <span style={{ color: PRIORITY_TEXT[task.priority] || 'var(--fg-718096, #5a6678)', background: `${getPriorityColor(task.priority)}15`, padding: '4px 8px', borderRadius: 6 }}>
                               {task.priority}
                             </span>
                             <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: isOverdue ? 'var(--fg-e53e3e, #c53030)' : 'var(--fg-718096, #5a6678)' }}>
