@@ -1,14 +1,8 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import toast from 'react-hot-toast';
+import { downloadCsv } from '../../utils/csv';
 import { MONTHS_BR, formatCurrency, formatDateDisplay, isIncomeType } from './format';
-
-// Texto de planilha: entre aspas, com as aspas dobradas; o que começa como fórmula ganha um apóstrofo
-// para o Excel mostrar o texto em vez de calcular (a descrição pode vir do extrato do banco).
-export function csvText(value) {
-    const text = String(value ?? '');
-    return `"${(/^[=+\-@\t\r]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
-}
 
 export function exportPDF({ transactions, filteredTransactions, filteredSummary, user, isClient, selectedCompany, clientFilter, clients, showAllTime, currentMonth, currentYear }) {
     if (!transactions) return;
@@ -82,26 +76,16 @@ export function exportPDF({ transactions, filteredTransactions, filteredSummary,
 export function exportCSV({ transactions, filteredTransactions, isClient }) {
     if (!transactions || transactions.length === 0) return toast.error("Sem dados para exportar.");
 
-    let csv = 'Data,Descricao,Cliente,Categoria,Valor,Tipo,Situacao\n';
+    const rows = filteredTransactions.map(t => [
+        new Date(t.date).toLocaleDateString('pt-BR'),
+        t.title || t.description,
+        isClient ? 'Cliente' : (t.client ? t.client.fullName : 'Caixa Interno'),
+        t.category || 'Geral',
+        Number(t.amount || t.price || 0),
+        isIncomeType(t.type) ? 'Entrada' : 'Saida',
+        t.status || 'PAGO',
+    ]);
 
-    filteredTransactions.forEach(t => {
-        const amount = t.amount || t.price || 0;
-        const isIncome = isIncomeType(t.type);
-        const clientInfo = isClient ? 'Cliente' : (t.client ? t.client.fullName : 'Caixa Interno');
-        const dateStr = new Date(t.date).toLocaleDateString('pt-BR');
-
-        // Colocamos aspas para evitar que vírgulas no texto quebrem a planilha
-        csv += [dateStr, t.title || t.description, clientInfo, t.category || 'Geral'].map(csvText).join(',') +
-            `,${amount},${csvText(isIncome ? 'Entrada' : 'Saida')},${csvText(t.status || 'PAGO')}\n`;
-    });
-
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', 'Relatorio_Financeiro.csv');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    downloadCsv('Relatorio_Financeiro.csv', [['Data', 'Descricao', 'Cliente', 'Categoria', 'Valor', 'Tipo', 'Situacao'], ...rows]);
     toast.success("Excel (CSV) gerado com sucesso!");
 }

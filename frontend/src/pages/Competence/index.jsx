@@ -1,9 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import useSWR from 'swr';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
-import CompetenceTable, { competenceSummaryText } from '../../components/CompetenceTable';
+import CompetenceTable, { competenceSummaryText, cellText } from '../../components/CompetenceTable';
+import { downloadCsv } from '../../utils/csv';
 import { Page, PageHeader, Card, SecondaryButton, FilterGroup, FilterButton, Muted, MONTHS } from '../../components/ui';
+
+// Cabeçalho e linhas da exportação: os mesmos clientes que estão na tela (filtro e busca valem).
+export function exportRows(data) {
+  return [
+    ['Cliente', 'Regime', ...data.columns.map((col) => col.label)],
+    ...data.rows.map((row) => [row.client.name, row.client.regime || 'Regime não informado', ...data.columns.map((col) => cellText(col.key, row.cells[col.key]))]),
+  ];
+}
 
 const fetcher = (url) => api.get(url).then((res) => res.data);
 
@@ -54,6 +65,17 @@ export default function Competence() {
 
   const label = `${MONTHS[period.month - 1]} de ${period.year}`;
 
+  const fileName = (ext) => `Competencia_${period.year}-${String(period.month).padStart(2, '0')}.${ext}`;
+
+  function exportPdf() {
+    const [head, ...body] = exportRows(view);
+    const doc = new jsPDF({ orientation: 'landscape' });
+    doc.setFontSize(14);
+    doc.text(`${selectedCompany.name}: competência de ${label}`, 14, 16);
+    autoTable(doc, { head: [head], body, startY: 22, theme: 'grid', styles: { fontSize: 9 }, headStyles: { fillColor: [49, 130, 206] } });
+    doc.save(fileName('pdf'));
+  }
+
   return (
     <Page>
       <PageHeader>
@@ -65,6 +87,10 @@ export default function Competence() {
             <SecondaryButton type="button" onClick={() => move(1)} aria-label="Próxima competência" style={{ padding: '0 12px' }}>›</SecondaryButton>
           </div>
           <p>Fechado = todas as obrigações do mês entregues. As guias vencem no mês seguinte.</p>
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <SecondaryButton type="button" onClick={() => downloadCsv(fileName('csv'), exportRows(view))} disabled={!view?.rows.length}>Excel (CSV)</SecondaryButton>
+          <SecondaryButton type="button" onClick={exportPdf} disabled={!view?.rows.length}>PDF</SecondaryButton>
         </div>
       </PageHeader>
 
