@@ -29,6 +29,8 @@
 
 <p align="center"><strong>Experimente sem cadastro:</strong> no link acima, entre como <em>gestor</em> ou como <em>cliente</em>. A primeira carga pode levar cerca de 1 minuto (servidor gratuito).</p>
 
+<p align="center">Para avaliar rápido: <a href="#-decisões-técnicas">decisões técnicas</a> · <a href="#-testes">testes</a> · <a href="qa">plano e casos de QA</a></p>
+
 <div align="center">
   <img src="docs/prints/demonstracao.png" alt="Demonstração animada: entrada, início, competência, clientes, financeiro, resultados e tarefas" width="100%">
 </div>
@@ -257,6 +259,10 @@ npm test
 </div>
 
 ---
+
+## Autor
+
+[Matheus Francisco](https://github.com/MatheusFranciscoLS) · [Portfólio](https://matheusfranciscols.github.io/) · [LinkedIn](https://www.linkedin.com/in/matheusfranciscols)
 
 ## Licença
 
