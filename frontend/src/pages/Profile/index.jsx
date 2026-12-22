@@ -18,7 +18,7 @@ import { PageHeader } from '../../components/ui';
 const fetcher = url => api.get(url).then(res => res.data);
 
 export default function Profile() {
-  const { user, updateUserData } = useAuth();
+  const { user, updateUserData, signOut } = useAuth();
 
   // -- ESTADOS DO PERFIL DO GESTOR --
   const [name, setName] = useState('');
@@ -84,7 +84,8 @@ export default function Profile() {
     formData.append('email', email);
     formData.append('agencyName', agencyName);
 
-    if (oldPassword && newPassword) {
+    const changingPassword = Boolean(oldPassword && newPassword);
+    if (changingPassword) {
       formData.append('oldPassword', oldPassword);
       formData.append('newPassword', newPassword);
     }
@@ -105,6 +106,11 @@ export default function Profile() {
       setNewPassword('');
       setRemoveAvatar(false);
 
+      if (changingPassword) {
+        toast.success('Senha alterada. Entre de novo com a nova senha.', { id: tId });
+        setTimeout(signOut, 1500);
+        return;
+      }
       toast.success('Perfil atualizado com sucesso!', { id: tId });
       setTimeout(() => window.location.reload(), 1000);
     } catch (error) {
@@ -255,7 +261,7 @@ export default function Profile() {
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 8, flexWrap: 'wrap' }}>
                 <label style={{ cursor: 'pointer', background: '#2563eb', color: 'white', padding: '10px 20px', borderRadius: '8px', fontSize: '14px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: 8, transition: '0.2s', boxShadow: '0 4px 6px rgba(49, 130, 206, 0.2)' }}>
                   <Upload size={18} /> Subir Nova Logo
-                  <input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleAvatarChange} />
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" style={{ display: 'none' }} onChange={handleAvatarChange} />
                 </label>
 
                 {preview && (

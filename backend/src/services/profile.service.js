@@ -47,7 +47,7 @@ export async function updateProfile(userId, data, avatarPath) {
     updateData.password = await bcrypt.hash(data.newPassword, 10);
   }
 
-  return prisma.user.update({
+  const update = prisma.user.update({
     where: { id: userId },
     data: updateData,
     // 🔥 CORREÇÃO: Devolvemos sempre a role para nunca quebrar o sistema
@@ -61,4 +61,12 @@ export async function updateProfile(userId, data, avatarPath) {
       companyAccessId: true 
     },
   });
+  if (!updateData.password) return update;
+
+  // Senha nova: todas as sessões abertas caem (o cookie não chega nesta rota, então a atual também).
+  const [updated] = await prisma.$transaction([
+    update,
+    prisma.refreshToken.deleteMany({ where: { userId } }),
+  ]);
+  return updated;
 }
