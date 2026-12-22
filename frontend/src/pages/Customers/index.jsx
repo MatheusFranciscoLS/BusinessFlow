@@ -51,7 +51,7 @@ export default function Clients() {
     if (cleanCnpj.length !== 14) return toast.error("Digite o CNPJ completo (14 números) para procurar.");
 
     setIsSearchingCnpj(true);
-    const tId = toast.loading("A consultar a Receita Federal...");
+    const tId = toast.loading("Consultando a Receita Federal...");
 
     try {
       // Chamada direta do Front-end: Custo ZERO de servidor e altíssima velocidade!
@@ -138,7 +138,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
 
   async function handleDelete(id) {
     if (!window.confirm('Tem certeza? Isso apagará o histórico deste cliente.')) return;
-    const tId = toast.loading('A excluir...');
+    const tId = toast.loading('Excluindo...');
     try {
       await api.delete(`/clients/${id}`);
       toast.success('Cliente excluído.', { id: tId });
@@ -151,7 +151,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
     if (isSubmitting) return; // Bloqueia se já estiver a enviar
     
     setIsSubmitting(true);
-    const tId = toast.loading('A guardar dossiê...');
+    const tId = toast.loading('Salvando dossiê...');
     
     // Converte a data assegurando o meio-dia (UTC) para evitar bugs de fuso horário
     let parsedDate = null;
@@ -236,7 +236,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
       </Toolbar>
 
       {!clients ? (
-        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>A carregar carteira de clientes...</p>
+        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Carregando carteira de clientes...</p>
       ) : filteredClients.length === 0 ? (
         <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 40, background: 'var(--bg-ffffff, white)', borderRadius: 12 }}>Nenhum cliente encontrado.</p>
       ) : (
@@ -302,7 +302,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
       )}
 
       {isModalOpen && (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Cadastro de cliente">
           <ModalContent>
             <h2 style={{ marginBottom: 24, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
               {editingId ? <Edit color="var(--fg-3182ce, #2563eb)" /> : <Plus color="var(--fg-3182ce, #2563eb)" />} 
@@ -411,7 +411,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               <ModalActions>
                 <button type="button" className="cancel" onClick={() => setIsModalOpen(false)} disabled={isSubmitting}>Cancelar</button>
                 <button type="submit" className="save" disabled={isSubmitting}>
-                  {isSubmitting ? 'A salvar...' : 'Salvar Dossiê'}
+                  {isSubmitting ? 'Salvando...' : 'Salvar Dossiê'}
                 </button>
               </ModalActions>
             </form>

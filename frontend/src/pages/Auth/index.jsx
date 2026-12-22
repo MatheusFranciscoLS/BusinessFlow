@@ -50,7 +50,7 @@ export default function Login() {
     const loginPromise = signIn({ email, password });
 
     toast.promise(loginPromise, {
-      loading: 'A autenticar credenciais...',
+      loading: 'Autenticando credenciais...',
       success: (step) => (step?.twoFactor ? 'Enviamos um código para o seu e-mail.' : 'Bem-vindo ao BusinessFlow!'),
       error: (err) => err.response?.data?.error || 'Falha ao iniciar sessão. Verifique os dados.'
     });
@@ -111,7 +111,7 @@ export default function Login() {
           <MobileLogo>Business<span>Flow</span></MobileLogo>
 
           <h2>Bem-vindo de volta!</h2>
-          <p>Insira as suas credenciais para aceder ao portal.</p>
+          <p>Insira as suas credenciais para acessar o portal.</p>
 
           {challenge ? (
           <Form onSubmit={handleCode}>
@@ -140,7 +140,7 @@ export default function Login() {
             </InputGroup>
 
 <Button type="submit" disabled={loading}>
-              {loading ? 'A entrar no sistema...' : 'Entrar na Plataforma'}
+              {loading ? 'Entrando no sistema...' : 'Entrar na Plataforma'}
             </Button>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, color: 'var(--fg-718096, #718096)', fontSize: 12, fontWeight: 600 }}>

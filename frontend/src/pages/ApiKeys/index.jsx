@@ -17,7 +17,7 @@ export default function ApiKeys() {
         if (!newKeyName) return toast.error("Dê um nome à integração.");
 
         setIsGenerating(true);
-        const tId = toast.loading("A gerar chave de alta segurança...");
+        const tId = toast.loading("Gerando chave de alta segurança...");
 
         try {
             await api.post('/apikeys', { name: newKeyName });
@@ -32,7 +32,7 @@ export default function ApiKeys() {
     }
 
     async function handleRevoke(id) {
-        if (!window.confirm("Atenção: Sistemas a usar esta chave perderão o acesso imediatamente. Confirmar?")) return;
+        if (!window.confirm("Atenção: Sistemas que usam esta chave perderão o acesso imediatamente. Confirmar?")) return;
 
         try {
             await api.delete(`/apikeys/${id}`);
@@ -72,13 +72,13 @@ export default function ApiKeys() {
                         disabled={isGenerating}
                         style={{ background: '#2563eb', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer' }}
                     >
-                        <Plus size={18} /> {isGenerating ? 'A gerar...' : 'Gerar Chave'}
+                        <Plus size={18} /> {isGenerating ? 'Gerando...' : 'Gerar Chave'}
                     </button>
                 </form>
             </div>
 
             <div style={{ display: 'grid', gap: '16px' }}>
-                {!keys ? <p>A carregar chaves...</p> : keys.length === 0 ? <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Nenhuma chave ativa.</p> : (
+                {!keys ? <p>Carregando chaves...</p> : keys.length === 0 ? <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Nenhuma chave ativa.</p> : (
                     keys.map(k => (
                         <div key={k.id} style={{ background: 'var(--bg-ffffff, white)', padding: '20px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
                             <div>

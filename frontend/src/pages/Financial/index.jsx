@@ -170,7 +170,7 @@ function toggleSelectAll() {
     async function handleBulkPay() {
         if (!window.confirm(`Dar baixa oficial em ${selectedIds.length} transações simultaneamente?`)) return;
         setIsSubmitting(true);
-        const tId = toast.loading(`A liquidar ${selectedIds.length} faturas...`);
+        const tId = toast.loading(`Liquidando ${selectedIds.length} faturas...`);
         try {
             await Promise.all(selectedIds.map(id => {
                 const formData = new FormData();
@@ -205,7 +205,7 @@ function toggleSelectAll() {
 
     async function handleMarkAsPaid(t) { 
         if (!window.confirm(`Dar baixa em: ${t.title || t.description}?`)) return; 
-        const toastId = toast.loading('A processar baixa...'); 
+        const toastId = toast.loading('Processando baixa...'); 
         try { 
             const formData = new FormData(); 
             formData.append('status', 'PAGO'); 
@@ -366,7 +366,7 @@ function toggleSelectAll() {
               <div style={{ position: 'fixed', bottom: 40, left: '50%', transform: 'translateX(-50%)', background: '#2d3748', color: 'white', padding: '16px 32px', borderRadius: 50, display: 'flex', gap: 24, alignItems: 'center', boxShadow: '0 10px 25px rgba(0,0,0,0.3)', zIndex: 1000 }}>
                 <span style={{ fontWeight: 600, fontSize: 16 }}>{selectedIds.length} transações selecionadas</span>
                 <button onClick={handleBulkPay} disabled={isSubmitting} style={{ background: '#38a169', color: 'white', border: 'none', padding: '10px 20px', borderRadius: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, transition: '0.2s' }}>
-                  {isSubmitting ? 'A processar...' : <><CheckCircle size={18} /> Dar Baixa em Todas</>}
+                  {isSubmitting ? 'Processando...' : <><CheckCircle size={18} /> Dar Baixa em Todas</>}
                 </button>
               </div>
             )}

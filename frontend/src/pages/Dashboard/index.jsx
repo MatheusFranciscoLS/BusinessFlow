@@ -1,3 +1,4 @@
+import { onActivate } from '../../utils/onActivate';
 import React, { useMemo } from 'react';
 import useSWR from 'swr';
 import { useNavigate } from 'react-router-dom';
@@ -203,7 +204,7 @@ export default function Dashboard() {
       </Header>
 
       <GridTop>
-        <StatCard onClick={() => navigate('/app/financeiro')} title="Aceder ao Financeiro">
+        <StatCard role="button" tabIndex={0} onKeyDown={onActivate(() => navigate('/app/financeiro'))} onClick={() => navigate('/app/financeiro')} title="Acessar o Financeiro">
           <div className="header">
             <span className="title">Receita Mensal (MRR)</span>
             <div className="icon-wrap" style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-38a169, #38a169)' }}><TrendingUp size={24} /></div>
@@ -220,7 +221,7 @@ export default function Dashboard() {
           <div className="subtitle" style={{ color: 'var(--fg-38a169, #38a169)' }}><ArrowUpRight size={16} /> Honorários Recebidos</div>
         </StatCard>
 
-        <StatCard onClick={() => navigate('/app/financeiro')} style={{ borderColor: summary.inadimplentes?.length > 0 ? 'var(--bd-fed7d7, #fed7d7)' : undefined }} title="Analisar Inadimplência">
+        <StatCard role="button" tabIndex={0} onKeyDown={onActivate(() => navigate('/app/financeiro'))} onClick={() => navigate('/app/financeiro')} style={{ borderColor: summary.inadimplentes?.length > 0 ? 'var(--bd-fed7d7, #fed7d7)' : undefined }} title="Analisar Inadimplência">
           <div className="header">
             <span className="title">Risco de Inadimplência</span>
             <div className="icon-wrap" style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #e53e3e)' }}><AlertTriangle size={24} /></div>
@@ -229,7 +230,7 @@ export default function Dashboard() {
           <div className="subtitle" style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}><ArrowDownRight size={16} /> Com pendências de faturamento</div>
         </StatCard>
 
-        <StatCard onClick={() => navigate('/app/agenda')} title="Aceder ao Quadro Kanban" style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <StatCard role="button" tabIndex={0} onKeyDown={onActivate(() => navigate('/app/agenda'))} onClick={() => navigate('/app/agenda')} title="Acessar o Quadro Kanban" style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ flex: 1 }}>
             <div className="header" style={{ marginBottom: 16 }}>
               <span className="title">Produtividade da Equipe</span>

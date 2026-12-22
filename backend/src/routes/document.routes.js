@@ -21,7 +21,7 @@ router.use(async (req, res, next) => {
       select: { role: true, email: true },
     });
     if (!loggedUser)
-      return res.status(401).json({ error: "Utilizador não encontrado." });
+      return res.status(401).json({ error: "Usuário não encontrado." });
 
     req.query.role = loggedUser.role;
     req.query.userEmail = loggedUser.email;

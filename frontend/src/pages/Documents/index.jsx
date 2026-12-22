@@ -54,14 +54,14 @@ export default function Documents() {
 
   async function handleUpload(e) {
     if (form.file && form.file.size > 5242880) {
-      return toast.error("O ficheiro é muito pesado! O limite máximo é de 5MB.");
+      return toast.error("O arquivo é muito pesado! O limite máximo é de 5MB.");
     }
 
     e.preventDefault();
-    if (!form.file) return toast.error("Anexe um ficheiro.");
+    if (!form.file) return toast.error("Anexe um arquivo.");
     if (!isClient && !form.clientId) return toast.error("Selecione o cliente dono deste documento.");
 
-    const tId = toast.loading("A criptografar e enviar para o Cofre...");
+    const tId = toast.loading("Criptografando e enviando para o Cofre...");
     try {
       const formData = new FormData();
       formData.append('name', form.name);
@@ -82,7 +82,7 @@ export default function Documents() {
   }
 
   async function handleConfirmRead(id) {
-    const tId = toast.loading("A confirmar leitura...");
+    const tId = toast.loading("Confirmando leitura...");
     try {
       await api.put(`/documents/${id}/read`);
       toast.success("Leitura confirmada com sucesso!", { id: tId });
@@ -94,7 +94,7 @@ export default function Documents() {
 
   async function handleDelete(id) {
     if (!window.confirm("Atenção: Excluir este documento vai removê-lo do portal do cliente. Deseja continuar?")) return;
-    const tId = toast.loading("A excluir...");
+    const tId = toast.loading("Excluindo...");
     try {
       await api.delete(`/documents/${id}`);
       toast.success("Documento excluído.", { id: tId });
@@ -107,7 +107,7 @@ export default function Documents() {
   async function handleSignDocument(id) {
     if (!window.confirm("Ao assinar, será gerado um certificado legal com o seu IP. Deseja continuar?")) return;
 
-    const tId = toast.loading("A gerar hash de segurança...");
+    const tId = toast.loading("Gerando hash de segurança...");
     try {
       await api.put(`/documents/${id}/sign`);
       toast.success("Documento assinado com validade legal!", { id: tId });
@@ -145,7 +145,7 @@ export default function Documents() {
       </FilterContainer>
 
       {!documents ? (
-        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>A abrir o cofre...</p>
+        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Abrindo o cofre...</p>
       ) : filteredDocs.length === 0 ? (
         <div style={{ textAlign: 'center', padding: 80, background: 'var(--bg-ffffff, white)', borderRadius: 12, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
           <Folder size={48} color="#cbd5e0" style={{ marginBottom: 16 }} />
@@ -217,7 +217,7 @@ export default function Documents() {
                     </button>
 
                     {!isClient && (
-                      <button onClick={() => handleDelete(doc.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: 8, borderRadius: 6, color: 'var(--fg-e53e3e, #e53e3e)', cursor: 'pointer', transition: '0.2s' }} title="Eliminar Documento">
+                      <button onClick={() => handleDelete(doc.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: 8, borderRadius: 6, color: 'var(--fg-e53e3e, #e53e3e)', cursor: 'pointer', transition: '0.2s' }} title="Excluir Documento">
                         <Trash2 size={18} />
                       </button>
                     )}
@@ -231,9 +231,9 @@ export default function Documents() {
 
       {/* MODAL DE UPLOAD */}
       {isModalOpen && (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Documento">
           <ModalContent>
-            <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8 }}><UploadCloud color="var(--fg-3182ce, #2563eb)" /> {isClient ? 'Enviar documento ao escritório' : 'Guardar Documento'}</h2>
+            <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8 }}><UploadCloud color="var(--fg-3182ce, #2563eb)" /> {isClient ? 'Enviar documento ao escritório' : 'Salvar Documento'}</h2>
             <form onSubmit={handleUpload}>
 
               {!isClient && (
@@ -266,7 +266,7 @@ export default function Documents() {
                   <input type="file" onChange={e => setForm({ ...form, file: e.target.files[0] })} accept={isClient ? ".pdf,.png,.jpg,.jpeg,.xml,.ofx,.csv,.xlsx,.xls,.docx,.doc,.txt" : "image/*,application/pdf"} style={{ opacity: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', cursor: 'pointer' }} required />
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: 'var(--fg-4a5568, #4a5568)' }}>
                     <UploadCloud size={28} style={{ marginBottom: 8, color: 'var(--fg-3182ce, #2563eb)' }} />
-                    <span style={{ fontSize: 14, fontWeight: 600 }}>{form.file ? form.file.name : "Clique ou arraste o ficheiro para aqui"}</span>
+                    <span style={{ fontSize: 14, fontWeight: 600 }}>{form.file ? form.file.name : "Clique ou arraste o arquivo para aqui"}</span>
                   </div>
                 </div>
               </FormGroup>

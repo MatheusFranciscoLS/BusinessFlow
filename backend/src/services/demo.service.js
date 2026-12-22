@@ -403,7 +403,7 @@ export async function seedDemo(now = new Date()) {
   // ----- auditoria -----
   const actions = [
     ["Ana Souza (demo)", "ADMIN", "CREATE", "CLIENTES", "Cadastrou o novo cliente: Consultoria Norte Digital"],
-    ["Bruno Lima (demo)", "ADMIN", "CREATE", "FINANCEIRO", "Registou o lançamento: Abertura de empresa no valor de R$ 1200"],
+    ["Bruno Lima (demo)", "ADMIN", "CREATE", "FINANCEIRO", "Registrou o lançamento: Abertura de empresa no valor de R$ 1200"],
     ["Ana Souza (demo)", "ADMIN", "UPDATE", "FINANCEIRO", "Alterou os dados ou status da fatura: Honorários - Padaria Pão Quente Ltda"],
     ["Carlos Mendes (demo)", "CLIENT", "UPDATE", "COFRE DIGITAL", "Assinou eletronicamente o documento: Contrato de prestação de serviços"],
     ["Bruno Lima (demo)", "ADMIN", "CREATE", "DOCUMENTOS", "Fez o upload de um novo documento: Guia DAS do mês anterior"],

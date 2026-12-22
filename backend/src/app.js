@@ -81,19 +81,19 @@ app.use("/api", (req, res) => {
 app.use((err, req, res, next) => {
   console.error("🔥 Erro Capturado Globalmente:", err.stack);
 
-  // Tratamento especial se o cliente tentar enviar um ficheiro gigante que o Multer recuse
+  // Tratamento especial se o cliente tentar enviar um arquivo gigante que o Multer recuse
   if (err.name === "MulterError") {
     return res
       .status(400)
       .json({
         error:
-          "Erro no envio do ficheiro. O arquivo excede os limites permitidos.",
+          "Erro no envio do arquivo. O arquivo excede os limites permitidos.",
       });
   }
 
   res.status(500).json({
     error:
-      "Ocorreu um erro interno no servidor. A equipa de suporte foi notificada.",
+      "Ocorreu um erro interno no servidor. A equipe de suporte foi notificada.",
   });
 });
 

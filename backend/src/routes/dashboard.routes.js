@@ -18,7 +18,7 @@ router.use(async (req, res, next) => {
 
     const loggedUser = await prisma.user.findUnique({ where: { id: userId } });
     if (!loggedUser)
-      return res.status(401).json({ error: "Utilizador não encontrado." });
+      return res.status(401).json({ error: "Usuário não encontrado." });
 
     // Gestores passam direto para ver a "Visão Geral"
     if (loggedUser.role !== "CLIENT") return next();

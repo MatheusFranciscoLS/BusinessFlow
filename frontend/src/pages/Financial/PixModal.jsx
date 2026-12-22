@@ -17,7 +17,7 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
         if (uploadedFile.size > 5242880) return toast.error("O comprovante é muito pesado! (Máx: 5MB)");
 
         setIsSubmitting(true);
-        const toastId = toast.loading('A enviar comprovante...');
+        const toastId = toast.loading('Enviando comprovante...');
         try {
             const formData = new FormData();
             formData.append('file', uploadedFile);
@@ -37,7 +37,7 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
     }
 
     return (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Pagamento por Pix">
           <ModalContent style={{ textAlign: 'center', maxWidth: 400 }}>
             <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-22543d, #22543d)', padding: 16, borderRadius: 12, marginBottom: 24, display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
               <PixIcon style={{ fontSize: 24 }} /> Pagamento Rápido via PIX

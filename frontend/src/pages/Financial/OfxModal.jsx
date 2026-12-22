@@ -1,3 +1,4 @@
+import { onActivate } from '../../utils/onActivate';
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link as LinkIcon, UploadCloud, Wand2 } from 'lucide-react';
@@ -16,7 +17,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
         const file = e.target.files[0];
         if (!file) return;
 
-        const tId = toast.loading("A ler e interpretar ficheiro OFX...");
+        const tId = toast.loading("Lendo e interpretando arquivo OFX...");
         try {
             const formData = new FormData();
             formData.append('file', file);
@@ -72,7 +73,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
     async function handleConfirmAutoMatches() {
       if(isSubmitting) return;
       setIsSubmitting(true);
-      const tId = toast.loading(`A processar ${autoMatches.length} conciliações em lote...`);
+      const tId = toast.loading(`Processando ${autoMatches.length} conciliações em lote...`);
       try {
           const results = await Promise.allSettled(autoMatches.map(m =>
               api.post('/reconciliation/confirm', {
@@ -97,7 +98,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
     async function handleConciliate() {
         if (!selectedBankTx || !selectedSystemTx) return toast.error("Selecione uma conta do banco e uma do sistema!");
 
-        const tId = toast.loading("A conciliar valores...");
+        const tId = toast.loading("Conciliando valores...");
         try {
             // Manual: a pessoa escolheu o par, então aceita diferença de valor.
             await api.post('/reconciliation/confirm', {
@@ -131,7 +132,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
     }
 
     return (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Conciliação bancária">
             <ModalContent style={{ maxWidth: 1000, background: 'var(--bg-f8fafc, #f8fafc)', padding: '32px 40px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
                     <div>
@@ -161,7 +162,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                         )}
                      </div>
                      <button onClick={handleConfirmAutoMatches} disabled={isSubmitting} style={{ background: '#38a169', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 700, cursor: 'pointer', transition: '0.2s', boxShadow: '0 4px 10px rgba(56, 161, 105, 0.3)' }}>
-                        {isSubmitting ? 'A aprovar...' : `Aprovar as ${autoMatches.length} em Lote`}
+                        {isSubmitting ? 'Aprovando...' : `Aprovar as ${autoMatches.length} em Lote`}
                      </button>
                   </div>
                 )}
@@ -170,7 +171,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                     <div style={{ border: '2px dashed var(--bd-cbd5e0, #cbd5e0)', padding: '60px 20px', borderRadius: 12, textAlign: 'center', background: 'var(--bg-ffffff, white)', position: 'relative' }}>
                         <input type="file" onChange={handleOfxUpload} accept=".ofx" style={{ opacity: 0, position: 'absolute', top:0, left:0, width:'100%', height:'100%', cursor:'pointer' }} />
                         <UploadCloud size={48} color="var(--fg-3182ce, #2563eb)" style={{ marginBottom: 16 }} />
-                        <h3 style={{ margin: '0 0 8px 0', color: 'var(--fg-2d3748, #2d3748)' }}>Arraste o ficheiro .OFX do banco para aqui</h3>
+                        <h3 style={{ margin: '0 0 8px 0', color: 'var(--fg-2d3748, #2d3748)' }}>Arraste o arquivo .OFX do banco para aqui</h3>
                         <p style={{ margin: 0, color: 'var(--fg-a0aec0, #a0aec0)' }}>Ou clique para procurar no computador.</p>
                     </div>
                 ) : (
@@ -188,7 +189,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                               </div>
                               <div style={{ flex: 1, overflowY: 'auto', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
                                   {bankTransactions.map(bt => (
-                                      <div key={bt.id} onClick={() => setSelectedBankTx(bt)} style={{ padding: 16, borderRadius: 8, border: `2px solid ${selectedBankTx?.id === bt.id ? '#2563eb' : 'var(--bd-e2e8f0, #e2e8f0)'}`, background: selectedBankTx?.id === bt.id ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', cursor: 'pointer', transition: 'all 0.2s' }}>
+                                      <div key={bt.id} onClick={() => setSelectedBankTx(bt)} role="button" tabIndex={0} aria-pressed={selectedBankTx?.id === bt.id} onKeyDown={onActivate(() => setSelectedBankTx(bt))} style={{ padding: 16, borderRadius: 8, border: `2px solid ${selectedBankTx?.id === bt.id ? '#2563eb' : 'var(--bd-e2e8f0, #e2e8f0)'}`, background: selectedBankTx?.id === bt.id ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', cursor: 'pointer', transition: 'all 0.2s' }}>
                                           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                                             <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--fg-2d3748, #2d3748)' }}>{bt.description}</span>
                                             <span style={{ fontWeight: 700, color: bt.type === 'entrada' ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)' }}>{bt.type === 'saida' && '- '}{formatCurrency(bt.amount)}</span>
@@ -206,7 +207,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                               <div style={{ flex: 1, overflowY: 'auto', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
                                   {pendingTransactions.length === 0 ? (<div style={{ textAlign: 'center', padding: 40, color: 'var(--fg-a0aec0, #a0aec0)' }}>Nenhuma conta pendente para conciliar!</div>) : (
                                       pendingTransactions.map(pt => (
-                                          <div key={pt.id} onClick={() => setSelectedSystemTx(pt)} style={{ padding: 16, borderRadius: 8, border: `2px solid ${selectedSystemTx?.id === pt.id ? '#d69e2e' : 'var(--bd-e2e8f0, #e2e8f0)'}`, background: selectedSystemTx?.id === pt.id ? 'var(--bg-fffff0, #fffff0)' : 'var(--bg-ffffff, white)', cursor: 'pointer', transition: 'all 0.2s' }}>
+                                          <div key={pt.id} onClick={() => setSelectedSystemTx(pt)} role="button" tabIndex={0} aria-pressed={selectedSystemTx?.id === pt.id} onKeyDown={onActivate(() => setSelectedSystemTx(pt))} style={{ padding: 16, borderRadius: 8, border: `2px solid ${selectedSystemTx?.id === pt.id ? '#d69e2e' : 'var(--bd-e2e8f0, #e2e8f0)'}`, background: selectedSystemTx?.id === pt.id ? 'var(--bg-fffff0, #fffff0)' : 'var(--bg-ffffff, white)', cursor: 'pointer', transition: 'all 0.2s' }}>
                                               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                                                 <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--fg-2d3748, #2d3748)' }}>{pt.title}</span>
                                                 <span style={{ fontWeight: 700, color: (isIncomeType(pt.type)) ? 'var(--fg-12a454, #12a454)' : 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(pt.amount || pt.price)}</span>

@@ -79,7 +79,7 @@ export default function Helpdesk() {
     e.preventDefault();
     if (!isClient && !form.clientId) return toast.error("Selecione um cliente.");
 
-    const tId = toast.loading("A abrir chamado...");
+    const tId = toast.loading("Abrindo chamado...");
     try {
       const payload = {
         ...form,
@@ -280,7 +280,7 @@ export default function Helpdesk() {
       {/* MODAL Nova Conversa
  */}
       {isModalOpen && (
-        <ModalOverlay>
+        <ModalOverlay role="dialog" aria-modal="true" aria-label="Nova conversa">
           <ModalContent>
             <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-2d3748, #2d3748)' }}>
               <LifeBuoy color="var(--fg-3182ce, #2563eb)" /> Iniciar Atendimento

@@ -214,7 +214,7 @@ const receitaLiquida = receitas - impostos;
       </div>
 
 {!dre ? (
-        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>A calcular métricas...</p>
+        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Calculando métricas...</p>
       ) : (
         <>
           {/* 🔥 DASHBOARD DE INTELIGÊNCIA: Resumo Rápido para o Cérebro */}

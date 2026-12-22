@@ -186,7 +186,7 @@ export default function Layout() {
         )}
         <LoadError key={pathname}>
         <Suspense fallback={
-          <div style={{ padding: 40, color: 'var(--fg-a0aec0, #a0aec0)', display: 'flex', justifyContent: 'center' }}>A carregar módulo...</div>
+          <div style={{ padding: 40, color: 'var(--fg-a0aec0, #a0aec0)', display: 'flex', justifyContent: 'center' }}>Carregando módulo...</div>
         }>
           <Outlet />
         </Suspense>

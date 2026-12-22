@@ -12,7 +12,7 @@ export async function parse(req, res) {
     if (transactions.length === 0) {
       return res
         .status(400)
-        .json({ error: "Nenhuma transação encontrada neste ficheiro." });
+        .json({ error: "Nenhuma transação encontrada neste arquivo." });
     }
 
     return res.json(transactions);
