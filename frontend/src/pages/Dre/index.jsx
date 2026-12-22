@@ -2,8 +2,7 @@ import React, { useState, useMemo } from 'react';
 import useSWR from 'swr';
 import api from '../../services/api';
 import toast from 'react-hot-toast';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { loadPdf } from '../../utils/pdf';
 import { downloadCsv } from '../../utils/csv';
 import { ChevronLeft, ChevronRight, FileText, Filter, ChevronDown, TrendingUp, TrendingDown, DollarSign, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
@@ -111,8 +110,11 @@ const receitaLiquida = receitas - impostos;
     toast.success("Excel (CSV) gerado com sucesso!");
   }
 
-  function exportDRE() {
+  async function exportDRE() {
     if (!dre) return;
+    const pdf = await loadPdf();
+    if (!pdf) return;
+    const { jsPDF, autoTable } = pdf;
     const doc = new jsPDF();
     const brandingName = user?.agencyName || user?.name || "Consultoria Financeira";
     const reportSubject = reportName();
