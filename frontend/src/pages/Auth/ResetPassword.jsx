@@ -51,13 +51,13 @@ export default function ResetPassword() {
 
           <Form onSubmit={handleReset}>
             <InputGroup>
-              <label>Nova Senha</label>
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="******" autoFocus />
+              <label htmlFor="redefinir-nova-senha">Nova Senha</label>
+              <input id="redefinir-nova-senha" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="******" autoFocus />
             </InputGroup>
 
             <InputGroup>
-              <label>Confirmar Senha</label>
-              <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="******" />
+              <label htmlFor="redefinir-confirmar-senha">Confirmar Senha</label>
+              <input id="redefinir-confirmar-senha" type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="******" />
             </InputGroup>
 
             <Button type="submit" disabled={loading}>

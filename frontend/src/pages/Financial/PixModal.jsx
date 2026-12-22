@@ -6,6 +6,7 @@ import api from '../../services/api';
 import PixPayment from '../../components/PixPayment';
 import { ModalOverlay, ModalContent } from './styles';
 import { formatCurrency } from './format';
+import { useEsc } from '../../utils/useEsc';
 
 export default function PixModal({ transaction, isClient, onClose, onSent }) {
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -35,6 +36,8 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
             setIsSubmitting(false);
         }
     }
+
+    useEsc(isSubmitting ? null : onClose);
 
     return (
         <ModalOverlay role="dialog" aria-modal="true" aria-label="Pagamento por Pix">

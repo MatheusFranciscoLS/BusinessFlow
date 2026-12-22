@@ -5,6 +5,7 @@ import { Link as LinkIcon, UploadCloud, Wand2 } from 'lucide-react';
 import api from '../../services/api';
 import { ModalOverlay, ModalContent } from './styles';
 import { formatCurrency, formatDateDisplay, isIncomeType } from './format';
+import { useEsc } from '../../utils/useEsc';
 
 export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
     const [bankTransactions, setBankTransactions] = useState([]);
@@ -130,6 +131,8 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
             toast.success("Lançamento criado a partir do extrato.", { id: tId });
         } catch (error) { toast.error(error.response?.data?.error || "Falha ao lançar.", { id: tId }); }
     }
+
+    useEsc(isSubmitting ? null : onClose);
 
     return (
         <ModalOverlay role="dialog" aria-modal="true" aria-label="Conciliação bancária">

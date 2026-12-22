@@ -42,8 +42,8 @@ export default function ForgotPassword() {
 
           <Form onSubmit={handleRecover}>
             <InputGroup>
-              <label>E-mail cadastrado</label>
-              <input 
+              <label htmlFor="recuperar-e-mail-cadastrado">E-mail cadastrado</label>
+              <input id="recuperar-e-mail-cadastrado" 
   type="email" 
   value={email} 
   onChange={e => setEmail(e.target.value.trim().toLowerCase())} 

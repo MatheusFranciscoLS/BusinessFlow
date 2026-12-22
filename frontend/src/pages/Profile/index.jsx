@@ -14,6 +14,7 @@ import {
 } from './styles';
 import { maskCPFOrCNPJ } from '../../utils/masks';
 import { PageHeader } from '../../components/ui';
+import { useEsc } from '../../utils/useEsc';
 
 const fetcher = url => api.get(url).then(res => res.data);
 
@@ -41,6 +42,7 @@ export default function Profile() {
 
   // -- ESTADOS DE ACESSOS (RBAC / PORTAL DO CLIENTE) --
   const [activeCompanyForAccess, setActiveCompanyForAccess] = useState(null);
+  useEsc(isCompanyModalOpen || activeCompanyForAccess ? () => { setIsCompanyModalOpen(false); setActiveCompanyForAccess(null); } : null);
   const [accessForm, setAccessForm] = useState({ name: '', email: '', password: '' });
   const { data: clientAccesses, mutate: mutateAccesses } = useSWR(
     activeCompanyForAccess ? `/auth/client-account/${activeCompanyForAccess.id}` : null,
@@ -282,8 +284,8 @@ export default function Profile() {
                 White Label (Dados da Agência)
               </h3>
               <FormGroup>
-                <label>Nome do Escritório (Será exibido no DRE e PDF)</label>
-                <input value={agencyName} onChange={e => setAgencyName(e.target.value)} placeholder="Ex: Contabilidade Premium" />
+                <label htmlFor="perfil-nome-do-escritorio">Nome do Escritório (Será exibido no DRE e PDF)</label>
+                <input id="perfil-nome-do-escritorio" value={agencyName} onChange={e => setAgencyName(e.target.value)} placeholder="Ex: Contabilidade Premium" />
               </FormGroup>
             </div>
 
@@ -294,12 +296,12 @@ export default function Profile() {
               </h3>
               <FormRow $gap="20px">
                 <FormGroup>
-                  <label>Nome Completo</label>
-                  <input value={name} onChange={e => setName(e.target.value)} required />
+                  <label htmlFor="perfil-nome-completo">Nome Completo</label>
+                  <input id="perfil-nome-completo" value={name} onChange={e => setName(e.target.value)} required />
                 </FormGroup>
                 <FormGroup>
-                  <label>E-mail de Acesso</label>
-                  <input
+                  <label htmlFor="perfil-e-mail-de">E-mail de Acesso</label>
+                  <input id="perfil-e-mail-de"
                     type="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
@@ -312,12 +314,12 @@ export default function Profile() {
               </FormRow>
               <FormRow $gap="20px" style={{ marginTop: 20, paddingTop: 20, borderTop: '1px dashed var(--bd-e2e8f0, #e2e8f0)' }}>
                 <FormGroup>
-                  <label>Senha Atual (Deixe em branco para manter)</label>
-                  <input type="password" value={oldPassword} onChange={e => setOldPassword(e.target.value)} placeholder="••••••" />
+                  <label htmlFor="perfil-senha-atual">Senha Atual (Deixe em branco para manter)</label>
+                  <input id="perfil-senha-atual" type="password" value={oldPassword} onChange={e => setOldPassword(e.target.value)} placeholder="••••••" />
                 </FormGroup>
                 <FormGroup>
-                  <label>Nova Senha</label>
-                  <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="••••••" />
+                  <label htmlFor="perfil-nova-senha">Nova Senha</label>
+                  <input id="perfil-nova-senha" type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="••••••" />
                 </FormGroup>
               </FormRow>
             </div>
@@ -456,12 +458,12 @@ export default function Profile() {
             <form onSubmit={handleSaveCompany}>
               <FormGrid>
                 <FormGroup>
-                  <label>Razão Social / Nome de Exibição</label>
-                  <input value={companyName} onChange={e => setCompanyName(e.target.value)} required placeholder="Ex: BusinessFlow Consultoria" />
+                  <label htmlFor="perfil-razao-social-nome">Razão Social / Nome de Exibição</label>
+                  <input id="perfil-razao-social-nome" value={companyName} onChange={e => setCompanyName(e.target.value)} required placeholder="Ex: BusinessFlow Consultoria" />
                 </FormGroup>
                 <FormGroup>
-                  <label>CNPJ</label>
-                  <input
+                  <label htmlFor="perfil-cnpj">CNPJ</label>
+                  <input id="perfil-cnpj"
                     value={companyDocument}
                     onChange={e => setCompanyDocument(maskCPFOrCNPJ(e.target.value))}
                     placeholder="00.000.000/0001-00"
@@ -469,8 +471,8 @@ export default function Profile() {
                   />
                 </FormGroup>
                 <FormGroup>
-                  <label>Chave Pix (para receber honorários)</label>
-                  <input
+                  <label htmlFor="perfil-chave-pix">Chave Pix (para receber honorários)</label>
+                  <input id="perfil-chave-pix"
                     value={companyPixKey}
                     onChange={e => setCompanyPixKey(e.target.value)}
                     placeholder="E-mail, CPF/CNPJ, telefone com +55 ou chave aleatória"
@@ -552,17 +554,17 @@ export default function Profile() {
               <form onSubmit={handleGenerateAccess}>
                 <FormGrid>
                   <FormGroup>
-                    <label>Nome do Sócio / Funcionário</label>
-                    <input value={accessForm.name} onChange={e => setAccessForm({ ...accessForm, name: e.target.value })} required placeholder="Ex: João da Silva" />
+                    <label htmlFor="perfil-nome-do-socio">Nome do Sócio / Funcionário</label>
+                    <input id="perfil-nome-do-socio" value={accessForm.name} onChange={e => setAccessForm({ ...accessForm, name: e.target.value })} required placeholder="Ex: João da Silva" />
                   </FormGroup>
                   <FormRow $gap="16px">
                     <FormGroup>
-                      <label>E-mail de Login</label>
-                      <input type="email" value={accessForm.email} onChange={e => setAccessForm({ ...accessForm, email: e.target.value })} required placeholder="cliente@email.com" />
+                      <label htmlFor="perfil-e-mail-de">E-mail de Login</label>
+                      <input id="perfil-e-mail-de" type="email" value={accessForm.email} onChange={e => setAccessForm({ ...accessForm, email: e.target.value })} required placeholder="cliente@email.com" />
                     </FormGroup>
                     <FormGroup>
-                      <label>Definir Senha Inicial</label>
-                      <input type="password" value={accessForm.password} onChange={e => setAccessForm({ ...accessForm, password: e.target.value })} required placeholder="Mínimo 6 caracteres" />
+                      <label htmlFor="perfil-definir-senha-inicial">Definir Senha Inicial</label>
+                      <input id="perfil-definir-senha-inicial" type="password" value={accessForm.password} onChange={e => setAccessForm({ ...accessForm, password: e.target.value })} required placeholder="Mínimo 6 caracteres" />
                     </FormGroup>
                   </FormRow>
                 </FormGrid>

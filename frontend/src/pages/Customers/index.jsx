@@ -18,6 +18,7 @@ import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusChip } from '..
 
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { maskCPFOrCNPJ, maskPhone, maskCurrency, unmaskCurrency } from '../../utils/masks';
+import { useEsc } from '../../utils/useEsc';
 
 const STATUS_CHIP = {
   ATIVO: { tone: 'ok', label: 'Ativo' },
@@ -41,6 +42,7 @@ export default function Clients() {
   const [openId, setOpenId] = useState(null); // no celular, o cartão aberto
   
   const [isSubmitting, setIsSubmitting] = useState(false);
+  useEsc(isModalOpen && !isSubmitting ? () => setIsModalOpen(false) : null);
   
   const [isSearchingCnpj, setIsSearchingCnpj] = useState(false); 
 
@@ -310,16 +312,16 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
             
 <form onSubmit={handleSave}>
               <FormGroup>
-                <label>Razão Social / Nome Completo *</label>
-                <input required value={form.fullName} onChange={e => setForm({...form, fullName: e.target.value})} placeholder="Ex: Clínica Sorriso LTDA" />
+                <label htmlFor="cliente-razao-social-nome">Razão Social / Nome Completo *</label>
+                <input id="cliente-razao-social-nome" required value={form.fullName} onChange={e => setForm({...form, fullName: e.target.value})} placeholder="Ex: Clínica Sorriso LTDA" />
               </FormGroup>
 
               {/* O bloco de CNPJ responsivo */}
               <FormRow $columns="1fr 2fr">
                 <FormGroup>
-                  <label>CNPJ da Empresa *</label>
+                  <label htmlFor="cliente-cnpj-da-empresa">CNPJ da Empresa *</label>
                   <div style={{ display: 'flex', gap: 8 }}>
-                    <input 
+                    <input id="cliente-cnpj-da-empresa" 
                       value={maskCPFOrCNPJ(form.document)} 
                       onChange={e => setForm({...form, document: e.target.value})} 
                       required 
@@ -347,8 +349,8 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
 
               <FormRow>
                 <FormGroup>
-                  <label>Regime Tributário</label>
-                  <select value={form.taxRegime} onChange={e => setForm({...form, taxRegime: e.target.value})}>
+                  <label htmlFor="cliente-regime-tributario">Regime Tributário</label>
+                  <select id="cliente-regime-tributario" value={form.taxRegime} onChange={e => setForm({...form, taxRegime: e.target.value})}>
                     <option value="MEI">MEI</option>
                     <option value="Simples Nacional">Simples Nacional</option>
                     <option value="Lucro Presumido">Lucro Presumido</option>
@@ -360,12 +362,12 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               {/* Honorários e Status empilhados no mobile */}
               <FormRow>
                 <FormGroup>
-                  <label>Honorário Mensal (R$)</label>
-                  <input type="text" value={form.monthlyFee} onChange={e => setForm({...form, monthlyFee: maskCurrency(e.target.value)})} placeholder="Ex: 1.500,00" />
+                  <label htmlFor="cliente-honorario-mensal">Honorário Mensal (R$)</label>
+                  <input id="cliente-honorario-mensal" type="text" value={form.monthlyFee} onChange={e => setForm({...form, monthlyFee: maskCurrency(e.target.value)})} placeholder="Ex: 1.500,00" />
                 </FormGroup>
                 <FormGroup>
-                  <label>Status do Cliente</label>
-                  <select value={form.status} onChange={e => setForm({...form, status: e.target.value})}>
+                  <label htmlFor="cliente-status-do-cliente">Status do Cliente</label>
+                  <select id="cliente-status-do-cliente" value={form.status} onChange={e => setForm({...form, status: e.target.value})}>
                     <option value="ATIVO">Ativo (Em Dia)</option>
                     <option value="INADIMPLENTE">Inadimplente</option>
                     <option value="SUSPENSO">Suspenso / Cancelado</option>
@@ -376,21 +378,21 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               {/* Contatos empilhados no mobile */}
               <FormRow>
                 <FormGroup>
-                  <label>E-mail Principal</label>
-                  <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value.trim().toLowerCase()})} placeholder="contato@empresa.com" />
+                  <label htmlFor="cliente-e-mail-principal">E-mail Principal</label>
+                  <input id="cliente-e-mail-principal" type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value.trim().toLowerCase()})} placeholder="contato@empresa.com" />
                 </FormGroup>
                 <FormGroup>
-                  <label>Telefone / WhatsApp</label>
-                  <input value={form.phone} onChange={e => setForm({...form, phone: maskPhone(e.target.value)})} placeholder="(11) 90000-0000" maxLength={15} />
+                  <label htmlFor="cliente-telefone-whatsapp">Telefone / WhatsApp</label>
+                  <input id="cliente-telefone-whatsapp" value={form.phone} onChange={e => setForm({...form, phone: maskPhone(e.target.value)})} placeholder="(11) 90000-0000" maxLength={15} />
                 </FormGroup>
               </FormRow>
 
               <FormGroup style={{ marginTop: 8, background: 'var(--bg-f7fafc, #f7fafc)', padding: 16, borderRadius: 8, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
                 {/* O conteúdo da data de certificado mantém-se igual! */}
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-dd6b20, #dd6b20)' }}>
+                <label htmlFor="cliente-certificado" style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-dd6b20, #dd6b20)' }}>
                   <CalendarClock size={16} /> Vencimento do Certificado (e-CNPJ)
                 </label>
-                <input 
+                <input id="cliente-certificado" 
                   type="date" 
                   value={form.certificateExpiry} 
                   onChange={e => setForm({...form, certificateExpiry: e.target.value})} 

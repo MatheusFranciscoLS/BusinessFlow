@@ -16,6 +16,7 @@ import {
   FormRow, ChatHeader, ChatInputArea
 } from './styles';
 import { PageHeader, PrimaryButton } from '../../components/ui';
+import { useEsc } from '../../utils/useEsc';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -46,6 +47,7 @@ export default function Helpdesk() {
   }, [tickets, isClient]);
   const [textMessage, setTextMessage] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  useEsc(isModalOpen ? () => setIsModalOpen(false) : null);
   const messagesEndRef = useRef(null);
 
   const [form, setForm] = useState({ subject: '', department: 'Fiscal e Tributário', description: '', priority: 'NORMAL', clientId: '' });
@@ -290,8 +292,8 @@ export default function Helpdesk() {
               
               {!isClient && (
                 <FormGroup>
-                  <label>Cliente Solicitante *</label>
-                  <select value={form.clientId} onChange={e => setForm({...form, clientId: e.target.value})} required>
+                  <label htmlFor="chamado-cliente-solicitante">Cliente Solicitante *</label>
+                  <select id="chamado-cliente-solicitante" value={form.clientId} onChange={e => setForm({...form, clientId: e.target.value})} required>
                     <option value="">Selecione o cliente...</option>
                     {clients?.map(c => <option key={c.id} value={c.id}>{c.fullName}</option>)}
                   </select>
@@ -299,14 +301,14 @@ export default function Helpdesk() {
               )}
 
               <FormGroup>
-                <label>Assunto do Chamado *</label>
-                <input value={form.subject} onChange={e => setForm({...form, subject: e.target.value})} required placeholder="Ex: Dúvida sobre emissão de NF" />
+                <label htmlFor="chamado-assunto-do-chamado">Assunto do Chamado *</label>
+                <input id="chamado-assunto-do-chamado" value={form.subject} onChange={e => setForm({...form, subject: e.target.value})} required placeholder="Ex: Dúvida sobre emissão de NF" />
               </FormGroup>
 
 <FormRow>
                 <FormGroup>
-                  <label>Departamento</label>
-                  <select value={form.department} onChange={e => setForm({...form, department: e.target.value})}>
+                  <label htmlFor="chamado-departamento">Departamento</label>
+                  <select id="chamado-departamento" value={form.department} onChange={e => setForm({...form, department: e.target.value})}>
                     <option value="Fiscal e Tributário">Fiscal e Tributário</option>
                     <option value="Contábil">Contábil</option>
                     <option value="DP e RH">Departamento Pessoal (RH)</option>
@@ -315,8 +317,8 @@ export default function Helpdesk() {
                   </select>
                 </FormGroup>
                 <FormGroup>
-                  <label>Prioridade</label>
-                  <select value={form.priority} onChange={e => setForm({...form, priority: e.target.value})}>
+                  <label htmlFor="chamado-prioridade">Prioridade</label>
+                  <select id="chamado-prioridade" value={form.priority} onChange={e => setForm({...form, priority: e.target.value})}>
                     <option value="NORMAL">Normal</option>
                     <option value="ALTA">Alta (Urgente)</option>
                   </select>
@@ -324,8 +326,8 @@ export default function Helpdesk() {
               </FormRow>
 
               <FormGroup>
-                <label>Descrição do Pedido *</label>
-                <textarea rows="4" required value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Descreva com detalhes o que precisa..." style={{ fontFamily: 'inherit' }} />
+                <label htmlFor="chamado-descricao-do-pedido">Descrição do Pedido *</label>
+                <textarea id="chamado-descricao-do-pedido" rows="4" required value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Descreva com detalhes o que precisa..." style={{ fontFamily: 'inherit' }} />
               </FormGroup>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 32 }}>

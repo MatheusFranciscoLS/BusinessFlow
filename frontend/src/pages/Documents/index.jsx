@@ -16,6 +16,7 @@ import {
   DocsGrid, DocCard, ModalOverlay, ModalContent, FormGroup, ModalActions
 } from './styles';
 import { PageHeader, PrimaryButton } from '../../components/ui';
+import { useEsc } from '../../utils/useEsc';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 const CATEGORIES = ["Societário (Contrato Social)", "Fiscal e Tributário", "Alvarás e Licenças", "Trabalhista / RH", "Outros"];
@@ -40,6 +41,7 @@ export default function Documents() {
   }, [params]);
   const [filterCategory, setFilterCategory] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  useEsc(isModalOpen ? () => setIsModalOpen(false) : null);
   const [form, setForm] = useState({ name: '', category: 'Societário (Contrato Social)', clientId: '', file: null });
 
   const filteredDocs = useMemo(() => {
@@ -238,8 +240,8 @@ export default function Documents() {
 
               {!isClient && (
                 <FormGroup>
-                  <label>Vincular a qual Cliente?</label>
-                  <select value={form.clientId} onChange={e => setForm({ ...form, clientId: e.target.value })} required>
+                  <label htmlFor="documento-vincular-a-qual">Vincular a qual Cliente?</label>
+                  <select id="documento-vincular-a-qual" value={form.clientId} onChange={e => setForm({ ...form, clientId: e.target.value })} required>
                     <option value="">Selecione o dono do documento...</option>
                     {clients?.map(c => <option key={c.id} value={c.id}>{c.fullName}</option>)}
                   </select>
@@ -247,23 +249,23 @@ export default function Documents() {
               )}
 
               <FormGroup>
-                <label>Nome do Ficheiro (Ex: Contrato Social 2026)</label>
-                <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
+                <label htmlFor="documento-nome-do-ficheiro">Nome do Ficheiro (Ex: Contrato Social 2026)</label>
+                <input id="documento-nome-do-ficheiro" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
               </FormGroup>
 
               {!isClient && (
                 <FormGroup>
-                  <label>Pasta / Categoria</label>
-                  <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}>
+                  <label htmlFor="documento-pasta-categoria">Pasta / Categoria</label>
+                  <select id="documento-pasta-categoria" value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}>
                     {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </FormGroup>
               )}
 
               <FormGroup style={{ marginTop: 16 }}>
-                <label>Anexar o PDF ou Imagem</label>
+                <label htmlFor="documento-anexar-o-pdf">Anexar o PDF ou Imagem</label>
                 <div style={{ border: '2px dashed var(--bd-cbd5e0, #cbd5e0)', padding: '24px', borderRadius: '8px', textAlign: 'center', cursor: 'pointer', position: 'relative', background: 'var(--bg-f7fafc, #f7fafc)' }}>
-                  <input type="file" onChange={e => setForm({ ...form, file: e.target.files[0] })} accept={isClient ? ".pdf,.png,.jpg,.jpeg,.xml,.ofx,.csv,.xlsx,.xls,.docx,.doc,.txt" : "image/*,application/pdf"} style={{ opacity: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', cursor: 'pointer' }} required />
+                  <input id="documento-anexar-o-pdf" type="file" onChange={e => setForm({ ...form, file: e.target.files[0] })} accept={isClient ? ".pdf,.png,.jpg,.jpeg,.xml,.ofx,.csv,.xlsx,.xls,.docx,.doc,.txt" : "image/*,application/pdf"} style={{ opacity: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', cursor: 'pointer' }} required />
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: 'var(--fg-4a5568, #4a5568)' }}>
                     <UploadCloud size={28} style={{ marginBottom: 8, color: 'var(--fg-3182ce, #2563eb)' }} />
                     <span style={{ fontSize: 14, fontWeight: 600 }}>{form.file ? form.file.name : "Clique ou arraste o arquivo para aqui"}</span>

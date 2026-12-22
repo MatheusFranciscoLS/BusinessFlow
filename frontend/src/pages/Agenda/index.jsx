@@ -17,6 +17,7 @@ import {
   FormRow
 } from './styles';
 import { PageHeader, PrimaryButton, SecondaryButton } from '../../components/ui';
+import { useEsc } from '../../utils/useEsc';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -67,6 +68,7 @@ export default function Agenda() {
 
   const [activeTab, setActiveTab] = useState('KANBAN');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  useEsc(isModalOpen ? () => setIsModalOpen(false) : null);
   const [form, setForm] = useState({ title: '', description: '', priority: 'NORMAL', dueDate: '', clientId: '' });
   const [isScanning, setIsScanning] = useState(false);
   const [isRecurring, setIsRecurring] = useState(false);
@@ -418,13 +420,13 @@ export default function Agenda() {
             </h2>
             <form onSubmit={handleCreateTask}>
               <FormGroup>
-                <label>Título da Obrigação</label>
-                <input value={form.title} onChange={e => setForm({...form, title: e.target.value})} required placeholder="Ex: Enviar DAS Simples Nacional" />
+                <label htmlFor="agenda-titulo-da-obrigacao">Título da Obrigação</label>
+                <input id="agenda-titulo-da-obrigacao" value={form.title} onChange={e => setForm({...form, title: e.target.value})} required placeholder="Ex: Enviar DAS Simples Nacional" />
               </FormGroup>
 
               <FormGroup>
-                <label>Vincular a Cliente (Opcional)</label>
-                <select value={form.clientId} onChange={e => setForm({...form, clientId: e.target.value})}>
+                <label htmlFor="agenda-vincular-a-cliente">Vincular a Cliente (Opcional)</label>
+                <select id="agenda-vincular-a-cliente" value={form.clientId} onChange={e => setForm({...form, clientId: e.target.value})}>
                   <option value="">Obrigação Interna da Agência...</option>
                   {clients?.map(c => <option key={c.id} value={c.id}>{c.fullName}</option>)}
                 </select>
@@ -432,8 +434,8 @@ export default function Agenda() {
               
               <FormRow>
                 <FormGroup>
-                  <label>Data de Vencimento</label>
-                  <input 
+                  <label htmlFor="agenda-data-de-vencimento">Data de Vencimento</label>
+                  <input id="agenda-data-de-vencimento" 
                     type="date" 
                     min={todayStr} 
                     value={form.dueDate} 
@@ -443,8 +445,8 @@ export default function Agenda() {
                 </FormGroup>
                 
                 <FormGroup>
-                  <label>Prioridade</label>
-                  <select value={form.priority} onChange={e => setForm({...form, priority: e.target.value})}>
+                  <label htmlFor="agenda-prioridade">Prioridade</label>
+                  <select id="agenda-prioridade" value={form.priority} onChange={e => setForm({...form, priority: e.target.value})}>
                     <option value="BAIXA">Baixa</option>
                     <option value="NORMAL">Normal</option>
                     <option value="ALTA">Alta</option>
@@ -468,8 +470,8 @@ export default function Agenda() {
               </div>
 
               <FormGroup>
-                <label>Instruções / Notas</label>
-                <textarea rows="3" value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Observações para a equipe (opcional)..." style={{ fontFamily: 'inherit' }} />
+                <label htmlFor="agenda-instrucoes-notas">Instruções / Notas</label>
+                <textarea id="agenda-instrucoes-notas" rows="3" value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Observações para a equipe (opcional)..." style={{ fontFamily: 'inherit' }} />
               </FormGroup>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 24 }}>
