@@ -31,7 +31,7 @@ export default function Helpdesk() {
     : null;
 
   const { data: clients } = useSWR(!isClient && queryCompany ? `/clients?companyId=${queryCompany}` : null, fetcher);
-  const { data: tickets, mutate } = useSWR(queryParams ? `/tickets${queryParams}` : null, fetcher, { refreshInterval: 5000 });
+  const { data: tickets, mutate } = useSWR(queryParams ? `/tickets${queryParams}` : null, fetcher, { refreshInterval: 15000 });
 
   const [selectedTicketId, setSelectedTicketId] = useState(null);
   const sortedTickets = useMemo(() => {

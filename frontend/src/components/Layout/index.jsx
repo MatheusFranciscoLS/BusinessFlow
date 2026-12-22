@@ -35,13 +35,13 @@ export default function Layout() {
   const badgeQuery = user && activeCompanyId
     ? `/tickets/unread-count?companyId=${activeCompanyId}&role=${user.role}&userEmail=${user.email}`
     : null;
-  const { data: unreadData } = useSWR(badgeQuery, fetcher, { refreshInterval: 15000 });
+  const { data: unreadData } = useSWR(badgeQuery, fetcher, { refreshInterval: 60000 });
   const helpdeskCount = unreadData?.count || 0;
 
   const agendaQuery = user && activeCompanyId
     ? `/tasks/alerts?companyId=${activeCompanyId}&role=${user.role}&userEmail=${user.email}`
     : null;
-  const { data: agendaAlerts } = useSWR(agendaQuery, fetcher, { refreshInterval: 15000 });
+  const { data: agendaAlerts } = useSWR(agendaQuery, fetcher, { refreshInterval: 60000 });
   const agendaCount = agendaAlerts?.total || 0;
 
   return (
