@@ -1,4 +1,5 @@
 import { Router } from "express";
+import prisma from "../config/prisma.js";
 
 // Importação das Rotas Corretas e Limpas
 import authRoutes from "./auth.routes.js";
@@ -25,6 +26,17 @@ const router = Router();
 
 router.get("/", (req, res) => {
   res.json({ message: "API BusinessFlow a funcionar 🚀 (Segurança Máxima)" });
+});
+
+// Usado pela vigia do site (.github/workflows/acordar.yml): só responde 200 se o banco responder.
+router.get("/health", async (req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.json({ ok: true });
+  } catch (error) {
+    console.error("Banco não respondeu:", error.message);
+    res.status(503).json({ ok: false });
+  }
 });
 
 router.use("/auth", authRoutes);
