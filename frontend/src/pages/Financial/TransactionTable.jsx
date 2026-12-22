@@ -90,7 +90,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                                         <User size={14} color="var(--fg-a0aec0, #66748a)" /> {t.client.fullName}
                                     </span>
                                 ) : (
-                                    <span style={{ color: '#cbd5e0', fontStyle: 'italic' }}>Caixa Agência</span>
+                                    <span style={{ color: 'var(--fg-718096, #5a6678)', fontStyle: 'italic' }}>Caixa Agência</span>
                                 )}
                             </td>
                         )}
@@ -137,7 +137,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                                         <ActionButton onClick={() => onPix(t)} color="var(--fg-38a169, #27774b)" title="Pix copia e cola" className="secondary"><PixIcon style={{ fontSize: 18 }} /><span className="label">Pix</span></ActionButton>
                                     )}
                                     {isNotPaid && t.client && (
-                                        <ActionButton onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${t.client.fullName.split(' ')[0]}...`)}`, '_blank')} color="var(--fg-25d366, #25D366)" title="Cobrar WhatsApp" style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }}>
+                                        <ActionButton onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${t.client.fullName.split(' ')[0]}...`)}`, '_blank')} color="var(--fg-25d366, #0f7a3f)" title="Cobrar WhatsApp" style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }}>
                                             <WhatsAppIcon style={{ fontSize: 18 }} /><span className="label">Cobrar</span>
                                         </ActionButton>
                                     )}

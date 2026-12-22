@@ -313,7 +313,7 @@ export default function Dashboard() {
                       <button
                         onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${c.fullName.split(' ')[0]}, tudo bem? Consta no nosso sistema uma pendência em aberto. Podemos ajudar com a 2ª via ou link do PIX para facilitar?`)}`, '_blank')}
                         title="Cobrar via WhatsApp"
-                        style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-25d366, #25D366)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)', padding: '8px', borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: '0.2s', boxShadow: '0 2px 4px rgba(37, 211, 102, 0.2)' }}
+                        style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-25d366, #0f7a3f)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)', padding: '8px', borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: '0.2s', boxShadow: '0 2px 4px rgba(37, 211, 102, 0.2)' }}
                       >
                         <WhatsAppIcon style={{ fontSize: 18 }} />
                       </button>
