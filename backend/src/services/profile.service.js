@@ -13,7 +13,8 @@ export async function getProfile(userId) {
       avatarUrl: true, 
       agencyName: true, 
       role: true, 
-      companyAccessId: true 
+      companyAccessId: true,
+      twoFactor: true,
     },
   });
   if (!user) throw new Error("Utilizador não encontrado.");
@@ -26,7 +27,8 @@ export async function updateProfile(userId, data, avatarPath) {
 
   const updateData = {
     name: data.name || user.name,
-    email: data.email || user.email,
+    // O e-mail é o login e recebe os códigos de acesso: não muda por aqui (a tela já não deixa).
+    email: user.email,
     // Garante que o nome da agência também pode ser atualizado aqui
     agencyName: data.agencyName !== undefined ? data.agencyName : user.agencyName,
   };

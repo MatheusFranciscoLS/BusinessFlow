@@ -5,6 +5,7 @@ import crypto from "crypto";
 import { z } from "zod";
 import { v4 as uuidv4 } from "uuid";
 import { sendPasswordResetEmail } from "./email.service.js";
+import { startChallenge, solveChallenge } from "./twoFactor.service.js";
 import { DEMO_PROFILES, isDemoEmail, isDemoEnabled } from "../utils/demo.js";
 import { ensureDemoCurrent } from "./demo.service.js";
 
@@ -104,7 +105,14 @@ export async function login(data) {
 
   if (!passwordMatch) throw new Error("E-mail ou senha inválidos.");
 
+  if (user.twoFactor) return startChallenge(user);
+
   return startSession(user);
+}
+
+// Segundo passo do login: o código que chegou por e-mail.
+export async function loginWithCode({ challenge, code } = {}) {
+  return startSession(await solveChallenge(challenge, code));
 }
 
 // Abre a sessão: token de acesso, refresh token guardado e os dados do usuário.

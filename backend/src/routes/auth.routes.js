@@ -37,6 +37,8 @@ const byEmail = (req) => String(req.body?.email || "").trim().toLowerCase() || b
 
 router.get("/config", authController.publicConfig);
 router.post("/login", loginLimiter(100, byIp), loginLimiter(10, byEmail), authController.login);
+router.post("/login-code", loginLimiter(100, byIp), authController.loginCode);
+router.post("/two-factor", sensitiveLimiter, authMiddleware, authController.twoFactor);
 // Limite maior: uma apresentação para uma turma sai quase toda do mesmo IP.
 const demoLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

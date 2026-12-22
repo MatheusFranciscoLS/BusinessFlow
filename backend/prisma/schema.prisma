@@ -17,6 +17,11 @@ model User {
   email           String         @unique
   password        String
   avatarUrl       String?
+  // Verificação em duas etapas (código por e-mail no login).
+  twoFactor          Boolean   @default(false)
+  loginCodeHash      String?
+  loginCodeExpiresAt DateTime?
+  loginCodeAttempts  Int       @default(0)
   role            String         @default("ADMIN") 
   
   // Vínculos Oficiais
