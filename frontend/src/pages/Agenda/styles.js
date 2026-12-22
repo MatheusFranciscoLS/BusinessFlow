@@ -8,23 +8,6 @@ export const Container = styled.div`
   animation: ${fadeIn} 0.4s ease;
 `;
 
-export const Header = styled.header`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-  gap: 16px;
-  h1 {
-    font-size: 26px;
-    color: ${(props) => props.theme.colors.text};
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-`;
-
 export const ActionGroup = styled.div`
   display: flex;
   gap: 12px;
@@ -34,28 +17,10 @@ export const ActionGroup = styled.div`
   } /* 🔥 MOBILE: Estica os botões de ação na largura total */
 `;
 
-export const Button = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 14px;
-  border: none;
-  cursor: pointer;
-  transition: 0.2s;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  @media (max-width: 768px) {
-    flex: 1;
-  } /* 🔥 MOBILE: Os botões dividem o ecrã de forma igual */
-`;
-
 export const CardsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
   margin-bottom: 32px;
   @media (max-width: 768px) {
     grid-template-columns: 1fr 1fr;

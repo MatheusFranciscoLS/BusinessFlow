@@ -17,22 +17,6 @@ export const Container = styled.div`
   }
 `;
 
-export const Header = styled.div`
-  margin-bottom: 32px;
-  h1 {
-    font-size: 24px;
-    color: var(--fg-1e293b, #1e293b);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  p {
-    color: ${(props) => props.theme.colors.textSecondary};
-    font-size: 15px;
-  }
-`;
-
 export const LogTable = styled.div`
   background: ${(props) => props.theme.colors.surface};
   border-radius: ${(props) => props.theme.sizes.borderRadius};

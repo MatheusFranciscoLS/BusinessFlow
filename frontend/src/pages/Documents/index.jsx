@@ -5,16 +5,17 @@ import api, { openProtectedFile } from '../../services/api';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../contexts/AuthContext';
 import {
-  FolderLock, UploadCloud, FileText, Download, Trash2,
+  UploadCloud, FileText, Download, Trash2,
   Search, Filter, Folder, Building2, CheckCircle,
   Image as ImageIcon, Clock
 } from 'lucide-react';
 
 import RequestedDocuments from '../../components/RequestedDocuments';
 import {
-  Container, Header, ActionButton, SearchBar, SelectFilter, FilterContainer,
+  Container, SearchBar, SelectFilter, FilterContainer,
   DocsGrid, DocCard, ModalOverlay, ModalContent, FormGroup, ModalActions
 } from './styles';
+import { PageHeader, PrimaryButton } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 const CATEGORIES = ["Societário (Contrato Social)", "Fiscal e Tributário", "Alvarás e Licenças", "Trabalhista / RH", "Outros"];
@@ -119,12 +120,12 @@ export default function Documents() {
 
   return (
     <Container>
-      <Header>
-        <h1><FolderLock color="var(--fg-3182ce, #3182ce)" size={32} /> Cofre Digital (GED)</h1>
-        <ActionButton onClick={() => setIsModalOpen(true)}>
+      <PageHeader>
+        <h1>Cofre Digital (GED)</h1>
+        <PrimaryButton type="button" onClick={() => setIsModalOpen(true)}>
           <UploadCloud size={18} /> {isClient ? 'Enviar ao escritório' : 'Novo Documento'}
-        </ActionButton>
-      </Header>
+        </PrimaryButton>
+      </PageHeader>
 
       {isClient && <RequestedDocuments onUploaded={() => mutate()} />}
 

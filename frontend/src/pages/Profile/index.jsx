@@ -8,11 +8,12 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import TwoFactor from '../../components/TwoFactor';
 import {
-  Container, Header, ProfileCard, AvatarSection, FormGrid, FormGroup, ActionButton,
+  Container, ProfileCard, AvatarSection, FormGrid, FormGroup, ActionButton,
   SectionTitle, CompanyList, CompanyItem, AddButton, ModalOverlay, ModalContent, ModalActions,
   FormRow
 } from './styles';
 import { maskCPFOrCNPJ } from '../../utils/masks';
+import { PageHeader } from '../../components/ui';
 
 const fetcher = url => api.get(url).then(res => res.data);
 
@@ -224,16 +225,12 @@ export default function Profile() {
 
   return (
     <Container>
-      <Header>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <h1 style={{ margin: '0 0 8px 0', fontSize: 26, color: 'var(--fg-1a202c, #1a202c)', fontWeight: 800 }}>
-            Minhas Configurações
-          </h1>
-          <p style={{ margin: 0, color: 'var(--fg-718096, #718096)' }}>
-            Gerencie a identidade visual do seu Escritório, os acessos das empresas e integrações.
-          </p>
+      <PageHeader>
+        <div>
+          <h1>Minhas Configurações</h1>
+          <p>Gerencie a identidade visual do seu Escritório, os acessos das empresas e integrações.</p>
         </div>
-      </Header>
+      </PageHeader>
 
       {/* ========================================== */}
       {/* 1. CONFIGURAÇÕES DO PERFIL (WHITE LABEL)     */}

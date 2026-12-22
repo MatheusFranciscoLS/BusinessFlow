@@ -10,11 +10,12 @@ import {
 } from 'lucide-react';
 
 import {
-  Container, Header, ActionButton, Layout, Sidebar, 
+  Container, Layout, Sidebar, 
   TicketCard, Badge, ChatArea, MessageBubble, 
   ModalOverlay, ModalContent, FormGroup,
   FormRow, ChatHeader, ChatInputArea
 } from './styles';
+import { PageHeader, PrimaryButton } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -134,13 +135,12 @@ export default function Helpdesk() {
 
   return (
     <Container>
-      <Header>
-        <h1><LifeBuoy color="var(--fg-3182ce, #3182ce)" size={32} /> Suporte e Atendimento</h1>
-        <ActionButton onClick={() => setIsModalOpen(true)}>
+      <PageHeader>
+        <h1>Suporte e Atendimento</h1>
+        <PrimaryButton type="button" onClick={() => setIsModalOpen(true)}>
           <Plus size={18} /> Nova Conversa
-
-        </ActionButton>
-      </Header>
+        </PrimaryButton>
+      </PageHeader>
 
       {!tickets ? (
         <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Carregando chamados...</p>
