@@ -15,7 +15,7 @@ import {
   ModalOverlay, ModalContent, FormGroup,
   FormRow, ChatHeader, ChatInputArea
 } from './styles';
-import { PageHeader, PrimaryButton } from '../../components/ui';
+import { PageHeader, PrimaryButton, Waiting } from '../../components/ui';
 import { useEsc } from '../../utils/useEsc';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
@@ -32,7 +32,7 @@ export default function Helpdesk() {
     : null;
 
   const { data: clients } = useSWR(!isClient && queryCompany ? `/clients?companyId=${queryCompany}` : null, fetcher);
-  const { data: tickets, mutate } = useSWR(queryParams ? `/tickets${queryParams}` : null, fetcher, { refreshInterval: 15000 });
+  const { error: ticketsError, data: tickets, mutate } = useSWR(queryParams ? `/tickets${queryParams}` : null, fetcher, { refreshInterval: 15000 });
 
   const [selectedTicketId, setSelectedTicketId] = useState(null);
   const sortedTickets = useMemo(() => {
@@ -147,7 +147,7 @@ export default function Helpdesk() {
       </PageHeader>
 
       {!tickets ? (
-        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Carregando chamados...</p>
+        <Waiting error={ticketsError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Carregando chamados...</p></Waiting>
       ) : (
         <Layout>
           {/* PAINEL ESQUERDO: Lista de Tickets */}

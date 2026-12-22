@@ -16,7 +16,7 @@ import {
   RadarGrid, RadarCard, ModalOverlay, ModalContent, FormGroup,
   FormRow
 } from './styles';
-import { PageHeader, PrimaryButton, SecondaryButton } from '../../components/ui';
+import { PageHeader, PrimaryButton, SecondaryButton, Waiting } from '../../components/ui';
 import { useEsc } from '../../utils/useEsc';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
@@ -55,8 +55,8 @@ export default function Agenda() {
   // O backend extrai a identidade do token!
   const queryParams = queryCompany ? `?companyId=${queryCompany}` : null;
 
-  const { data: tasks, mutate: mutateTasks } = useSWR(queryParams ? `/tasks${queryParams}` : null, fetcher);
-  const { data: allTransactions, mutate: mutateTrans } = useSWR(queryParams ? `/transactions${queryParams}` : null, fetcher);
+  const { error: tasksError, data: tasks, mutate: mutateTasks } = useSWR(queryParams ? `/tasks${queryParams}` : null, fetcher);
+  const { error: transError, data: allTransactions, mutate: mutateTrans } = useSWR(queryParams ? `/transactions${queryParams}` : null, fetcher);
   
   const visibleTasks = useMemo(() => tasks || [], [tasks]);
   
@@ -278,7 +278,7 @@ export default function Agenda() {
       {activeTab === 'KANBAN' && (
         <div style={{ marginBottom: 40 }}>
           {!tasks ? (
-            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando quadro fiscal...</p>
+            <Waiting error={tasksError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando quadro fiscal...</p></Waiting>
           ) : (
             <KanbanBoard>
               {COLUMNS.map(col => (
@@ -348,7 +348,7 @@ export default function Agenda() {
       {activeTab === 'BPO' && (
         <div>
           {!allTransactions ? (
-             <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando radar financeiro...</p>
+             <Waiting error={transError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando radar financeiro...</p></Waiting>
           ) : pendingTransactions.length === 0 ? (
             <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-c6f6d5, #c6f6d5)', padding: 24, borderRadius: 12, color: 'var(--fg-22543d, #22543d)', display: 'flex', alignItems: 'center', gap: 12 }}>
               <CheckCircle size={24} /> <strong>Excelente!</strong> Não existem pendências financeiras para o período.

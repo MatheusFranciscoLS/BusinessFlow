@@ -155,3 +155,14 @@ export const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("pt-BR", { timeZone: "UTC", day: "2-digit", month: "2-digit" });
 
 export const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+// Enquanto carrega mostra o filho; se a busca falhou, avisa em vez de ficar "Carregando" para sempre.
+export function Waiting({ error, children }) {
+  if (!error) return children;
+  return (
+    <div role="alert" style={{ padding: 40, textAlign: 'center', color: 'var(--fg-991b1b, #991b1b)' }}>
+      <p style={{ marginBottom: 12 }}>Não foi possível carregar. O servidor pode estar indisponível.</p>
+      <SecondaryButton type="button" onClick={() => window.location.reload()}>Tentar de novo</SecondaryButton>
+    </div>
+  );
+}

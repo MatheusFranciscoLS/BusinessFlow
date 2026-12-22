@@ -13,7 +13,7 @@ import {
   FormRow
 } from './styles';
 import { maskCPFOrCNPJ } from '../../utils/masks';
-import { PageHeader } from '../../components/ui';
+import { PageHeader, Waiting } from '../../components/ui';
 import { useEsc } from '../../utils/useEsc';
 
 const fetcher = url => api.get(url).then(res => res.data);
@@ -32,7 +32,7 @@ export default function Profile() {
   const [removeAvatar, setRemoveAvatar] = useState(false);
 
   // -- ESTADOS DE EMPRESAS DA AGÊNCIA --
-  const { data: userCompanies, mutate: mutateCompanies } = useSWR('/companies', fetcher);
+  const { error: companiesError, data: userCompanies, mutate: mutateCompanies } = useSWR('/companies', fetcher);
   const [isCompanyModalOpen, setIsCompanyModalOpen] = useState(false);
   const [editingCompanyId, setEditingCompanyId] = useState(null);
   const [companyName, setCompanyName] = useState('');
@@ -44,13 +44,13 @@ export default function Profile() {
   const [activeCompanyForAccess, setActiveCompanyForAccess] = useState(null);
   useEsc(isCompanyModalOpen || activeCompanyForAccess ? () => { setIsCompanyModalOpen(false); setActiveCompanyForAccess(null); } : null);
   const [accessForm, setAccessForm] = useState({ name: '', email: '', password: '' });
-  const { data: clientAccesses, mutate: mutateAccesses } = useSWR(
+  const { error: accessesError, data: clientAccesses, mutate: mutateAccesses } = useSWR(
     activeCompanyForAccess ? `/auth/client-account/${activeCompanyForAccess.id}` : null,
     fetcher
   );
 
   // -- ESTADOS DE CHAVES DE API E INTEGRAÇÕES --
-  const { data: apiKeys, mutate: mutateApiKeys } = useSWR('/apikeys', fetcher);
+  const { error: keysError, data: apiKeys, mutate: mutateApiKeys } = useSWR('/apikeys', fetcher);
   const [newKeyName, setNewKeyName] = useState('');
   const [isGeneratingKey, setIsGeneratingKey] = useState(false);
 
@@ -346,7 +346,7 @@ export default function Profile() {
       <ProfileCard style={{ padding: '32px', border: '1px solid var(--bd-edf2f7, #edf2f7)', borderRadius: 12 }}>
         <CompanyList>
           {!userCompanies ? (
-            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 20, textAlign: 'center' }}>Carregando ecossistema...</p>
+            <Waiting error={companiesError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 20, textAlign: 'center' }}>Carregando ecossistema...</p></Waiting>
           ) : userCompanies.map(comp => (
             <CompanyItem key={comp.id}>
               <div className="info" style={{ marginBottom: 20 }}>
@@ -417,7 +417,7 @@ export default function Profile() {
 
         <div style={{ display: 'grid', gap: '16px' }}>
           {!apiKeys ? (
-            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando chaves...</p>
+            <Waiting error={keysError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando chaves...</p></Waiting>
           ) : apiKeys.length === 0 ? (
             <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Nenhuma chave ativa no momento.</p>
           ) : (
@@ -521,7 +521,7 @@ export default function Profile() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxHeight: 250, overflowY: 'auto' }}>
                 {!clientAccesses ? (
-                  <p style={{ fontSize: 14, color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 20 }}>Carregando base de segurança...</p>
+                  <Waiting error={accessesError}><p style={{ fontSize: 14, color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 20 }}>Carregando base de segurança...</p></Waiting>
                 ) : clientAccesses.length === 0 ? (
                   <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', fontSize: 14, margin: 0, textAlign: 'center', padding: 30, background: 'var(--bg-f7fafc, #f7fafc)', borderRadius: 8, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
                     O Portal do Cliente está vazio. Gere as credenciais abaixo para os sócios desta empresa.
@@ -559,8 +559,8 @@ export default function Profile() {
                   </FormGroup>
                   <FormRow $gap="16px">
                     <FormGroup>
-                      <label htmlFor="perfil-e-mail-de">E-mail de Login</label>
-                      <input id="perfil-e-mail-de" type="email" value={accessForm.email} onChange={e => setAccessForm({ ...accessForm, email: e.target.value })} required placeholder="cliente@email.com" />
+                      <label htmlFor="perfil-e-mail-login">E-mail de Login</label>
+                      <input id="perfil-e-mail-login" type="email" value={accessForm.email} onChange={e => setAccessForm({ ...accessForm, email: e.target.value })} required placeholder="cliente@email.com" />
                     </FormGroup>
                     <FormGroup>
                       <label htmlFor="perfil-definir-senha-inicial">Definir Senha Inicial</label>

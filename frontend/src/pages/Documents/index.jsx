@@ -15,7 +15,7 @@ import {
   Container, SearchBar, SelectFilter, FilterContainer,
   DocsGrid, DocCard, ModalOverlay, ModalContent, FormGroup, ModalActions
 } from './styles';
-import { PageHeader, PrimaryButton } from '../../components/ui';
+import { PageHeader, PrimaryButton, Waiting } from '../../components/ui';
 import { useEsc } from '../../utils/useEsc';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
@@ -32,7 +32,7 @@ export default function Documents() {
     : null;
 
   const { data: clients } = useSWR(!isClient && queryCompany ? `/clients?companyId=${queryCompany}` : null, fetcher);
-  const { data: documents, mutate } = useSWR(queryParams ? `/documents${queryParams}` : null, fetcher);
+  const { error: documentsError, data: documents, mutate } = useSWR(queryParams ? `/documents${queryParams}` : null, fetcher);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [params] = useSearchParams();
@@ -147,7 +147,7 @@ export default function Documents() {
       </FilterContainer>
 
       {!documents ? (
-        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Abrindo o cofre...</p>
+        <Waiting error={documentsError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Abrindo o cofre...</p></Waiting>
       ) : filteredDocs.length === 0 ? (
         <div style={{ textAlign: 'center', padding: 80, background: 'var(--bg-ffffff, white)', borderRadius: 12, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
           <Folder size={48} color="#cbd5e0" style={{ marginBottom: 16 }} />

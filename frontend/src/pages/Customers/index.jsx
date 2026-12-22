@@ -14,7 +14,7 @@ import {
   Grid, Card, ModalOverlay, ModalContent, FormGroup, ModalActions,
   SummaryGrid, SummaryCard, Avatar, FormRow
 } from './styles';
-import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusChip } from '../../components/ui';
+import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusChip, Waiting } from '../../components/ui';
 
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { maskCPFOrCNPJ, maskPhone, maskCurrency, unmaskCurrency } from '../../utils/masks';
@@ -85,7 +85,7 @@ export default function Clients() {
     status: 'ATIVO', email: '', phone: '', certificateExpiry: ''
   });
 
-  const { data: clients, mutate } = useSWR(
+  const { error: clientsError, data: clients, mutate } = useSWR(
     !isClient && selectedCompany ? `/clients?companyId=${selectedCompany.id}` : null, 
     fetcher
   );
@@ -237,7 +237,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
       </Toolbar>
 
       {!clients ? (
-        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Carregando carteira de clientes...</p>
+        <Waiting error={clientsError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Carregando carteira de clientes...</p></Waiting>
       ) : filteredClients.length === 0 ? (
         <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 40, background: 'var(--bg-ffffff, white)', borderRadius: 12 }}>Nenhum cliente encontrado.</p>
       ) : (
