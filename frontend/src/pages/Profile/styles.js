@@ -22,7 +22,20 @@ export const AvatarSection = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 32px;
+  padding: 32px;
+  .avatar-container {
+    width: 120px;
+    height: 120px;
+  }
+  @media (max-width: 768px) {
+    gap: 14px;
+    padding: 16px;
+    .avatar-container {
+      width: 72px;
+      height: 72px;
+    }
+  }
 `;
 
 export const FormGrid = styled.div`

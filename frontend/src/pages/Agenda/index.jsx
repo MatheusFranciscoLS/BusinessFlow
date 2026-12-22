@@ -25,6 +25,23 @@ const COLUMNS = [
   { id: 'CONCLUIDO', title: 'Concluído / Entregue', color: 'var(--fg-38a169, #38a169)', bg: 'var(--bg-f0fff4, #f0fff4)', icon: <CheckCircle size={18} /> }
 ];
 
+// Descrição longa aparece em 3 linhas; o botão abre o resto.
+function Descricao({ text, background }) {
+  const [aberta, setAberta] = useState(false);
+  const longa = text.length > 110;
+  const corte = aberta || !longa ? {} : { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' };
+  return (
+    <div style={{ margin: '0 0 12px 0', padding: 8, borderRadius: 6, background }}>
+      <p style={{ margin: 0, fontSize: 12, color: 'var(--fg-4a5568, #4a5568)', overflowWrap: 'anywhere', ...corte }}>{text}</p>
+      {longa && (
+        <button type="button" aria-expanded={aberta} onClick={() => setAberta(!aberta)} style={{ background: 'none', border: 'none', padding: '6px 0 0', cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--fg-3182ce, #2563eb)' }}>
+          {aberta ? 'Ver menos' : 'Ver mais'}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function Agenda() {
   const { user, selectedCompany } = useAuth();
   const isClient = user?.role === 'CLIENT';
@@ -296,7 +313,7 @@ export default function Agenda() {
                           )}
                           
                           {task.description && (
-                            <p style={{ fontSize: 12, color: 'var(--fg-4a5568, #4a5568)', margin: '0 0 12px 0', background: isOverdue ? 'var(--bg-ffffff, white)' : 'var(--bg-f7fafc, #f7fafc)', padding: 8, borderRadius: 6 }}>{task.description}</p>
+                            <Descricao text={task.description} background={isOverdue ? 'var(--bg-ffffff, white)' : 'var(--bg-f7fafc, #f7fafc)'} />
                           )}
                           
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, fontWeight: 700 }}>

@@ -237,8 +237,8 @@ export default function Profile() {
       {/* ========================================== */}
       <ProfileCard style={{ marginBottom: 40 }}>
         <form onSubmit={handleProfileSubmit}>
-          <AvatarSection style={{ padding: '32px', background: 'linear-gradient(135deg, var(--bg-ebf8ff, #ebf8ff) 0%, var(--bg-f7fafc, #f7fafc) 100%)', borderRadius: 12, marginBottom: 32, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', display: 'flex', flexDirection: 'row', gap: 32, flexWrap: 'wrap', alignItems: 'center' }}>
-            <div className="avatar-container" style={{ width: 120, height: 120, borderRadius: '50%', overflow: 'hidden', border: '4px solid var(--bd-ffffff, white)', boxShadow: '0 10px 15px -3px rgba(49,130,206,0.2)', flexShrink: 0 }}>
+          <AvatarSection style={{ background: 'linear-gradient(135deg, var(--bg-ebf8ff, #ebf8ff) 0%, var(--bg-f7fafc, #f7fafc) 100%)', borderRadius: 12, marginBottom: 32, border: '1px solid var(--bd-e2e8f0, #e2e8f0)', flexDirection: 'row', flexWrap: 'wrap' }}>
+            <div className="avatar-container" style={{ borderRadius: '50%', overflow: 'hidden', border: '4px solid var(--bd-ffffff, white)', boxShadow: '0 10px 15px -3px rgba(49,130,206,0.2)', flexShrink: 0 }}>
               {preview ? (
                 <img src={preview} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
