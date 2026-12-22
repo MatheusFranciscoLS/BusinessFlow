@@ -57,7 +57,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                 const isNotPaid = t.status !== 'PAGO'; 
 
                 return (
-                    <tr key={t.id} data-open={!isNotPaid || openId === t.id} style={{ opacity: isNotPaid ? 0.8 : 1, background: t.status === 'ATRASADO' ? 'var(--bg-fff5f5, #fff5f5)' : selectedIds.includes(t.id) ? 'var(--bg-ebf8ff, #ebf8ff)' : 'transparent', borderLeft: t.status === 'ATRASADO' ? '4px solid #e53e3e' : '4px solid transparent' }}>
+                    <tr key={t.id} data-open={openId === t.id} style={{ opacity: isNotPaid ? 0.8 : 1, background: t.status === 'ATRASADO' ? 'var(--bg-fff5f5, #fff5f5)' : selectedIds.includes(t.id) ? 'var(--bg-ebf8ff, #ebf8ff)' : 'transparent', borderLeft: t.status === 'ATRASADO' ? '4px solid #e53e3e' : '4px solid transparent' }}>
 
                         {!isClient && (
                           <td className="col-checkbox">
@@ -84,7 +84,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                         </td>
 
                         {!isClient && (
-                            <td className="col-client">
+                            <td className={(t.description || t.title || '').includes(t.client?.fullName) ? 'col-client repeated' : 'col-client'}>
                                 {t.client ? (
                                     <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
                                         <User size={14} color="var(--fg-a0aec0, #a0aec0)" /> {t.client.fullName}
@@ -146,8 +146,8 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                                     {t.fileUrl && <ActionButton onClick={() => openAttachment(t.id)} color="var(--fg-805ad5, #805ad5)" title="Anexo" className="secondary"><Paperclip size={18} /><span className="label">Anexo</span></ActionButton>}
                                     {t.receiptUrl && <ActionButton onClick={() => openAttachment(t.id, '?kind=receipt')} color="var(--fg-2b6cb0, #2b6cb0)" title="Comprovante do cliente" className="secondary"><Receipt size={18} /><span className="label">Comprovante</span></ActionButton>}
                                     {t.reconciledAt && <ActionButton onClick={() => onUndoReconcile(t.id)} color="var(--fg-dd6b20, #dd6b20)" title="Desfazer conciliação com o banco" className="secondary"><LinkIcon size={18} /><span className="label">Desfazer</span></ActionButton>}
-                                    <ActionButton onClick={() => onEdit(t)} color="var(--fg-3182ce, #2563eb)" title="Editar" className="secondary"><Edit size={18} /><span className="label">Editar</span></ActionButton>
-                                    {isNotPaid && (
+                                    <ActionButton onClick={() => onEdit(t)} color="var(--fg-3182ce, #2563eb)" title="Editar" className={isNotPaid ? 'secondary' : ''}><Edit size={18} /><span className="label">Editar</span></ActionButton>
+                                    {(isNotPaid || t.fileUrl || t.receiptUrl || t.reconciledAt) && (
                                         <ActionButton type="button" className="more" onClick={() => setOpenId(openId === t.id ? null : t.id)} title="Mais ações" aria-label="Mais ações" aria-expanded={openId === t.id}><MoreHorizontal size={18} /></ActionButton>
                                     )}
                                     {isNotPaid && <ActionButton onClick={() => onDelete(t.id)} color="var(--fg-e53e3e, #e53e3e)" title="Excluir" className="secondary"><Trash2 size={18} /><span className="label">Excluir</span></ActionButton>}
