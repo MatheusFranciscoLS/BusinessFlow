@@ -88,7 +88,27 @@ export const HeaderActions = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  @media (max-width: 640px) { width: 100%; > button { flex: 1 1 140px; justify-content: center; } }
+  .toggle {
+    display: none;
+  }
+  /* No celular: só a ação principal; o resto fica em "Mais opções". */
+  @media (max-width: 640px) {
+    width: 100%;
+    > button {
+      flex: 1 1 140px;
+      justify-content: center;
+    }
+    > .main {
+      order: -1;
+      flex-basis: 100%;
+    }
+    > .toggle {
+      display: inline-flex;
+    }
+    &[data-open='false'] > .extra {
+      display: none;
+    }
+  }
 `;
 export const SummaryContainer = styled.div`
   display: grid;
