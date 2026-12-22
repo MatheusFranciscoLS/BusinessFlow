@@ -1,16 +1,20 @@
-# O servidor gratuito dorme, e dormindo não manda os avisos de cobrança.
-# Uma chamada por dia, às 9h de Brasília, o acorda; ao subir ele envia o que estiver pendente.
-name: Acordar a API
+# Vigia do site. Se a API, o banco ou o painel não responderem, a execução falha e o
+# GitHub manda um e-mail. A chamada também acorda o servidor gratuito, que dormindo não
+# manda os avisos de cobrança (a das 12h UTC, 9h de Brasília, garante o envio do dia).
+name: Vigiar o site
 
 on:
   schedule:
-    - cron: "0 12 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  ping:
+  vigiar:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -sS --fail --retry 3 --retry-all-errors --max-time 120 https://businessflow-api.onrender.com/api/auth/config
+      - name: API e banco de dados
+        run: curl -sS --fail --retry 3 --retry-all-errors --retry-delay 20 --max-time 120 https://businessflow-api.onrender.com/api/health
+      - name: Painel
+        run: curl -sS --fail --retry 3 --retry-all-errors --max-time 60 -o /dev/null https://flowbusiness.vercel.app
