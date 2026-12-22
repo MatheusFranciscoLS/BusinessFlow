@@ -110,17 +110,23 @@ export async function getSummary(companyId, period = "mes", clientId = null) {
     prevWhere.clientId = clientId;
   }
 
-  const currentTransactions = await prisma.transaction.findMany({
-    where: currentWhere,
-  });
+  // As três consultas não dependem uma da outra: vão juntas ao banco.
+  // O cliente do portal não vê a lista de quem está devendo, só o escritório.
+  const [currentTransactions, prevTransactions, inadimplentes] = await Promise.all([
+    prisma.transaction.findMany({ where: currentWhere }),
+    prisma.transaction.findMany({ where: prevWhere }),
+    clientId
+      ? []
+      : prisma.client.findMany({
+          where: { companyId, status: "INADIMPLENTE" },
+          select: { fullName: true, phone: true },
+          take: 4,
+        }),
+  ]);
 
   const entradas = totalOf(currentTransactions, INCOME_TYPES);
   const saidas = totalOf(currentTransactions, OUTCOME_TYPES);
   const saldo = round2(entradas - saidas);
-
-  const prevTransactions = await prisma.transaction.findMany({
-    where: prevWhere,
-  });
 
   const prevEntradas = totalOf(prevTransactions, INCOME_TYPES);
   const prevSaidas = totalOf(prevTransactions, OUTCOME_TYPES);
@@ -133,16 +139,6 @@ export async function getSummary(companyId, period = "mes", clientId = null) {
       : parseFloat((((current - previous) / previous) * 100).toFixed(1));
   const growthEntradas = growth(entradas, prevEntradas);
   const growthSaidas = growth(saidas, prevSaidas);
-
-  let inadimplentes = [];
-  // 🔥 O Cliente não pode ver a lista de clientes com dívidas, só o escritório!
-  if (!clientId) {
-    inadimplentes = await prisma.client.findMany({
-      where: { companyId, status: "INADIMPLENTE" }, // BUG CORRIGIDO (Era "tag")
-      select: { fullName: true, phone: true },
-      take: 4,
-    });
-  }
 
   const incomeByCategory = currentTransactions
     .filter((t) => INCOME_TYPES.includes(t.type))
