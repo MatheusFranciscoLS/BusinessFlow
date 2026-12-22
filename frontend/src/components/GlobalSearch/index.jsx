@@ -80,8 +80,8 @@ export default function GlobalSearch(props) {
   if (!props.companyId) return null;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label="Buscar em tudo" style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', padding: 8, display: 'flex' }}>
-        <Search size={22} />
+      <button type="button" onClick={() => setOpen(true)} aria-label="Buscar em tudo" style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', padding: 6, display: 'flex' }}>
+        <Search size={20} />
       </button>
       {open && <SearchDialog {...props} onClose={() => setOpen(false)} />}
     </>

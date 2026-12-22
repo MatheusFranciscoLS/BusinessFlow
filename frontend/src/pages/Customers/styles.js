@@ -2,29 +2,6 @@ import styled, { keyframes } from "styled-components";
 
 const fadeIn = keyframes`from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); }`;
 
-export const Container = styled.div`
-  width: 100%;
-  padding-bottom: 40px;
-  animation: ${fadeIn} 0.4s ease;
-`;
-
-export const Header = styled.header`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-  gap: 16px;
-  h1 {
-    font-size: 26px;
-    color: ${(props) => props.theme.colors.text};
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-`;
-
 export const Toolbar = styled.div`
   display: flex;
   justify-content: space-between;
@@ -43,7 +20,7 @@ export const SearchBar = styled.div`
   padding: 0 16px;
   flex: 1;
   min-width: 280px;
-  height: 48px;
+  height: 44px;
   transition: all 0.2s;
   &:focus-within {
     border-color: ${(props) => props.theme.colors.primary};
@@ -60,30 +37,6 @@ export const SearchBar = styled.div`
   }
 `;
 
-export const ActionButton = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: ${(props) => props.theme.sizes.borderRadius};
-  font-weight: 600;
-  font-size: 14px;
-  border: none;
-  cursor: pointer;
-  transition: 0.2s;
-  background: ${(props) => props.theme.colors.primary};
-  color: white;
-  box-shadow: 0 4px 6px rgba(49, 130, 206, 0.2);
-  &:hover {
-    background: ${(props) => props.theme.colors.primaryHover};
-    transform: translateY(-2px);
-  }
-  @media (max-width: 768px) {
-    width: 100%;
-  } /* 🔥 MOBILE: Botão de Novo Cliente esticado! */
-`;
-
 export const Grid = styled.div`
   /* 🔥 MOBILE: Diminuído para 280px para nunca vazar nos iPhones menores! */
   display: grid;
@@ -95,17 +48,10 @@ export const Card = styled.div`
   background: ${(props) => props.theme.colors.surface};
   border-radius: 12px;
   border: 1px solid ${(props) => props.theme.colors.border};
-  padding: 24px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: 0.2s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-  &:hover {
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
-    border-color: var(--bd-cbd5e0, #cbd5e0);
-    transform: translateY(-2px);
-  }
 
   .card-header {
     display: flex;
@@ -113,8 +59,8 @@ export const Card = styled.div`
     align-items: flex-start;
   }
   .client-name {
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 17px;
+    font-weight: 700;
     color: ${(props) => props.theme.colors.text};
     margin-bottom: 4px;
   }
@@ -160,26 +106,6 @@ export const Card = styled.div`
       }
     }
   }
-`;
-
-export const Badge = styled.span`
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  background: ${(props) =>
-    props.$status === "ATIVO"
-      ? props.theme.colors.successLight
-      : props.$status === "INADIMPLENTE"
-        ? props.theme.colors.dangerLight
-        : props.theme.colors.background};
-  color: ${(props) =>
-    props.$status === "ATIVO"
-      ? props.theme.colors.success
-      : props.$status === "INADIMPLENTE"
-        ? "var(--fg-ef4444, #ef4444)"
-        : props.theme.colors.textSecondary};
 `;
 
 export const ModalOverlay = styled.div`
@@ -294,53 +220,40 @@ export const ModalActions = styled.div`
 
 export const SummaryGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  margin-bottom: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
 `;
 
 export const SummaryCard = styled.div`
-  background: ${(props) =>
-    props.$danger
-      ? props.theme.colors.dangerLight
-      : props.theme.colors.surface};
+  background: ${(props) => props.theme.colors.surface};
   border: 1px solid
-    ${(props) => (props.$danger ? "var(--bg-fed7d7, #fed7d7)" : props.theme.colors.border)};
-  border-radius: 16px;
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
-  transition: 0.3s ease;
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
-  }
+    ${(props) => (props.$danger ? "var(--bd-fecaca, #fecaca)" : props.theme.colors.border)};
+  border-radius: 12px;
+  padding: 18px 16px;
+  position: relative;
 
   .icon {
-    padding: 16px;
-    border-radius: 12px;
-    background: ${(props) =>
-      props.$danger ? "var(--bg-fed7d7, #fed7d7)" : props.theme.colors.primaryLight};
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
     color: ${(props) =>
-      props.$danger ? props.theme.colors.danger : props.theme.colors.primary};
-  }
-  .info {
-    flex: 1;
+      props.$danger ? props.theme.colors.danger : "var(--fg-64748b, #64748b)"};
   }
   .label {
     font-size: 14px;
-    color: ${(props) => props.theme.colors.textSecondary};
-    font-weight: 700;
-    margin-bottom: 4px;
-    text-transform: uppercase;
+    color: var(--fg-64748b, #64748b);
+    padding-right: 30px;
   }
   .value {
-    font-size: 28px;
-    font-weight: 800;
+    margin-top: 6px;
+    font-size: 24px;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
     color: ${(props) =>
-      props.$danger ? props.theme.colors.danger : props.theme.colors.text};
+      props.$danger ? props.theme.colors.danger : "var(--fg-0f172a, #0f172a)"};
   }
 `;
 
@@ -360,5 +273,4 @@ export const Avatar = styled.div`
   font-size: 20px;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 4px 10px rgba(49, 130, 206, 0.3);
 `;

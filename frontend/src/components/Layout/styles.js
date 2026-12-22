@@ -207,6 +207,7 @@ export const BellRow = styled.div`
   margin-bottom: 48px;
   > div:first-child {
     margin-bottom: 0;
+    font-size: 20px;
   }
   > div:last-child {
     display: flex;

@@ -10,12 +10,19 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import {
-  Container, Header, Toolbar, SearchBar, ActionButton,
-  Grid, Card, Badge, ModalOverlay, ModalContent, FormGroup, ModalActions,
+  Toolbar, SearchBar,
+  Grid, Card, ModalOverlay, ModalContent, FormGroup, ModalActions,
   SummaryGrid, SummaryCard, Avatar, FormRow
 } from './styles';
+import { Page, PageHeader, PrimaryButton, SecondaryButton, StatusChip } from '../../components/ui';
 
 import { maskCPFOrCNPJ, maskPhone, maskCurrency, unmaskCurrency } from '../../utils/masks';
+
+const STATUS_CHIP = {
+  ATIVO: { tone: 'ok', label: 'Ativo' },
+  INADIMPLENTE: { tone: 'atrasado', label: 'Inadimplente' },
+  SUSPENSO: { tone: 'pendente', label: 'Suspenso' },
+};
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -176,20 +183,20 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
   // TELA DE BLOQUEIO PARA CLIENTES
   if (isClient) {
     return (
-      <Container style={{ textAlign: 'center', padding: 60 }}>
+      <Page style={{ textAlign: 'center', padding: 60 }}>
         <ShieldAlert size={48} color="var(--fg-e53e3e, #e53e3e)" style={{ marginBottom: 16 }} />
         <h2>Acesso Negado</h2>
         <p>A gestão de carteira de clientes é restrita ao escritório contábil.</p>
-      </Container>
+      </Page>
     );
   }
 
   return (
-    <Container>
-      <Header>
-        <h1><Users color="var(--fg-3182ce, #3182ce)" size={32} /> Carteira de Clientes</h1>
-        <ActionButton onClick={handleOpenNew}><Plus size={18} /> Novo Cliente</ActionButton>
-      </Header>
+    <Page>
+      <PageHeader>
+        <h1>Carteira de Clientes</h1>
+        <PrimaryButton type="button" onClick={handleOpenNew}><Plus size={18} /> Novo Cliente</PrimaryButton>
+      </PageHeader>
 
 {/* 🔥 DASHBOARD EXECUTIVO DO CRM */}
       <SummaryGrid>
@@ -202,10 +209,10 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
         </SummaryCard>
         
         <SummaryCard>
-          <div className="icon" style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-38a169, #38a169)' }}><TrendingUp size={28} /></div>
+          <div className="icon"><TrendingUp size={28} /></div>
           <div className="info">
             <div className="label">Receita Ativa (MRR)</div>
-            <div className="value" style={{ color: 'var(--fg-22543d, #22543d)' }}>{formatCurrency(crmMetrics.mrr)}</div>
+            <div className="value">{formatCurrency(crmMetrics.mrr)}</div>
           </div>
         </SummaryCard>
 
@@ -247,7 +254,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                     </span>
                   </div>
                 </div>
-                <Badge $status={client.status}>{client.status}</Badge>
+                <StatusChip tone={STATUS_CHIP[client.status]?.tone}>{STATUS_CHIP[client.status]?.label || client.status}</StatusChip>
               </div>
 
               <div className="card-body">
@@ -261,13 +268,13 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                     <Phone size={16} color="var(--fg-718096, #718096)" /> {maskPhone(client.phone) || '-'}
                   </div>
                   {client.phone && (
-                    <button 
+                    <SecondaryButton
+                      type="button"
                       onClick={() => window.open(`https://api.whatsapp.com/send?phone=55${client.phone.replace(/\\D/g, '')}&text=${encodeURIComponent(`Olá, sou do escritório ${selectedCompany?.name || 'de contabilidade'}. Tudo bem?`)}`, '_blank')}
-                      style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-25d366, #25D366)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)', padding: '6px 10px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, transition: '0.2s' }}
                       title="Chamar no WhatsApp"
                     >
                       <MessageCircle size={14} /> WhatsApp
-                    </button>
+                    </SecondaryButton>
                   )}
                 </div>
                 
@@ -279,8 +286,8 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               </div>
 
               <div className="card-footer">
-                <button onClick={() => handleEdit(client)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', border: 'none', padding: '8px 16px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, transition: '0.2s' }}><Edit size={16}/> Editar Cadastro</button>
-                <button onClick={() => handleDelete(client.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #e53e3e)', border: 'none', padding: '8px 16px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, transition: '0.2s' }}><Trash2 size={16}/> Excluir</button>
+                <SecondaryButton type="button" onClick={() => handleEdit(client)}><Edit size={16}/> Editar Cadastro</SecondaryButton>
+                <SecondaryButton type="button" onClick={() => handleDelete(client.id)} style={{ color: 'var(--fg-b91c1c, #b91c1c)' }}><Trash2 size={16}/> Excluir</SecondaryButton>
               </div>
             </Card>
           ))}
@@ -404,6 +411,6 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
           </ModalContent>
         </ModalOverlay>
       )}
-    </Container>
+    </Page>
   );
 }
