@@ -17,7 +17,6 @@ export const MonthNavigator = styled.div`
   border-radius: 8px;
   border: 1px solid var(--bd-e2e8f0, #e2e8f0);
   font-weight: 600;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   button {
     background: none;
     border: none;
@@ -27,7 +26,7 @@ export const MonthNavigator = styled.div`
     color: var(--fg-4a5568, #4a5568);
     transition: 0.2s;
     &:hover {
-      color: var(--fg-3182ce, #3182ce);
+      color: var(--fg-3182ce, #2563eb);
     }
   }
 `;
@@ -36,7 +35,6 @@ export const DREContainer = styled.div`
   background: var(--bg-ffffff, white);
   border-radius: 12px;
   border: 1px solid var(--bd-edf2f7, #edf2f7);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
   overflow: hidden;
 `;
 
@@ -79,9 +77,8 @@ export const SummaryCard = styled.div`
       ? "linear-gradient(135deg, #1a202c 0%, #2d3748 100%)"
       : "var(--bg-ffffff, white)"};
   border: 1px solid var(--bd-edf2f7, #edf2f7);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   color: ${(props) => (props.$highlight ? "white" : "var(--fg-2d3748, #2d3748)")};
 
   header {
@@ -96,7 +93,7 @@ export const SummaryCard = styled.div`
 
   strong {
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 700;
     display: block;
     margin-bottom: 8px;
   }

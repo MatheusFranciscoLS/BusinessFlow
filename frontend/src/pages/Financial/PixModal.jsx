@@ -43,13 +43,13 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
             </div>
             <p style={{ color: 'var(--fg-718096, #718096)', marginBottom: 16, fontSize: 14 }}>Pague <strong>{transaction.title || transaction.description}</strong> copiando o código abaixo e colando no app do seu banco (Pix copia e cola), ou escaneie o QR de outro aparelho.</p>
 
-            <h3 style={{ fontSize: 28, color: 'var(--fg-2d3748, #2d3748)', margin: '0 0 16px', fontWeight: 800 }}>{formatCurrency(transaction.amount || transaction.price)}</h3>
+            <h3 style={{ fontSize: 28, color: 'var(--fg-2d3748, #2d3748)', margin: '0 0 16px', fontWeight: 700 }}>{formatCurrency(transaction.amount || transaction.price)}</h3>
             <div style={{ marginBottom: 24 }}><PixPayment transactionId={transaction.id} /></div>
             {/* 🔥 CAIXA DE UPLOAD DO COMPROVANTE PARA A DONA ANA */}
             {isClient && (
             <div style={{ padding: '16px', background: 'var(--bg-f7fafc, #f7fafc)', borderRadius: '12px', border: '1px dashed var(--bd-cbd5e0, #cbd5e0)', marginBottom: 24, textAlign: 'left' }}>
               <p style={{ margin: '0 0 12px 0', fontSize: 13, color: 'var(--fg-4a5568, #4a5568)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <UploadCloud size={16} color="var(--fg-3182ce, #3182ce)"/> Já pagou? Envie o comprovante:
+                <UploadCloud size={16} color="var(--fg-3182ce, #2563eb)"/> Já pagou? Envie o comprovante:
               </p>
               <input 
                 type="file" 

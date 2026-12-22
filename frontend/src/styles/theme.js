@@ -3,8 +3,8 @@
 export const theme = {
   colors: {
     // Cores da Marca (BusinessFlow)
-    primary: "#3182ce",
-    primaryHover: "#2b6cb0",
+    primary: "#2563eb",
+    primaryHover: "#1d4ed8",
     primaryLight: "var(--bg-ebf8ff, #ebf8ff)",
 
     // Cores de Fundo e Superfície

@@ -96,7 +96,7 @@ export default function Privacy() {
             <CheckCircle size={18} /> Aceito em {new Date(terms.acceptedAt).toLocaleDateString('pt-BR')}.
           </p>
         ) : (
-          <button onClick={handleAccept} style={{ ...button, background: '#3182ce', color: 'white' }}>
+          <button onClick={handleAccept} style={{ ...button, background: '#2563eb', color: 'white' }}>
             <CheckCircle size={18} /> Li e aceito os termos
           </button>
         )}

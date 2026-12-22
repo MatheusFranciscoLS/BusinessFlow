@@ -20,7 +20,6 @@ export const Container = styled.div`
 export const LogTable = styled.div`
   background: ${(props) => props.theme.colors.surface};
   border-radius: ${(props) => props.theme.sizes.borderRadius};
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
   overflow: hidden;
 
   /* 🔥 NO MOBILE, O FUNDO SOME PARA OS CARTÕES RESPIRAREM */
@@ -40,7 +39,6 @@ export const TableHeader = styled.div`
   font-weight: bold;
   color: ${(props) => props.theme.colors.textSecondary};
   font-size: 12px;
-  text-transform: uppercase;
   border-bottom: 1px solid ${(props) => props.theme.colors.border};
 
   @media (max-width: 768px) {
@@ -75,7 +73,6 @@ export const LogRow = styled.div`
     margin-bottom: 16px;
     border-radius: ${(props) => props.theme.sizes.borderRadius};
     border: 1px solid ${(props) => props.theme.colors.border};
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
     padding: 20px;
 
     &:hover {
@@ -86,10 +83,9 @@ export const LogRow = styled.div`
 
 export const Badge = styled.span`
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: 12px;
   font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
   display: inline-block;
   text-align: center;
 

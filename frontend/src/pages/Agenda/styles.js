@@ -35,7 +35,6 @@ export const StatCard = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   .title {
     display: flex;
     align-items: center;
@@ -46,7 +45,7 @@ export const StatCard = styled.div`
   }
   .value {
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 700;
     color: ${(props) => props.$color || props.theme.colors.text};
   }
   @media (max-width: 768px) {
@@ -79,7 +78,7 @@ export const TabButton = styled.button`
   border: none;
   padding: 12px 0;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   color: ${(props) =>
     props.$active ? props.theme.colors.primary : props.theme.colors.textMuted};
   border-bottom: 3px solid
@@ -133,7 +132,7 @@ export const Column = styled.div`
 
 export const ColumnHeader = styled.div`
   padding: 16px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 15px;
   color: ${(props) => props.$color};
   border-bottom: 2px solid color-mix(in srgb, ${(props) => props.$color} 19%, transparent);
@@ -153,7 +152,6 @@ export const Card = styled.div`
   cursor: ${(props) => (props.$isClient ? "default" : "grab")};
   transition: 0.2s;
   border-left: 4px solid ${(props) => props.$priorityColor};
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   &:hover {
     box-shadow: ${(props) =>
       props.$isClient ? "none" : "0 4px 12px rgba(0,0,0,0.08)"};
@@ -182,14 +180,11 @@ export const RadarCard = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   transition: 0.2s;
   border-top: 4px solid
     ${(props) =>
       props.$isIncome ? props.theme.colors.success : props.theme.colors.danger};
   &:hover {
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
-    transform: translateY(-2px);
   }
 `;
 
@@ -211,7 +206,7 @@ export const ModalOverlay = styled.div`
 export const ModalContent = styled.div`
   background: ${(props) => props.theme.colors.surface};
   padding: 32px;
-  border-radius: 16px;
+  border-radius: 12px;
   width: 100%;
   max-width: 500px;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
@@ -241,7 +236,6 @@ export const FormGroup = styled.div`
     font-size: 13px;
     font-weight: 700;
     color: ${(props) => props.theme.colors.textSecondary};
-    text-transform: uppercase;
   }
   input,
   select,

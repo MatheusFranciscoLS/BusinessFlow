@@ -215,7 +215,7 @@ export default function Helpdesk() {
                 {/* Área de rolagem do chat */}
                 <div style={{ flex: 1, padding: '20px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
                   <MessageBubble $isMine={isClient}>
-                    <div style={{ fontSize: 12, fontWeight: 800, marginBottom: 4, color: isClient ? 'var(--fg-025c4c, #025c4c)' : 'var(--fg-1f2937, #1f2937)' }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 4, color: isClient ? 'var(--fg-025c4c, #025c4c)' : 'var(--fg-1f2937, #1f2937)' }}>
                       {isClient ? 'Você' : selectedTicket.client?.fullName}
                     </div>
                     {selectedTicket.description}
@@ -229,7 +229,7 @@ export default function Helpdesk() {
                     const isMine = msg.senderRole === user.role;
                     return (
                       <MessageBubble key={msg.id} $isMine={isMine}>
-                        <div style={{ fontSize: 12, fontWeight: 800, marginBottom: 4, color: isMine ? 'var(--fg-025c4c, #025c4c)' : 'var(--fg-1f2937, #1f2937)' }}>
+                        <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 4, color: isMine ? 'var(--fg-025c4c, #025c4c)' : 'var(--fg-1f2937, #1f2937)' }}>
                           {isMine ? 'Você' : msg.senderName}
                         </div>
                         {msg.message}
@@ -249,7 +249,7 @@ export default function Helpdesk() {
                     <select 
                       value={selectedTicket.status} 
                       onChange={e => handleUpdateStatus(e.target.value)} 
-                      style={{ padding: '12px', borderRadius: 24, border: 'none', fontSize: 13, background: 'var(--bg-ffffff, white)', fontWeight: 700, outline: 'none', boxShadow: '0 1px 2px rgba(0,0,0,0.05)', cursor: 'pointer' }}
+                      style={{ padding: '12px', borderRadius: 12, border: 'none', fontSize: 13, background: 'var(--bg-ffffff, white)', fontWeight: 700, outline: 'none', boxShadow: '0 1px 2px rgba(0,0,0,0.05)', cursor: 'pointer' }}
                     >
                       <option value="ABERTO">🔴 Aberto</option>
                       <option value="EM_ANDAMENTO">🟡 Em Análise</option>
@@ -262,7 +262,7 @@ export default function Helpdesk() {
                       value={textMessage}
                       onChange={e => setTextMessage(e.target.value)}
                       placeholder="Digite uma mensagem..."
-                      style={{ flex: 1, padding: '14px 20px', borderRadius: 24, border: 'none', outline: 'none', fontSize: 15, background: 'var(--bg-ffffff, white)', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
+                      style={{ flex: 1, padding: '14px 20px', borderRadius: 12, border: 'none', outline: 'none', fontSize: 15, background: 'var(--bg-ffffff, white)', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
                     />
                     <button type="submit" disabled={!textMessage.trim() || selectedTicket.status === 'RESOLVIDO'} style={{ background: textMessage.trim() && selectedTicket.status !== 'RESOLVIDO' ? '#00a884' : 'var(--bg-a0aec0, #a0aec0)', color: 'white', border: 'none', width: 48, height: 48, borderRadius: '50%', cursor: selectedTicket.status === 'RESOLVIDO' ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: '0.2s', flexShrink: 0, boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
                       <Send size={20} style={{ marginLeft: textMessage.trim() ? 4 : 0 }} />
@@ -281,7 +281,7 @@ export default function Helpdesk() {
         <ModalOverlay>
           <ModalContent>
             <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-2d3748, #2d3748)' }}>
-              <LifeBuoy color="var(--fg-3182ce, #3182ce)" /> Iniciar Atendimento
+              <LifeBuoy color="var(--fg-3182ce, #2563eb)" /> Iniciar Atendimento
 
             </h2>
             <form onSubmit={handleCreateTicket}>
@@ -328,7 +328,7 @@ export default function Helpdesk() {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 32 }}>
                 <button type="button" onClick={() => setIsModalOpen(false)} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
-                <button type="submit" style={{ background: '#3182ce', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Abrir Chamado</button>
+                <button type="submit" style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Abrir Chamado</button>
               </div>
             </form>
           </ModalContent>

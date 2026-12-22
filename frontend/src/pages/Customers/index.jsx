@@ -298,7 +298,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
         <ModalOverlay>
           <ModalContent>
             <h2 style={{ marginBottom: 24, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
-              {editingId ? <Edit color="var(--fg-3182ce, #3182ce)" /> : <Plus color="var(--fg-3182ce, #3182ce)" />} 
+              {editingId ? <Edit color="var(--fg-3182ce, #2563eb)" /> : <Plus color="var(--fg-3182ce, #2563eb)" />} 
               {editingId ? 'Editar Cadastro' : 'Cadastrar Novo Cliente'}
             </h2>
             
@@ -327,7 +327,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                       disabled={isSearchingCnpj}
                       title="Preencher dados automaticamente"
                       style={{ 
-                        background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', border: '1px solid var(--bd-bee3f8, #bee3f8)', 
+                        background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #2563eb)', border: '1px solid var(--bd-bee3f8, #bee3f8)', 
                         borderRadius: 8, padding: '0 16px', fontWeight: 700, 
                         cursor: isSearchingCnpj ? 'not-allowed' : 'pointer', 
                         display: 'flex', alignItems: 'center', transition: '0.2s' 

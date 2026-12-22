@@ -126,7 +126,7 @@ export const ModalOverlay = styled.div`
 export const ModalContent = styled.div`
   background: ${(props) => props.theme.colors.surface};
   padding: 32px;
-  border-radius: 16px;
+  border-radius: 12px;
   width: 100%;
   max-width: 650px;
   max-height: 90vh;
@@ -164,7 +164,6 @@ export const FormGroup = styled.div`
     font-size: 13px;
     font-weight: 700;
     color: ${(props) => props.theme.colors.textSecondary};
-    text-transform: uppercase;
   }
   input,
   select {
@@ -206,7 +205,6 @@ export const ModalActions = styled.div`
     color: white;
     &:hover {
       background: ${(props) => props.theme.colors.primaryHover};
-      transform: translateY(-2px);
     }
   }
 
@@ -271,6 +269,6 @@ export const Avatar = styled.div`
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
   flex-shrink: 0;
 `;

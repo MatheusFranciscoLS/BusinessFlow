@@ -136,7 +136,7 @@ export default function TransactionModal({ transaction, clients, categories, com
                       <div style={{ background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-edf2f7, #edf2f7)', padding: '16px', borderRadius: '8px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 600, color: 'var(--fg-2d3748, #2d3748)' }}>
                           <input type="checkbox" checked={isRecurring} onChange={(e) => setIsRecurring(e.target.checked)} style={{ width: '18px', height: '18px' }} />
-                          <Repeat size={18} color="var(--fg-3182ce, #3182ce)" /> Lançamento Recorrente (Mensalidade)
+                          <Repeat size={18} color="var(--fg-3182ce, #2563eb)" /> Lançamento Recorrente (Mensalidade)
                         </label>
                         {isRecurring && (
                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '26px' }}>

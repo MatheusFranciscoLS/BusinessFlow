@@ -22,12 +22,11 @@ export const Layout = styled.div`
 export const Sidebar = styled.div`
   width: 380px;
   background: var(--bg-ffffff, white);
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px solid var(--bd-edf2f7, #edf2f7);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 
   @media (max-width: 1024px) {
     width: 100%;
@@ -43,7 +42,7 @@ export const TicketCard = styled.div`
   transition: 0.2s;
   background: ${(props) => (props.$active ? "var(--bg-ebf8ff, #ebf8ff)" : "var(--bg-ffffff, white)")};
   border-left: 4px solid
-    ${(props) => (props.$active ? "#3182ce" : "transparent")};
+    ${(props) => (props.$active ? "#2563eb" : "transparent")};
   &:hover {
     background: var(--bg-f7fafc, #f7fafc);
   }
@@ -51,10 +50,9 @@ export const TicketCard = styled.div`
 
 export const Badge = styled.span`
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   padding: 2px 8px;
   border-radius: 12px;
-  text-transform: uppercase;
   background: ${(props) =>
     props.$status === "ABERTO"
       ? "var(--bg-fed7d7, #fed7d7)"
@@ -74,12 +72,11 @@ export const ChatArea = styled.div`
   background: var(--bg-efeae2, #efeae2)
     var(--img-chat, url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png"));
   background-size: contain;
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px solid var(--bd-edf2f7, #edf2f7);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 
   @media (max-width: 1024px) {
     display: ${(props) => (props.$hasSelectedTicket ? "flex" : "none")};
@@ -135,7 +132,7 @@ export const ModalOverlay = styled.div`
 export const ModalContent = styled.div`
   background: var(--bg-ffffff, white);
   padding: 32px;
-  border-radius: 16px;
+  border-radius: 12px;
   width: 100%;
   max-width: 500px;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
@@ -155,7 +152,6 @@ export const FormGroup = styled.div`
     font-size: 13px;
     font-weight: 700;
     color: var(--fg-4a5568, #4a5568);
-    text-transform: uppercase;
   }
   input,
   select,
@@ -167,7 +163,7 @@ export const FormGroup = styled.div`
     outline: none;
     transition: 0.2s;
     &:focus {
-      border-color: #3182ce;
+      border-color: #2563eb;
     }
   }
 `;

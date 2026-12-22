@@ -159,7 +159,7 @@ export default function Documents() {
             const isImage = doc.fileUrl?.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null || doc.name.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null;
 
             const iconBg = isPdf ? 'var(--bg-fff5f5, #fff5f5)' : isImage ? 'var(--bg-faf5ff, #faf5ff)' : 'var(--bg-ebf8ff, #ebf8ff)';
-            const iconColor = isPdf ? 'var(--fg-e53e3e, #e53e3e)' : isImage ? 'var(--fg-805ad5, #805ad5)' : 'var(--fg-3182ce, #3182ce)';
+            const iconColor = isPdf ? 'var(--fg-e53e3e, #e53e3e)' : isImage ? 'var(--fg-805ad5, #805ad5)' : 'var(--fg-3182ce, #2563eb)';
             const IconComponent = isImage ? ImageIcon : FileText;
 
             return (
@@ -198,11 +198,11 @@ export default function Documents() {
 
                   <div className="footer-actions">
                     {doc.isSigned ? (
-                      <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-2f855a, #2f855a)', padding: '6px 12px', borderRadius: 16, fontWeight: 700, fontSize: 12, border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }} title="Assinado Eletronicamente">
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 4, background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-2f855a, #2f855a)', padding: '6px 12px', borderRadius: 12, fontWeight: 700, fontSize: 12, border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }} title="Assinado Eletronicamente">
                         <CheckCircle size={14} /> Assinado
                       </span>
                     ) : isClient ? (
-                      <button onClick={() => handleSignDocument(doc.id)} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#3182ce', color: 'white', padding: '6px 12px', borderRadius: 6, fontWeight: 700, fontSize: 12, border: 'none', cursor: 'pointer', transition: '0.2s' }}>
+                      <button onClick={() => handleSignDocument(doc.id)} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#2563eb', color: 'white', padding: '6px 12px', borderRadius: 6, fontWeight: 700, fontSize: 12, border: 'none', cursor: 'pointer', transition: '0.2s' }}>
                         ✍️ Assinar
                       </button>
                     ) : null}
@@ -212,7 +212,7 @@ export default function Documents() {
                       </button>
                     )}
 
-                    <button onClick={() => openProtectedFile(`/documents/${doc.id}/file`).catch(() => toast.error('Não foi possível abrir o arquivo.'))} style={{ background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', padding: 8, borderRadius: 6, color: 'var(--fg-3182ce, #3182ce)', display: 'flex', transition: '0.2s', cursor: 'pointer' }} title="Baixar/Visualizar">
+                    <button onClick={() => openProtectedFile(`/documents/${doc.id}/file`).catch(() => toast.error('Não foi possível abrir o arquivo.'))} style={{ background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', padding: 8, borderRadius: 6, color: 'var(--fg-3182ce, #2563eb)', display: 'flex', transition: '0.2s', cursor: 'pointer' }} title="Baixar/Visualizar">
                       <Download size={18} />
                     </button>
 
@@ -233,7 +233,7 @@ export default function Documents() {
       {isModalOpen && (
         <ModalOverlay>
           <ModalContent>
-            <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8 }}><UploadCloud color="var(--fg-3182ce, #3182ce)" /> {isClient ? 'Enviar documento ao escritório' : 'Guardar Documento'}</h2>
+            <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8 }}><UploadCloud color="var(--fg-3182ce, #2563eb)" /> {isClient ? 'Enviar documento ao escritório' : 'Guardar Documento'}</h2>
             <form onSubmit={handleUpload}>
 
               {!isClient && (
@@ -265,7 +265,7 @@ export default function Documents() {
                 <div style={{ border: '2px dashed var(--bd-cbd5e0, #cbd5e0)', padding: '24px', borderRadius: '8px', textAlign: 'center', cursor: 'pointer', position: 'relative', background: 'var(--bg-f7fafc, #f7fafc)' }}>
                   <input type="file" onChange={e => setForm({ ...form, file: e.target.files[0] })} accept={isClient ? ".pdf,.png,.jpg,.jpeg,.xml,.ofx,.csv,.xlsx,.xls,.docx,.doc,.txt" : "image/*,application/pdf"} style={{ opacity: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', cursor: 'pointer' }} required />
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', color: 'var(--fg-4a5568, #4a5568)' }}>
-                    <UploadCloud size={28} style={{ marginBottom: 8, color: 'var(--fg-3182ce, #3182ce)' }} />
+                    <UploadCloud size={28} style={{ marginBottom: 8, color: 'var(--fg-3182ce, #2563eb)' }} />
                     <span style={{ fontSize: 14, fontWeight: 600 }}>{form.file ? form.file.name : "Clique ou arraste o ficheiro para aqui"}</span>
                   </div>
                 </div>

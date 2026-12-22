@@ -10,10 +10,9 @@ export const Container = styled.div`
 
 export const ProfileCard = styled.div`
   background: var(--bg-ffffff, white);
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px solid var(--bd-edf2f7, #edf2f7);
-  padding: 32px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  padding: 20px;
   @media (max-width: 768px) {
     padding: 20px; /* 🔥 MOBILE: Menos espaçamento lateral */
   }
@@ -52,7 +51,6 @@ export const FormGroup = styled.div`
     font-size: 13px;
     font-weight: 700;
     color: var(--fg-4a5568, #4a5568);
-    text-transform: uppercase;
   }
 
   input {
@@ -64,7 +62,7 @@ export const FormGroup = styled.div`
     transition: 0.2s;
     width: 100%;
     &:focus {
-      border-color: #3182ce;
+      border-color: #2563eb;
     }
     &:disabled {
       background: var(--bg-f7fafc, #f7fafc);
@@ -75,7 +73,7 @@ export const FormGroup = styled.div`
 `;
 
 export const ActionButton = styled.button`
-  background: #3182ce;
+  background: #2563eb;
   color: white;
   border: none;
   border-radius: 8px;
@@ -83,9 +81,7 @@ export const ActionButton = styled.button`
   cursor: pointer;
   transition: 0.2s;
   &:hover {
-    background: #2c5282;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(49, 130, 206, 0.2);
+    background: #1d4ed8;
   }
 
   @media (max-width: 768px) {
@@ -94,8 +90,8 @@ export const ActionButton = styled.button`
 `;
 
 export const SectionTitle = styled.h2`
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--fg-1a202c, #1a202c);
   margin-bottom: 24px;
   display: flex;
@@ -116,14 +112,11 @@ export const CompanyItem = styled.div`
   justify-content: space-between;
   padding: 24px;
   background: var(--bg-ffffff, white);
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px solid var(--bd-edf2f7, #edf2f7);
   transition: all 0.2s;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   &:hover {
     border-color: var(--bd-cbd5e0, #cbd5e0);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
-    transform: translateY(-2px);
   }
 `;
 
@@ -137,15 +130,15 @@ export const AddButton = styled.button`
   min-height: 180px;
   background: var(--bg-f8fafc, #f8fafc);
   border: 2px dashed var(--bd-cbd5e0, #cbd5e0);
-  border-radius: 16px;
+  border-radius: 12px;
   color: var(--fg-4a5568, #4a5568);
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s;
   font-size: 16px;
   &:hover {
-    border-color: #3182ce;
-    color: var(--fg-3182ce, #3182ce);
+    border-color: #2563eb;
+    color: var(--fg-3182ce, #2563eb);
     background: var(--bg-ebf8ff, #ebf8ff);
   }
 `;
@@ -168,7 +161,7 @@ export const ModalOverlay = styled.div`
 export const ModalContent = styled.div`
   background: var(--bg-ffffff, white);
   padding: 32px;
-  border-radius: 16px;
+  border-radius: 12px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
@@ -214,10 +207,10 @@ export const ModalActions = styled.div`
     }
   }
   .save {
-    background: #3182ce;
+    background: #2563eb;
     color: white;
     &:hover {
-      background: #2c5282;
+      background: #1d4ed8;
     }
   }
 `;

@@ -99,7 +99,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                         </td>
 
                         <td className="col-category">
-                          <span style={{ background: 'var(--bg-edf2f7, #EDF2F7)', color: 'var(--fg-4a5568, #4A5568)', padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase' }}>
+                          <span style={{ background: 'var(--bg-edf2f7, #EDF2F7)', color: 'var(--fg-4a5568, #4A5568)', padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: '700', }}>
                             {t.category || 'GERAL'}
                           </span>
                         </td>
@@ -108,7 +108,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                             Vence a {formatDateDisplay(t.date)}
                             {(t.installments > 1 || t.title?.includes('(Mês') || t.description?.includes('(Mês')) && (
-                              <span title="Lançamento Recorrente"><Repeat size={14} color="var(--fg-3182ce, #3182ce)" /></span>
+                              <span title="Lançamento Recorrente"><Repeat size={14} color="var(--fg-3182ce, #2563eb)" /></span>
                             )}
                           </div>
                         </td>
@@ -123,7 +123,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                                     </ActionButton>
                                 ) : (
                                     t.fileUrl ? (
-                                      <button onClick={() => openAttachment(t.id)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', border: 'none', padding: '6px', borderRadius: '6px', cursor: 'pointer', color: 'var(--fg-3182ce, #3182ce)', display: 'inline-flex', alignItems: 'center' }}>
+                                      <button onClick={() => openAttachment(t.id)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', border: 'none', padding: '6px', borderRadius: '6px', cursor: 'pointer', color: 'var(--fg-3182ce, #2563eb)', display: 'inline-flex', alignItems: 'center' }}>
                                         <Paperclip size={18} /> Ver Documento
                                       </button>
                                     ) : <span style={{ color: 'var(--fg-a0aec0, #a0aec0)', fontSize: 12 }}>-</span>
@@ -143,7 +143,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                                     {t.fileUrl && <ActionButton onClick={() => openAttachment(t.id)} color="var(--fg-805ad5, #805ad5)" title="Anexo"><Paperclip size={18} /></ActionButton>}
                                     {t.receiptUrl && <ActionButton onClick={() => openAttachment(t.id, '?kind=receipt')} color="var(--fg-2b6cb0, #2b6cb0)" title="Comprovante do cliente"><Receipt size={18} /></ActionButton>}
                                     {t.reconciledAt && <ActionButton onClick={() => onUndoReconcile(t.id)} color="var(--fg-dd6b20, #dd6b20)" title="Desfazer conciliação com o banco"><LinkIcon size={18} /></ActionButton>}
-                                    <ActionButton onClick={() => onEdit(t)} color="var(--fg-3182ce, #3182ce)" title="Editar"><Edit size={18} /></ActionButton>
+                                    <ActionButton onClick={() => onEdit(t)} color="var(--fg-3182ce, #2563eb)" title="Editar"><Edit size={18} /></ActionButton>
                                     {isNotPaid && <ActionButton onClick={() => onDelete(t.id)} color="var(--fg-e53e3e, #e53e3e)" title="Excluir"><Trash2 size={18} /></ActionButton>}
                                 </div>
                             )}
