@@ -7,13 +7,14 @@ import PortalPending from '../../components/PortalPending';
 import {
   TrendingUp, Users, AlertTriangle, CheckCircle,
   LifeBuoy, Calendar, FileText, ArrowUpRight, ArrowDownRight, Activity, ShieldAlert,
-  MessageCircle, ArrowRight
+  ArrowRight
 } from 'lucide-react';
 // 🔥 IMPORTAÇÕES DO RECHARTS ATUALIZADAS (BarChart, XAxis, YAxis, etc)
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid
 } from 'recharts';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import {
   Container, Header, GridTop, StatCard, MainGrid, Panel, ListItem, ActionGrid, ActionShortcut,
   ClientAlertBanner, ClientPromoPanel
@@ -313,7 +314,7 @@ export default function Dashboard() {
                         title="Cobrar via WhatsApp"
                         style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-25d366, #25D366)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)', padding: '8px', borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: '0.2s', boxShadow: '0 2px 4px rgba(37, 211, 102, 0.2)' }}
                       >
-                        <MessageCircle size={18} />
+                        <WhatsAppIcon style={{ fontSize: 18 }} />
                       </button>
                     </div>
                   </ListItem>

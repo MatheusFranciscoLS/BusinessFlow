@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
-import { CheckCircle, CreditCard, Edit, MoreHorizontal, Link as LinkIcon, MessageCircle, Paperclip, QrCode, Receipt, Repeat, Trash2, User } from 'lucide-react';
+import { CheckCircle, CreditCard, Edit, MoreHorizontal, Link as LinkIcon, Paperclip, QrCode, Receipt, Repeat, Trash2, User } from 'lucide-react';
 import { openProtectedFile } from '../../services/api';
 import { TableContainer, Table, ActionButton } from './styles';
 import { formatCurrency, formatDateDisplay, isIncomeType } from './format';
 import StatusBadge from './StatusBadge';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
 function openAttachment(transactionId, kind = '') {
     openProtectedFile(`/transactions/${transactionId}/file${kind}`).catch(() => toast.error('Não foi possível abrir o anexo.'));
@@ -136,7 +137,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                                     )}
                                     {isNotPaid && t.client && (
                                         <ActionButton onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${t.client.fullName.split(' ')[0]}...`)}`, '_blank')} color="var(--fg-25d366, #25D366)" title="Cobrar WhatsApp" style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }}>
-                                            <MessageCircle size={18} /><span className="label">Cobrar</span>
+                                            <WhatsAppIcon style={{ fontSize: 18 }} /><span className="label">Cobrar</span>
                                         </ActionButton>
                                     )}
 

@@ -114,6 +114,17 @@ export const Card = styled.div`
       display: none;
     }
   }
+  .contact.whatsapp {
+    padding: 6px 14px 6px 10px;
+    border-radius: 999px;
+    background: var(--bg-f0fff4, #f0fff4);
+    border: 1px solid var(--bd-9ae6b4, #9ae6b4);
+    transition: box-shadow 0.2s;
+    &:hover {
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+    }
+  }
   .contact {
     display: inline-flex;
     align-items: center;
@@ -143,7 +154,7 @@ export const Card = styled.div`
     &[data-open='true'] .client-name svg {
       transform: rotate(180deg);
     }
-    .contact {
+    .contact:not(.whatsapp) {
       padding: 6px 0;
     }
     .card-footer {
