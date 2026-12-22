@@ -91,16 +91,19 @@ export default function Financial() {
         else { setCurrentMonth(m => m + 1); } 
     }
 
+    // A baixa em lote não pode levar itens marcados em outro mês ou filtro.
+    useEffect(() => { setSelectedIds([]); }, [transactions, searchTerm, filterCategory, clientFilter, statusFilter]);
+
     const filteredTransactions = useMemo(() => {
         if (!transactions) return [];
         let filtered = transactions;
 
         if (!isClient) {
-            if (clientFilter === "") {
+            if (clientFilter === "CLIENTES") {
                 filtered = filtered.filter(t => t.clientId !== null); 
             } else if (clientFilter === "INTERNO") {
                 filtered = filtered.filter(t => t.clientId === null); 
-            } else {
+            } else if (clientFilter) {
                 filtered = filtered.filter(t => t.clientId === clientFilter);
             }
         }
@@ -182,6 +185,7 @@ function toggleSelectAll() {
             mutate();
         } catch { 
             toast.error("Erro no processamento em lote.", { id: tId }); 
+            mutate(); // parte pode ter sido baixada: a tela mostra o que ficou
         } finally { 
             setIsSubmitting(false); 
         }
@@ -244,7 +248,9 @@ function toggleSelectAll() {
 
     if (error) return <div style={{ padding: 40, color: 'red' }}>Erro ao carregar dados financeiros. O servidor pode estar indisponível.</div>;
 
-    const pendingTransactions = transactions ? transactions.filter(t => t.status !== 'PAGO') : [];
+    // O extrato pode ser de outro mês: a conciliação olha todos os pendentes.
+    const { data: allTransactions, mutate: mutateAll } = useSWR(isOfxModalOpen && queryCompany ? `/transactions?companyId=${queryCompany}` : null, fetcher);
+    const pendingTransactions = allTransactions ? allTransactions.filter(t => t.status !== 'PAGO') : [];
 
     if (isClient && clients && !myClientRecord && !transactions) {
         return (
@@ -318,7 +324,8 @@ function toggleSelectAll() {
                         onChange={e => setClientFilter(e.target.value)} 
                         style={filterStyle}
                       >
-                        <option value="">Consolidado de Clientes (BPO)</option>
+                        <option value="">Tudo (escritório e clientes)</option>
+                        <option value="CLIENTES">Consolidado de Clientes (BPO)</option>
                         <option value="INTERNO">Caixa Interno do Escritório</option>
                         {clients?.map(c => <option key={c.id} value={c.id}>{c.fullName}</option>)}
                       </select>
@@ -373,7 +380,7 @@ function toggleSelectAll() {
 
             {pixTransaction && <PixModal transaction={pixTransaction} isClient={isClient} onClose={() => setPixTransaction(null)} onSent={mutate} />}
 
-            {isOfxModalOpen && !isClient && <OfxModal pendingTransactions={pendingTransactions} onClose={() => setIsOfxModalOpen(false)} onChanged={mutate} />}
+            {isOfxModalOpen && !isClient && <OfxModal pendingTransactions={pendingTransactions} onClose={() => setIsOfxModalOpen(false)} onChanged={() => { mutate(); mutateAll(); }} />}
 
             {isModalOpen && !isClient && (
                 <TransactionModal

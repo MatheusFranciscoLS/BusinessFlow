@@ -1,3 +1,4 @@
+import { Navigate } from 'react-router-dom';
 import React, { useState, useMemo } from 'react';
 import useSWR from 'swr';
 import api from '../../services/api';
@@ -44,13 +45,13 @@ const dre = useMemo(() => {
     
     let filteredTransactions = transactions;
     if (!isClient) {
-      if (clientFilter === "") {
+      if (clientFilter === "CLIENTES") {
         // 🔥 Considera apenas a saúde financeira das empresas dos clientes
         filteredTransactions = transactions.filter(t => t.clientId !== null);
       } else if (clientFilter === "INTERNO") {
         // Considera apenas as movimentações da própria agência
         filteredTransactions = transactions.filter(t => t.clientId === null);
-      } else {
+      } else if (clientFilter) {
         filteredTransactions = transactions.filter(t => t.clientId === clientFilter);
       }
     }
@@ -177,6 +178,9 @@ const receitaLiquida = receitas - impostos;
     toast.success("Relatório Executivo exportado com sucesso!");
   }
 
+  // Os lançamentos do portal são só o que o cliente paga ao escritório: não é o DRE da empresa dele.
+  if (isClient) return <Navigate to="/app" replace />;
+
   if (error) return <div style={{ padding: 40, color: 'red' }}>Erro ao carregar dados financeiros.</div>;
 
   return (
@@ -196,7 +200,8 @@ const receitaLiquida = receitas - impostos;
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--bg-f8fafc, #f8fafc)', padding: '12px 20px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', flex: 1, minWidth: 280, maxWidth: 400 }}>
         <Filter size={20} color="var(--fg-718096, #718096)" />
         <select value={clientFilter} onChange={e => setClientFilter(e.target.value)} style={{ border: 'none', outline: 'none', width: '100%', background: 'transparent', color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, fontSize: 15, cursor: 'pointer', appearance: 'none' }}>
-          <option value="">Consolidado de Clientes (BPO)</option>
+          <option value="">Tudo (escritório e clientes)</option>
+          <option value="CLIENTES">Consolidado de Clientes (BPO)</option>
           <option value="INTERNO">Caixa Interno do Escritório</option>
           {clients?.map(c => <option key={c.id} value={c.id}>Cliente: {c.fullName}</option>)}
         </select>

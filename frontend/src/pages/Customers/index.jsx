@@ -109,7 +109,6 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
   }, [clients]);
 
   // 🔥 GERA A DATA DE HOJE PARA BLOQUEAR O PASSADO NO INPUT
-  const todayStr = new Date().toISOString().split('T')[0];
 
   function handleOpenNew() {
     setEditingId(null);
@@ -344,11 +343,6 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                     </button>
                   </div>
                 </FormGroup>
-
-                <FormGroup>
-                  <label>Nome da empresa (Razão Social)</label>
-                  <input value={form.fullName} onChange={e => setForm({...form, fullName: e.target.value})} required placeholder="Ex: TechX Inovações" />
-                </FormGroup>
               </FormRow>
 
               <FormRow>
@@ -398,7 +392,6 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 </label>
                 <input 
                   type="date" 
-                  min={todayStr}
                   value={form.certificateExpiry} 
                   onChange={e => setForm({...form, certificateExpiry: e.target.value})} 
                   style={{ width: '100%', maxWidth: '100%' }} /* Alterado para esticar bem no mobile */

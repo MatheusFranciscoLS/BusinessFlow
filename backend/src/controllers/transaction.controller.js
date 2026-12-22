@@ -200,7 +200,8 @@ export async function update(req, res) {
         date: date ? new Date(date) : undefined,
         status,
         paymentMethod,
-        clientId: clientId || null,
+        // Sem o campo (ex.: "Dar baixa") o cliente fica; vazio desvincula.
+        clientId: clientId === undefined ? undefined : clientId || null,
         fileUrl,
       },
     });

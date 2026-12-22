@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import axios from "axios";
 
 const api = axios.create({
@@ -42,6 +43,15 @@ api.interceptors.response.use(
   (res) => res,
   async (error) => {
     const originalRequest = error.config;
+
+    // Na demonstração nada é salvo: troca o "erro ao salvar" de cada tela por um aviso claro.
+    const reason = error.response?.data?.error;
+    if (error.response?.status === 403 && reason?.startsWith("A demonstração")) {
+      setTimeout(() => {
+        toast.dismiss();
+        toast(reason, { id: "demo", icon: "ℹ️", duration: 5000 });
+      }, 50);
+    }
 
     if (
       error.response?.status === 401 &&

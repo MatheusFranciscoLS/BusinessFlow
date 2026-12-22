@@ -1,3 +1,4 @@
+import { brazilNow } from "../utils/brazilTime.js";
 import prisma from "../config/prisma.js";
 
 // Honorários mensais: gera a cobrança do mês para cada cliente a partir do
@@ -65,7 +66,7 @@ export async function generateMonthlyFees(companyId, month, year, dueDay = DEFAU
 }
 
 // Cobranças de entrada vencidas e não pagas, por cliente.
-export async function overdue(companyId, today = new Date()) {
+export async function overdue(companyId, today = brazilNow()) {
   const startOfToday = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
   const late = await prisma.transaction.findMany({
     where: {
@@ -100,7 +101,7 @@ export async function overdue(companyId, today = new Date()) {
 
 // Cliente com cobrança vencida vira INADIMPLENTE; quando quita tudo, volta a ATIVO.
 // Clientes suspensos não são mexidos.
-export async function syncDelinquency(companyId, today = new Date()) {
+export async function syncDelinquency(companyId, today = brazilNow()) {
   const lateClientIds = (await overdue(companyId, today)).map((o) => o.client.id);
 
   const marked = await prisma.client.updateMany({

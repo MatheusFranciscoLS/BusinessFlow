@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { api, authHeaders, createOffice, createPortalUser, prisma, resetDatabase } from "./helpers.js";
+import { api, authHeaders, createOffice, createPortalUser, createTransaction, prisma, resetDatabase } from "./helpers.js";
 
 beforeEach(resetDatabase);
 
@@ -59,5 +59,20 @@ describe("limite de tentativas", () => {
     } finally {
       process.env.NODE_ENV = before;
     }
+  });
+});
+
+describe("dar baixa", () => {
+  it("mandar só a situação não apaga o cliente do lançamento; vazio desvincula", async () => {
+    const { admin, company, client } = await createOffice("B");
+    const tx = await createTransaction(company.id, { clientId: client.id, status: "PENDENTE" });
+    const put = (body) => api().put(`/api/transactions/${tx.id}`).set(authHeaders(admin, company.id)).send(body);
+    const stored = () => prisma.transaction.findUnique({ where: { id: tx.id } });
+
+    expect((await put({ status: "PAGO" })).status).toBe(200);
+    expect((await stored()).clientId).toBe(client.id);
+
+    expect((await put({ clientId: "" })).status).toBe(200);
+    expect((await stored()).clientId).toBeNull();
   });
 });
