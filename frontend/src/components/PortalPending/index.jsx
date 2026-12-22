@@ -19,8 +19,8 @@ export function pendingItems(data) {
 
 const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value || 0);
 const day = (date) => new Date(date).toLocaleDateString('pt-BR', { timeZone: 'UTC', day: '2-digit', month: '2-digit' });
-const card = { background: 'white', border: '1px solid #e2e8f0', borderRadius: 12, padding: '16px 20px', marginBottom: 24 };
-const title = { margin: '0 0 12px 0', fontSize: 16, color: '#2d3748' };
+const card = { background: 'var(--bg-ffffff, white)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: 12, padding: '16px 20px', marginBottom: 24 };
+const title = { margin: '0 0 12px 0', fontSize: 16, color: 'var(--fg-2d3748, #2d3748)' };
 
 // O que o escritório entregou no mês e qual é o próximo vencimento.
 function MonthSummary({ month, unpaid = [] }) {
@@ -38,8 +38,8 @@ function MonthSummary({ month, unpaid = [] }) {
       <dl style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 32px', margin: 0 }}>
         {facts.map(([label, value]) => (
           <div key={label}>
-            <dt style={{ fontSize: 13, color: '#4a5568' }}>{label}</dt>
-            <dd style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#2d3748' }}>{value}</dd>
+            <dt style={{ fontSize: 13, color: 'var(--fg-4a5568, #4a5568)' }}>{label}</dt>
+            <dd style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--fg-2d3748, #2d3748)' }}>{value}</dd>
           </div>
         ))}
       </dl>
@@ -61,7 +61,7 @@ export default function PortalPending() {
     <div style={card}>
       <h3 style={title}>O que falta resolver</h3>
       {items.length === 0 ? (
-        <p style={{ margin: 0, color: '#38a169', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
+        <p style={{ margin: 0, color: 'var(--fg-38a169, #38a169)', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
           <CheckCircle size={18} /> Tudo em dia por aqui.
         </p>
       ) : (
@@ -70,9 +70,9 @@ export default function PortalPending() {
             <button
               key={label}
               onClick={() => navigate(to)}
-              style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: '#f7fafc', border: '1px solid #e2e8f0', borderRadius: 8, cursor: 'pointer', color: '#2d3748', fontSize: 14 }}
+              style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: 8, cursor: 'pointer', color: 'var(--fg-2d3748, #2d3748)', fontSize: 14 }}
             >
-              <Icon size={18} color="#3182ce" />
+              <Icon size={18} color="var(--fg-3182ce, #3182ce)" />
               <strong>{count}</strong> {label}
             </button>
           ))}

@@ -12,20 +12,20 @@ export const Header = styled.header`
   margin-bottom: 32px;
   h1 {
     font-size: 26px;
-    color: #1a202c;
+    color: var(--fg-1a202c, #1a202c);
     font-weight: 800;
   }
   p {
-    color: #718096;
+    color: var(--fg-718096, #718096);
     font-size: 14px;
     margin-top: 4px;
   }
 `;
 
 export const ProfileCard = styled.div`
-  background: white;
+  background: var(--bg-ffffff, white);
   border-radius: 16px;
-  border: 1px solid #edf2f7;
+  border: 1px solid var(--bd-edf2f7, #edf2f7);
   padding: 32px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
   @media (max-width: 768px) {
@@ -65,14 +65,14 @@ export const FormGroup = styled.div`
   label {
     font-size: 13px;
     font-weight: 700;
-    color: #4a5568;
+    color: var(--fg-4a5568, #4a5568);
     text-transform: uppercase;
   }
 
   input {
     padding: 12px;
     border-radius: 8px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--bd-e2e8f0, #e2e8f0);
     font-size: 14px;
     outline: none;
     transition: 0.2s;
@@ -81,9 +81,9 @@ export const FormGroup = styled.div`
       border-color: #3182ce;
     }
     &:disabled {
-      background: #f7fafc;
+      background: var(--bg-f7fafc, #f7fafc);
       cursor: not-allowed;
-      color: #a0aec0;
+      color: var(--fg-a0aec0, #a0aec0);
     }
   }
 `;
@@ -110,7 +110,7 @@ export const ActionButton = styled.button`
 export const SectionTitle = styled.h2`
   font-size: 22px;
   font-weight: 800;
-  color: #1a202c;
+  color: var(--fg-1a202c, #1a202c);
   margin-bottom: 24px;
   display: flex;
   align-items: center;
@@ -129,13 +129,13 @@ export const CompanyItem = styled.div`
   flex-direction: column;
   justify-content: space-between;
   padding: 24px;
-  background: white;
+  background: var(--bg-ffffff, white);
   border-radius: 16px;
-  border: 1px solid #edf2f7;
+  border: 1px solid var(--bd-edf2f7, #edf2f7);
   transition: all 0.2s;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   &:hover {
-    border-color: #cbd5e0;
+    border-color: var(--bd-cbd5e0, #cbd5e0);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
     transform: translateY(-2px);
   }
@@ -149,18 +149,18 @@ export const AddButton = styled.button`
   gap: 12px;
   width: 100%;
   min-height: 180px;
-  background: #f8fafc;
-  border: 2px dashed #cbd5e0;
+  background: var(--bg-f8fafc, #f8fafc);
+  border: 2px dashed var(--bd-cbd5e0, #cbd5e0);
   border-radius: 16px;
-  color: #4a5568;
+  color: var(--fg-4a5568, #4a5568);
   font-weight: 700;
   cursor: pointer;
   transition: 0.2s;
   font-size: 16px;
   &:hover {
     border-color: #3182ce;
-    color: #3182ce;
-    background: #ebf8ff;
+    color: var(--fg-3182ce, #3182ce);
+    background: var(--bg-ebf8ff, #ebf8ff);
   }
 `;
 
@@ -180,7 +180,7 @@ export const ModalOverlay = styled.div`
 `;
 
 export const ModalContent = styled.div`
-  background: white;
+  background: var(--bg-ffffff, white);
   padding: 32px;
   border-radius: 16px;
   width: 100%;
@@ -191,7 +191,7 @@ export const ModalContent = styled.div`
     width: 8px;
   }
   &::-webkit-scrollbar-thumb {
-    background-color: #cbd5e0;
+    background-color: var(--bg-cbd5e0, #cbd5e0);
     border-radius: 4px;
   }
 
@@ -221,10 +221,10 @@ export const ModalActions = styled.div`
     }
   }
   .cancel {
-    background: #edf2f7;
-    color: #4a5568;
+    background: var(--bg-edf2f7, #edf2f7);
+    color: var(--fg-4a5568, #4a5568);
     &:hover {
-      background: #e2e8f0;
+      background: var(--bg-e2e8f0, #e2e8f0);
     }
   }
   .save {

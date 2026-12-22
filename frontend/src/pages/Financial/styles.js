@@ -169,7 +169,7 @@ export const ButtonGroup = styled.div`
       border: 1px solid ${(props) => props.theme.colors.border};
       &:hover {
         background: ${(props) => props.theme.colors.background};
-        border-color: #cbd5e0;
+        border-color: var(--bd-cbd5e0, #cbd5e0);
         transform: translateY(-2px);
       }
     }
@@ -208,7 +208,7 @@ export const SummaryCard = styled.div`
     span {
       color: ${(props) =>
         props.$highlight
-          ? props.theme.colors.border
+          ? "#e2e8f0"
           : props.theme.colors.textSecondary};
       font-size: 15px;
       font-weight: 600;
@@ -231,7 +231,7 @@ export const TableContainer = styled.div`
     height: 6px;
   }
   &::-webkit-scrollbar-thumb {
-    background: #cbd5e0;
+    background: var(--bg-cbd5e0, #cbd5e0);
     border-radius: 4px;
   }
 
@@ -382,7 +382,7 @@ export const ActionButton = styled.button`
   transition: all 0.2s;
   &:hover {
     background: ${(props) =>
-      props.color ? `${props.color}15` : props.theme.colors.background};
+      props.color ? `color-mix(in srgb, ${props.color} 8%, transparent)` : props.theme.colors.background};
     transform: scale(1.1);
   }
 `;

@@ -115,15 +115,15 @@ export default function Competence() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar cliente"
-                style={{ width: '100%', boxSizing: 'border-box', minHeight: 40, border: '1px solid #cbd5e1', borderRadius: 8, padding: '0 12px', font: 'inherit', fontSize: 14 }}
+                style={{ width: '100%', boxSizing: 'border-box', minHeight: 40, border: '1px solid var(--bd-cbd5e1, #cbd5e1)', borderRadius: 8, padding: '0 12px', font: 'inherit', fontSize: 14 }}
               />
             </label>
           </div>
         </div>
-        {error && <p role="alert" style={{ padding: '0 20px 16px', color: '#991b1b' }}>Não foi possível carregar o mapa. Tente de novo.</p>}
-        {!data && !error && <p style={{ padding: '0 20px 16px', color: '#64748b' }}>Carregando...</p>}
+        {error && <p role="alert" style={{ padding: '0 20px 16px', color: 'var(--fg-991b1b, #991b1b)' }}>Não foi possível carregar o mapa. Tente de novo.</p>}
+        {!data && !error && <p style={{ padding: '0 20px 16px', color: 'var(--fg-64748b, #64748b)' }}>Carregando...</p>}
         {view && view.rows.length === 0 && data.rows.length > 0 && (
-          <p style={{ padding: '4px 20px 20px', margin: 0, color: '#475569' }}>Nenhum cliente com esse filtro. Tudo em dia.</p>
+          <p style={{ padding: '4px 20px 20px', margin: 0, color: 'var(--fg-475569, #475569)' }}>Nenhum cliente com esse filtro. Tudo em dia.</p>
         )}
         {view && (view.rows.length > 0 || data.rows.length === 0) && <CompetenceTable data={view} />}
       </Card>

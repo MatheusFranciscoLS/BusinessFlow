@@ -21,7 +21,7 @@ export const Header = styled.div`
   margin-bottom: 32px;
   h1 {
     font-size: 24px;
-    color: ${(props) => props.theme.colors.sidebar};
+    color: var(--fg-1e293b, #1e293b);
     margin-bottom: 8px;
     display: flex;
     align-items: center;
@@ -52,7 +52,7 @@ export const TableHeader = styled.div`
   grid-template-columns: 180px 150px 120px 1fr;
   gap: 16px;
   padding: 16px 24px;
-  background: #f8fafc;
+  background: var(--bg-f8fafc, #f8fafc);
   font-weight: bold;
   color: ${(props) => props.theme.colors.textSecondary};
   font-size: 12px;
@@ -74,7 +74,7 @@ export const LogRow = styled.div`
   transition: background 0.2s;
 
   &:hover {
-    background: #f8fafc;
+    background: var(--bg-f8fafc, #f8fafc);
   }
   &:last-child {
     border-bottom: none;
@@ -118,10 +118,10 @@ export const Badge = styled.span`
     `background: ${props.theme.colors.warningLight}; color: ${props.theme.colors.warning};`}
   ${(props) =>
     props.$action === "DELETE" &&
-    `background: ${props.theme.colors.dangerLight}; color: ${props.theme.colors.danger};`}
+    `background: ${props.theme.colors.dangerLight}; color: var(--fg-ef4444, ${props.theme.colors.danger});`}
   ${(props) =>
     props.$action === "DOWNLOAD" &&
-    `background: ${props.theme.colors.primaryLight}; color: ${props.theme.colors.primary};`}
+    `background: ${props.theme.colors.primaryLight}; color: var(--fg-3182ce, ${props.theme.colors.primary});`}
 `;
 
 export const TextCol = styled.div`
@@ -129,7 +129,7 @@ export const TextCol = styled.div`
   color: ${(props) => props.theme.colors.text};
 
   strong {
-    color: ${(props) => props.theme.colors.sidebar};
+    color: var(--fg-1e293b, #1e293b);
     display: block;
     margin-bottom: 2px;
   }

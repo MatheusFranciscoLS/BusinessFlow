@@ -22,9 +22,9 @@ import OfxModal from './OfxModal';
 import PixModal from './PixModal';
 
 const shimmer = keyframes`0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; }`;
-const SkeletonRow = styled.div`height: 60px; width: 100%; border-radius: 8px; margin-bottom: 12px; background: #f0f0f0; background-image: linear-gradient(90deg, #f0f0f0 0px, #fafafa 150px, #f0f0f0 300px); background-size: 1000px 100%; animation: ${shimmer} 2s infinite linear;`;
+const SkeletonRow = styled.div`height: 60px; width: 100%; border-radius: 8px; margin-bottom: 12px; background: var(--bg-f0f0f0, #f0f0f0); background-image: linear-gradient(90deg, var(--bg-f0f0f0, #f0f0f0) 0px, var(--bg-fafafa, #fafafa) 150px, var(--bg-f0f0f0, #f0f0f0) 300px); background-size: 1000px 100%; animation: ${shimmer} 2s infinite linear;`;
 
-const filterStyle = { padding: '0 40px 0 16px', borderRadius: '8px', border: '1px solid #e2e8f0', outline: 'none', background: 'white url("data:image/svg+xml;utf8,<svg fill=\'%23a0aec0\' height=\'24\' viewBox=\'0 0 24 24\' width=\'24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/><path d=\'M0 0h24v24H0z\' fill=\'none\'/></svg>") no-repeat right 12px center', WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none', fontWeight: 600, color: '#4a5568', height: 48, cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' };
+const filterStyle = { padding: '0 40px 0 16px', borderRadius: '8px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', outline: 'none', background: 'var(--bg-ffffff, white) url("data:image/svg+xml;utf8,<svg fill=\'%23a0aec0\' height=\'24\' viewBox=\'0 0 24 24\' width=\'24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/><path d=\'M0 0h24v24H0z\' fill=\'none\'/></svg>") no-repeat right 12px center', WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none', fontWeight: 600, color: 'var(--fg-4a5568, #4a5568)', height: 48, cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' };
 const fetcher = (url) => api.get(url).then(res => res.data);
 
 export default function Financial() {
@@ -246,7 +246,7 @@ function toggleSelectAll() {
     if (isClient && clients && !myClientRecord && !transactions) {
         return (
           <Container style={{ textAlign: 'center', padding: 60 }}>
-            <ShieldAlert size={48} color="#e53e3e" style={{ marginBottom: 16 }} />
+            <ShieldAlert size={48} color="var(--fg-e53e3e, #e53e3e)" style={{ marginBottom: 16 }} />
             <h2>Acesso Pendente</h2>
             <p>Os seus dados financeiros estão a ser configurados. Fale com o seu contador.</p>
           </Container>
@@ -257,15 +257,15 @@ function toggleSelectAll() {
         <Container>
             <Header style={{ marginBottom: 32 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
-                    <h1 style={{ margin: 0, fontSize: 26, color: '#1a202c', fontWeight: 800 }}>Financeiro</h1>
+                    <h1 style={{ margin: 0, fontSize: 26, color: 'var(--fg-1a202c, #1a202c)', fontWeight: 800 }}>Financeiro</h1>
 <ButtonGroup>
                         {!isClient && (
-                          <button className="secondary" onClick={() => { setIsOfxModalOpen(true); }} style={{ background: '#ebf8ff', color: '#3182ce', borderColor: '#bee3f8' }}>
+                          <button className="secondary" onClick={() => { setIsOfxModalOpen(true); }} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', borderColor: 'var(--bd-bee3f8, #bee3f8)' }}>
                             <LinkIcon size={18} /> Conciliar Extrato (OFX)
                           </button>
                         )}
                         {!isClient && !showAllTime && (
-                          <button className="secondary" onClick={handleGenerateFees} style={{ background: '#f0fff4', color: '#276749', borderColor: '#c6f6d5' }}>
+                          <button className="secondary" onClick={handleGenerateFees} style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-276749, #276749)', borderColor: 'var(--bd-c6f6d5, #c6f6d5)' }}>
                             <Repeat size={18} /> Gerar honorários do mês
                           </button>
                         )}
@@ -285,7 +285,7 @@ function toggleSelectAll() {
 
 <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', width: '100%', marginBottom: 16 }}>
                     <SearchContainer style={{ flex: '1 1 250px', maxWidth: 'none', margin: 0 }}>
-                      <Search size={20} color="#a0aec0" />
+                      <Search size={20} color="var(--fg-a0aec0, #a0aec0)" />
                       <input placeholder="Procurar por descrição ou cliente..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} disabled={!transactions} />
                     </SearchContainer>
                     
@@ -319,22 +319,22 @@ function toggleSelectAll() {
                           <span>{MONTHS_BR[currentMonth - 1]} de {currentYear}</span>
                           <button onClick={handleNextMonth}><ChevronRight size={20} /></button>
                         </MonthNavigator>
-                        <button onClick={() => setShowAllTime(!showAllTime)} style={{ height: 48, padding: '0 16px', borderRadius: 8, border: '1px solid', background: showAllTime ? '#ebf8ff' : 'white', color: showAllTime ? '#3182ce' : '#718096', borderColor: showAllTime ? '#3182ce' : '#e2e8f0', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
+                        <button onClick={() => setShowAllTime(!showAllTime)} style={{ height: 48, padding: '0 16px', borderRadius: 8, border: '1px solid', background: showAllTime ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', color: showAllTime ? 'var(--fg-3182ce, #3182ce)' : 'var(--fg-718096, #718096)', borderColor: showAllTime ? '#3182ce' : 'var(--bd-e2e8f0, #e2e8f0)', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
                           {showAllTime ? 'Filtrar por Mês' : 'Todo o Histórico'}
                         </button>
                     </div>
                 </div>
 
-<FilterPillsContainer style={{ marginTop: 16, borderTop: '1px solid #edf2f7', paddingTop: 16, marginBottom: 16 }}>
+<FilterPillsContainer style={{ marginTop: 16, borderTop: '1px solid var(--bd-edf2f7, #edf2f7)', paddingTop: 16, marginBottom: 16 }}>
                   {/* 🔥 BOTÕES DE AUDITORIA: Encontrar quem não pagou (Agora com espaço de sobra!) */}
                   <div style={{ display: 'flex', gap: 12 }}>
                     <FilterPill $active={statusFilter === 'Todos'} onClick={() => setStatusFilter('Todos')} style={{ padding: '10px 20px' }}>
                       Todas as Situações
                     </FilterPill>
-                    <FilterPill $active={statusFilter === 'Pendentes'} onClick={() => setStatusFilter('Pendentes')} style={{ padding: '10px 20px', color: statusFilter === 'Pendentes' ? 'white' : '#d69e2e', background: statusFilter === 'Pendentes' ? '#d69e2e' : '#fffff0', border: '1px solid #fbd38d' }}>
+                    <FilterPill $active={statusFilter === 'Pendentes'} onClick={() => setStatusFilter('Pendentes')} style={{ padding: '10px 20px', color: statusFilter === 'Pendentes' ? 'white' : 'var(--fg-d69e2e, #d69e2e)', background: statusFilter === 'Pendentes' ? '#d69e2e' : 'var(--bg-fffff0, #fffff0)', border: '1px solid var(--bd-fbd38d, #fbd38d)' }}>
                       Apenas Pendentes
                     </FilterPill>
-                    <FilterPill $active={statusFilter === 'Pagos'} onClick={() => setStatusFilter('Pagos')} style={{ padding: '10px 20px', color: statusFilter === 'Pagos' ? 'white' : '#38a169', background: statusFilter === 'Pagos' ? '#38a169' : '#f0fff4', border: '1px solid #9ae6b4' }}>
+                    <FilterPill $active={statusFilter === 'Pagos'} onClick={() => setStatusFilter('Pagos')} style={{ padding: '10px 20px', color: statusFilter === 'Pagos' ? 'white' : 'var(--fg-38a169, #38a169)', background: statusFilter === 'Pagos' ? '#38a169' : 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }}>
                       Apenas Pagos
                     </FilterPill>
                   </div>
@@ -347,7 +347,7 @@ function toggleSelectAll() {
                 <>
                     <Summary filteredSummary={filteredSummary} isClient={isClient} hasRows={filteredTransactions.length > 0} />
 
-                    {filteredTransactions.length === 0 ? (<p style={{textAlign: 'center', marginTop: 40, color: '#a0aec0'}}>Nenhuma movimentação encontrada neste período.</p>) : (
+                    {filteredTransactions.length === 0 ? (<p style={{textAlign: 'center', marginTop: 40, color: 'var(--fg-a0aec0, #a0aec0)'}}>Nenhuma movimentação encontrada neste período.</p>) : (
                         <TransactionTable
                             filteredTransactions={filteredTransactions} isClient={isClient} selectedIds={selectedIds}
                             onToggle={toggleSelect} onToggleAll={toggleSelectAll} onPix={setPixTransaction} onPay={handleMarkAsPaid}

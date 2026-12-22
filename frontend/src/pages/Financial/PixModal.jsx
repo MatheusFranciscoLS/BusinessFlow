@@ -38,18 +38,18 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
     return (
         <ModalOverlay>
           <ModalContent style={{ textAlign: 'center', maxWidth: 400 }}>
-            <div style={{ background: '#f0fff4', color: '#22543d', padding: 16, borderRadius: 12, marginBottom: 24, display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
+            <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-22543d, #22543d)', padding: 16, borderRadius: 12, marginBottom: 24, display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
               <QrCode size={24} /> Pagamento Rápido via PIX
             </div>
-            <p style={{ color: '#718096', marginBottom: 16, fontSize: 14 }}>Pague <strong>{transaction.title || transaction.description}</strong> copiando o código abaixo e colando no app do seu banco (Pix copia e cola), ou escaneie o QR de outro aparelho.</p>
+            <p style={{ color: 'var(--fg-718096, #718096)', marginBottom: 16, fontSize: 14 }}>Pague <strong>{transaction.title || transaction.description}</strong> copiando o código abaixo e colando no app do seu banco (Pix copia e cola), ou escaneie o QR de outro aparelho.</p>
 
-            <h3 style={{ fontSize: 28, color: '#2d3748', margin: '0 0 16px', fontWeight: 800 }}>{formatCurrency(transaction.amount || transaction.price)}</h3>
+            <h3 style={{ fontSize: 28, color: 'var(--fg-2d3748, #2d3748)', margin: '0 0 16px', fontWeight: 800 }}>{formatCurrency(transaction.amount || transaction.price)}</h3>
             <div style={{ marginBottom: 24 }}><PixPayment transactionId={transaction.id} /></div>
             {/* 🔥 CAIXA DE UPLOAD DO COMPROVANTE PARA A DONA ANA */}
             {isClient && (
-            <div style={{ padding: '16px', background: '#f7fafc', borderRadius: '12px', border: '1px dashed #cbd5e0', marginBottom: 24, textAlign: 'left' }}>
-              <p style={{ margin: '0 0 12px 0', fontSize: 13, color: '#4a5568', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <UploadCloud size={16} color="#3182ce"/> Já pagou? Envie o comprovante:
+            <div style={{ padding: '16px', background: 'var(--bg-f7fafc, #f7fafc)', borderRadius: '12px', border: '1px dashed var(--bd-cbd5e0, #cbd5e0)', marginBottom: 24, textAlign: 'left' }}>
+              <p style={{ margin: '0 0 12px 0', fontSize: 13, color: 'var(--fg-4a5568, #4a5568)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <UploadCloud size={16} color="var(--fg-3182ce, #3182ce)"/> Já pagou? Envie o comprovante:
               </p>
               <input 
                 type="file" 
@@ -60,7 +60,7 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
               />
             </div>
             )}
-            <button onClick={onClose} style={{ background: '#edf2f7', color: '#4a5568', padding: '14px 24px', borderRadius: 12, border: 'none', fontWeight: 700, cursor: 'pointer', width: '100%', transition: '0.2s' }}>
+            <button onClick={onClose} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '14px 24px', borderRadius: 12, border: 'none', fontWeight: 700, cursor: 'pointer', width: '100%', transition: '0.2s' }}>
               Fechar Janela
             </button>
           </ModalContent>

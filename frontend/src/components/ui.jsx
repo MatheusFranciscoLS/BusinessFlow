@@ -17,9 +17,9 @@ export const PageHeader = styled.header`
   gap: 12px 16px;
   margin-bottom: 22px;
 
-  .kicker { color: #64748b; font-size: 14px; }
-  h1 { margin: 2px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; color: #0f172a; }
-  p { margin: 4px 0 0; color: #475569; font-size: 15px; }
+  .kicker { color: var(--fg-64748b, #64748b); font-size: 14px; }
+  h1 { margin: 2px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; color: var(--fg-0f172a, #0f172a); }
+  p { margin: 4px 0 0; color: var(--fg-475569, #475569); font-size: 15px; }
 
   @media (max-width: 640px) {
     margin-bottom: 16px;
@@ -30,14 +30,14 @@ export const PageHeader = styled.header`
 `;
 
 export const Card = styled.section`
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-ffffff, #ffffff);
+  border: 1px solid var(--bd-e2e8f0, #e2e8f0);
   border-radius: 12px;
   padding: ${(p) => (p.$flush ? "0" : "18px 20px")};
   min-width: 0;
   overflow: ${(p) => (p.$flush ? "hidden" : "visible")};
 
-  h2 { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; }
+  h2 { margin: 0; font-size: 17px; font-weight: 700; color: var(--fg-0f172a, #0f172a); }
 
   @media (max-width: 640px) {
     padding: ${(p) => (p.$flush ? "0" : "14px")};
@@ -80,10 +80,10 @@ export const PrimaryButton = styled.button`
 
 export const SecondaryButton = styled.button`
   ${buttonBase};
-  background: #ffffff;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
-  &:hover:not(:disabled) { background: #f8fafc; }
+  background: var(--bg-ffffff, #ffffff);
+  color: var(--fg-0f172a, #0f172a);
+  border: 1px solid var(--bd-cbd5e1, #cbd5e1);
+  &:hover:not(:disabled) { background: var(--bg-f8fafc, #f8fafc); }
 `;
 
 // Filtros em fila: rótulos curtos e diretos, dividem a largura no celular.
@@ -101,9 +101,9 @@ export const FilterButton = styled.button`
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid ${(p) => (p["aria-pressed"] ? "#0f172a" : "#cbd5e1")};
-  background: ${(p) => (p["aria-pressed"] ? "#0f172a" : "#ffffff")};
-  color: ${(p) => (p["aria-pressed"] ? "#ffffff" : "#0f172a")};
+  border: 1px solid ${(p) => (p["aria-pressed"] ? "var(--bg-0f172a, #0f172a)" : "var(--bd-cbd5e1, #cbd5e1)")};
+  background: ${(p) => (p["aria-pressed"] ? "var(--bg-0f172a, #0f172a)" : "var(--bg-ffffff, #ffffff)")};
+  color: ${(p) => (p["aria-pressed"] ? "#ffffff" : "var(--fg-0f172a, #0f172a)")};
   &:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 `;
 
@@ -114,10 +114,10 @@ export const Money = styled.span`
 
 // Status das entregas: símbolo + texto, para quem não distingue cores também entender.
 const STATUS = {
-  ok: { bg: "#dcfce7", fg: "#166534", mark: "✓" },
-  pendente: { bg: "#fef3c7", fg: "#854d0e", mark: "○" },
-  atrasado: { bg: "#fee2e2", fg: "#991b1b", mark: "!" },
-  aviso: { bg: "#e0e7ff", fg: "#3730a3", mark: "•" },
+  ok: { bg: "var(--bg-dcfce7, #dcfce7)", fg: "var(--fg-166534, #166534)", mark: "✓" },
+  pendente: { bg: "var(--bg-fef3c7, #fef3c7)", fg: "var(--fg-854d0e, #854d0e)", mark: "○" },
+  atrasado: { bg: "var(--bg-fee2e2, #fee2e2)", fg: "var(--fg-991b1b, #991b1b)", mark: "!" },
+  aviso: { bg: "var(--bg-e0e7ff, #e0e7ff)", fg: "var(--fg-3730a3, #3730a3)", mark: "•" },
 };
 
 const Chip = styled.span`
@@ -144,7 +144,7 @@ export function StatusChip({ tone = "pendente", children }) {
 }
 
 export const Muted = styled.span`
-  color: #64748b;
+  color: var(--fg-64748b, #64748b);
   font-size: ${(p) => p.$size || "14px"};
 `;
 

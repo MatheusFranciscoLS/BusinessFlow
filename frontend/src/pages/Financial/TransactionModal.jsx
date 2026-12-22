@@ -4,7 +4,7 @@ import { ArrowDownCircle, ArrowUpCircle, Repeat } from 'lucide-react';
 import api from '../../services/api';
 import { ModalOverlay, ModalContent, FormGroup, TransactionTypeContainer, RadioBox, ModalActions, FormRow } from './styles';
 
-const selectStyle = { padding: '0 40px 0 16px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#f7fafc url("data:image/svg+xml;utf8,<svg fill=\'%23a0aec0\' height=\'24\' viewBox=\'0 0 24 24\' width=\'24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/><path d=\'M0 0h24v24H0z\' fill=\'none\'/></svg>") no-repeat right 12px center', WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none', cursor: 'pointer' };
+const selectStyle = { padding: '0 40px 0 16px', borderRadius: '8px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', background: 'var(--bg-f7fafc, #f7fafc) url("data:image/svg+xml;utf8,<svg fill=\'%23a0aec0\' height=\'24\' viewBox=\'0 0 24 24\' width=\'24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/><path d=\'M0 0h24v24H0z\' fill=\'none\'/></svg>") no-repeat right 12px center', WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none', cursor: 'pointer' };
 
 // Sem "transaction" é um lançamento novo. O componente é montado a cada abertura.
 export default function TransactionModal({ transaction, clients, categories, companyId, onClose, onSaved }) {
@@ -74,10 +74,10 @@ export default function TransactionModal({ transaction, clients, categories, com
 
                     <TransactionTypeContainer style={{ marginBottom: 24 }}>
                         <RadioBox type="button" onClick={() => setType('income')} $isActive={type === 'income' || type === 'entrada'} $activeColor="green">
-                          <ArrowUpCircle size={24} color="#12a454" /> <span>Receita (Entrada)</span>
+                          <ArrowUpCircle size={24} color="var(--fg-12a454, #12a454)" /> <span>Receita (Entrada)</span>
                         </RadioBox>
                         <RadioBox type="button" onClick={() => setType('outcome')} $isActive={type === 'outcome' || type === 'saida'} $activeColor="red">
-                          <ArrowDownCircle size={24} color="#e52e4d" /> <span>Despesa (Saída)</span>
+                          <ArrowDownCircle size={24} color="var(--fg-e52e4d, #e52e4d)" /> <span>Despesa (Saída)</span>
                         </RadioBox>
                     </TransactionTypeContainer>
 
@@ -96,7 +96,7 @@ export default function TransactionModal({ transaction, clients, categories, com
                     {/* CLIENTE: Ocupa a linha toda */}
                     <FormGroup>
                       <label>Vincular a um Cliente (Opcional)</label>
-                      <select value={clientId} onChange={e => setClientId(e.target.value)} style={{ padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#f7fafc' }}>
+                      <select value={clientId} onChange={e => setClientId(e.target.value)} style={{ padding: '12px', borderRadius: '8px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', background: 'var(--bg-f7fafc, #f7fafc)' }}>
                         <option value="">Não vincular (Despesa Interna do Escritório)</option>
                         {clients?.map(c => (<option key={c.id} value={c.id}>{c.fullName}</option>))}
                       </select>
@@ -112,7 +112,7 @@ export default function TransactionModal({ transaction, clients, categories, com
                           onChange={e => setCategory(e.target.value)} 
                           required 
                           placeholder="Ex: Software, Impostos, Material..."
-                          style={{ padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0', width: '100%' }}
+                          style={{ padding: '12px', borderRadius: '8px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', width: '100%' }}
                         />
                         <datalist id="categorias-dinamicas">
                           {categories.filter(c => c !== 'Todos').map(c => (
@@ -133,16 +133,16 @@ export default function TransactionModal({ transaction, clients, categories, com
 
                     {/* RECORRÊNCIA (Apenas ao criar novo) */}
                     {!transaction && (
-                      <div style={{ background: '#f7fafc', border: '1px solid #edf2f7', padding: '16px', borderRadius: '8px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 600, color: '#2d3748' }}>
+                      <div style={{ background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-edf2f7, #edf2f7)', padding: '16px', borderRadius: '8px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 600, color: 'var(--fg-2d3748, #2d3748)' }}>
                           <input type="checkbox" checked={isRecurring} onChange={(e) => setIsRecurring(e.target.checked)} style={{ width: '18px', height: '18px' }} />
-                          <Repeat size={18} color="#3182ce" /> Lançamento Recorrente (Mensalidade)
+                          <Repeat size={18} color="var(--fg-3182ce, #3182ce)" /> Lançamento Recorrente (Mensalidade)
                         </label>
                         {isRecurring && (
                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '26px' }}>
-                            <span style={{ fontSize: '13px', color: '#4a5568' }}>Repetir por</span>
-                            <input type="number" min="2" max="60" value={installments} onChange={(e) => setInstallments(e.target.value)} style={{ width: '80px', padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e0' }} />
-                            <span style={{ fontSize: '13px', color: '#4a5568' }}>meses</span>
+                            <span style={{ fontSize: '13px', color: 'var(--fg-4a5568, #4a5568)' }}>Repetir por</span>
+                            <input type="number" min="2" max="60" value={installments} onChange={(e) => setInstallments(e.target.value)} style={{ width: '80px', padding: '8px', borderRadius: '6px', border: '1px solid var(--bd-cbd5e0, #cbd5e0)' }} />
+                            <span style={{ fontSize: '13px', color: 'var(--fg-4a5568, #4a5568)' }}>meses</span>
                           </div>
                         )}
                       </div>
@@ -170,7 +170,7 @@ export default function TransactionModal({ transaction, clients, categories, com
                     {/* COMPROVANTE */}
                     <FormGroup>
                       <label>Comprovante (Imagem/PDF)</label>
-                      <input type="file" onChange={e => setFile(e.target.files[0])} accept="image/*,application/pdf" style={{ padding: 8, background: '#f7fafc' }}/>
+                      <input type="file" onChange={e => setFile(e.target.files[0])} accept="image/*,application/pdf" style={{ padding: 8, background: 'var(--bg-f7fafc, #f7fafc)' }}/>
                     </FormGroup>
 
                     {/* BOTÕES DE AÇÃO */}

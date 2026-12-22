@@ -120,7 +120,7 @@ export default function Login() {
               <input id="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus required value={code} onChange={e => setCode(e.target.value)} />
             </InputGroup>
             <Button type="submit" disabled={loading}>{loading ? 'Conferindo...' : 'Confirmar código'}</Button>
-            <button type="button" onClick={() => { setChallenge(null); setCode(''); }} style={{ background: 'none', border: 'none', color: '#2b6cb0', cursor: 'pointer', marginTop: 8 }}>Voltar</button>
+            <button type="button" onClick={() => { setChallenge(null); setCode(''); }} style={{ background: 'none', border: 'none', color: 'var(--fg-2b6cb0, #2b6cb0)', cursor: 'pointer', marginTop: 8 }}>Voltar</button>
           </Form>
           ) : (
           <Form onSubmit={handleLogin}>
@@ -143,16 +143,16 @@ export default function Login() {
               {loading ? 'A entrar no sistema...' : 'Entrar na Plataforma'}
             </Button>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, color: '#718096', fontSize: 12, fontWeight: 600 }}>
-               <ShieldCheck size={16} color="#38a169" /> Ambiente Seguro e Criptografado
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, color: 'var(--fg-718096, #718096)', fontSize: 12, fontWeight: 600 }}>
+               <ShieldCheck size={16} color="var(--fg-38a169, #38a169)" /> Ambiente Seguro e Criptografado
             </div>
           </Form>
           )}
 
           {showDemo && (
-            <div style={{ marginTop: 20, padding: 16, border: '1px dashed #90cdf4', background: '#ebf8ff', borderRadius: 12, textAlign: 'center' }}>
-              <strong style={{ color: '#2c5282' }}>Quer só conhecer o sistema?</strong>
-              <p style={{ margin: '4px 0 12px 0', color: '#4a5568', fontSize: 13 }}>
+            <div style={{ marginTop: 20, padding: 16, border: '1px dashed var(--bd-90cdf4, #90cdf4)', background: 'var(--bg-ebf8ff, #ebf8ff)', borderRadius: 12, textAlign: 'center' }}>
+              <strong style={{ color: 'var(--fg-2c5282, #2c5282)' }}>Quer só conhecer o sistema?</strong>
+              <p style={{ margin: '4px 0 12px 0', color: 'var(--fg-4a5568, #4a5568)', fontSize: 13 }}>
                 Entre na demonstração: dados fictícios, somente leitura, sem senha.
               </p>
               <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -162,14 +162,14 @@ export default function Login() {
                     type="button"
                     disabled={demoLoading}
                     onClick={() => openDemo(profile)}
-                    style={{ background: 'white', color: '#2b6cb0', border: '1px solid #90cdf4', borderRadius: 8, padding: '10px 14px', fontWeight: 700, cursor: demoLoading ? 'wait' : 'pointer', opacity: demoLoading ? 0.7 : 1 }}
+                    style={{ background: 'var(--bg-ffffff, white)', color: 'var(--fg-2b6cb0, #2b6cb0)', border: '1px solid var(--bd-90cdf4, #90cdf4)', borderRadius: 8, padding: '10px 14px', fontWeight: 700, cursor: demoLoading ? 'wait' : 'pointer', opacity: demoLoading ? 0.7 : 1 }}
                   >
                     {label}
                   </button>
                 ))}
               </div>
               {serverWaking && (
-                <p role="status" style={{ margin: '12px 0 0 0', color: '#4a5568', fontSize: 12 }}>
+                <p role="status" style={{ margin: '12px 0 0 0', color: 'var(--fg-4a5568, #4a5568)', fontSize: 12 }}>
                   O servidor de demonstração está iniciando (hospedagem gratuita) e pode levar cerca de 1 minuto.
                   Você já pode clicar: a demonstração abre assim que ele responder.
                 </p>

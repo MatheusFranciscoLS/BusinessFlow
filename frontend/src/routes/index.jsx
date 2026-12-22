@@ -53,7 +53,7 @@ const AppRoutes = () => {
   return (
     <HashRouter>
       <AuthProvider>
-        <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
+        <Toaster position="top-right" toastOptions={{ duration: 3000, style: { background: 'var(--bg-ffffff, #fff)', color: 'var(--fg-2d3748, #363636)' } }} />
 
         <Routes>
           {/* ================================================== */}

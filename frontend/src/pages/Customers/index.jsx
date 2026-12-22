@@ -177,7 +177,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
   if (isClient) {
     return (
       <Container style={{ textAlign: 'center', padding: 60 }}>
-        <ShieldAlert size={48} color="#e53e3e" style={{ marginBottom: 16 }} />
+        <ShieldAlert size={48} color="var(--fg-e53e3e, #e53e3e)" style={{ marginBottom: 16 }} />
         <h2>Acesso Negado</h2>
         <p>A gestão de carteira de clientes é restrita ao escritório contábil.</p>
       </Container>
@@ -187,7 +187,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
   return (
     <Container>
       <Header>
-        <h1><Users color="#3182ce" size={32} /> Carteira de Clientes</h1>
+        <h1><Users color="var(--fg-3182ce, #3182ce)" size={32} /> Carteira de Clientes</h1>
         <ActionButton onClick={handleOpenNew}><Plus size={18} /> Novo Cliente</ActionButton>
       </Header>
 
@@ -202,10 +202,10 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
         </SummaryCard>
         
         <SummaryCard>
-          <div className="icon" style={{ background: '#f0fff4', color: '#38a169' }}><TrendingUp size={28} /></div>
+          <div className="icon" style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-38a169, #38a169)' }}><TrendingUp size={28} /></div>
           <div className="info">
             <div className="label">Receita Ativa (MRR)</div>
-            <div className="value" style={{ color: '#22543d' }}>{formatCurrency(crmMetrics.mrr)}</div>
+            <div className="value" style={{ color: 'var(--fg-22543d, #22543d)' }}>{formatCurrency(crmMetrics.mrr)}</div>
           </div>
         </SummaryCard>
 
@@ -220,15 +220,15 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
 
       <Toolbar>
         <SearchBar style={{ maxWidth: 400 }}>
-          <Search size={18} color="#a0aec0" style={{ marginRight: 8 }} />
+          <Search size={18} color="var(--fg-a0aec0, #a0aec0)" style={{ marginRight: 8 }} />
           <input placeholder="Procurar por Razão Social ou CNPJ..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
         </SearchBar>
       </Toolbar>
 
       {!clients ? (
-        <p style={{ color: '#a0aec0', textAlign: 'center' }}>A carregar carteira de clientes...</p>
+        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>A carregar carteira de clientes...</p>
       ) : filteredClients.length === 0 ? (
-        <p style={{ color: '#a0aec0', textAlign: 'center', padding: 40, background: 'white', borderRadius: 12 }}>Nenhum cliente encontrado.</p>
+        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 40, background: 'var(--bg-ffffff, white)', borderRadius: 12 }}>Nenhum cliente encontrado.</p>
       ) : (
         <Grid>
           {filteredClients.map(client => (
@@ -241,8 +241,8 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                     {client.fullName}
                   </div>
                   <div className="client-doc" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
-                    <Building2 size={14} style={{ flexShrink: 0, color: '#a0aec0' }} />
-                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: '#4a5568' }}>
+                    <Building2 size={14} style={{ flexShrink: 0, color: 'var(--fg-a0aec0, #a0aec0)' }} />
+                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--fg-4a5568, #4a5568)' }}>
                       {maskCPFOrCNPJ(client.document) || 'Sem CNPJ'}
                     </span>
                   </div>
@@ -251,19 +251,19 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               </div>
 
               <div className="card-body">
-                <div className="info-row"><Briefcase size={16} color="#718096" /> {client.taxRegime || 'Não Informado'}</div>
-                <div className="info-row"><DollarSign size={16} color="#38a169" /> Honorários: <strong style={{ color: '#38a169' }}>{formatCurrency(client.monthlyFee)}</strong></div>
-                <div className="info-row"><Mail size={16} color="#718096" /> {client.email || '-'}</div>
+                <div className="info-row"><Briefcase size={16} color="var(--fg-718096, #718096)" /> {client.taxRegime || 'Não Informado'}</div>
+                <div className="info-row"><DollarSign size={16} color="var(--fg-38a169, #38a169)" /> Honorários: <strong style={{ color: 'var(--fg-38a169, #38a169)' }}>{formatCurrency(client.monthlyFee)}</strong></div>
+                <div className="info-row"><Mail size={16} color="var(--fg-718096, #718096)" /> {client.email || '-'}</div>
                 
                 {/* 🔥 O NOVO BOTÃO DE COMUNICAÇÃO 1-CLICK */}
                 <div className="info-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Phone size={16} color="#718096" /> {maskPhone(client.phone) || '-'}
+                    <Phone size={16} color="var(--fg-718096, #718096)" /> {maskPhone(client.phone) || '-'}
                   </div>
                   {client.phone && (
                     <button 
                       onClick={() => window.open(`https://api.whatsapp.com/send?phone=55${client.phone.replace(/\\D/g, '')}&text=${encodeURIComponent(`Olá, sou do escritório ${selectedCompany?.name || 'de contabilidade'}. Tudo bem?`)}`, '_blank')}
-                      style={{ background: '#f0fff4', color: '#25D366', border: '1px solid #9ae6b4', padding: '6px 10px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, transition: '0.2s' }}
+                      style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-25d366, #25D366)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)', padding: '6px 10px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, transition: '0.2s' }}
                       title="Chamar no WhatsApp"
                     >
                       <MessageCircle size={14} /> WhatsApp
@@ -272,15 +272,15 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 </div>
                 
                 {client.certificateExpiry && (
-                  <div className="info-row" style={{ color: '#d69e2e', fontWeight: 700, background: '#fffff0', padding: '8px 12px', borderRadius: 8, marginTop: 4 }}>
+                  <div className="info-row" style={{ color: 'var(--fg-d69e2e, #d69e2e)', fontWeight: 700, background: 'var(--bg-fffff0, #fffff0)', padding: '8px 12px', borderRadius: 8, marginTop: 4 }}>
                     <CalendarClock size={16} /> e-CNPJ Vence: {new Date(client.certificateExpiry).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
                   </div>
                 )}
               </div>
 
               <div className="card-footer">
-                <button onClick={() => handleEdit(client)} style={{ background: '#ebf8ff', color: '#3182ce', border: 'none', padding: '8px 16px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, transition: '0.2s' }}><Edit size={16}/> Editar Cadastro</button>
-                <button onClick={() => handleDelete(client.id)} style={{ background: '#fff5f5', color: '#e53e3e', border: 'none', padding: '8px 16px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, transition: '0.2s' }}><Trash2 size={16}/> Excluir</button>
+                <button onClick={() => handleEdit(client)} style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', border: 'none', padding: '8px 16px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, transition: '0.2s' }}><Edit size={16}/> Editar Cadastro</button>
+                <button onClick={() => handleDelete(client.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #e53e3e)', border: 'none', padding: '8px 16px', borderRadius: 6, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, transition: '0.2s' }}><Trash2 size={16}/> Excluir</button>
               </div>
             </Card>
           ))}
@@ -290,8 +290,8 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
       {isModalOpen && (
         <ModalOverlay>
           <ModalContent>
-            <h2 style={{ marginBottom: 24, color: '#2d3748', display: 'flex', alignItems: 'center', gap: 8 }}>
-              {editingId ? <Edit color="#3182ce" /> : <Plus color="#3182ce" />} 
+            <h2 style={{ marginBottom: 24, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
+              {editingId ? <Edit color="var(--fg-3182ce, #3182ce)" /> : <Plus color="var(--fg-3182ce, #3182ce)" />} 
               {editingId ? 'Editar Cadastro' : 'Cadastrar Novo Cliente'}
             </h2>
             
@@ -320,7 +320,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                       disabled={isSearchingCnpj}
                       title="Preencher dados automaticamente"
                       style={{ 
-                        background: '#ebf8ff', color: '#3182ce', border: '1px solid #bee3f8', 
+                        background: 'var(--bg-ebf8ff, #ebf8ff)', color: 'var(--fg-3182ce, #3182ce)', border: '1px solid var(--bd-bee3f8, #bee3f8)', 
                         borderRadius: 8, padding: '0 16px', fontWeight: 700, 
                         cursor: isSearchingCnpj ? 'not-allowed' : 'pointer', 
                         display: 'flex', alignItems: 'center', transition: '0.2s' 
@@ -377,9 +377,9 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                 </FormGroup>
               </FormRow>
 
-              <FormGroup style={{ marginTop: 8, background: '#f7fafc', padding: 16, borderRadius: 8, border: '1px dashed #cbd5e0' }}>
+              <FormGroup style={{ marginTop: 8, background: 'var(--bg-f7fafc, #f7fafc)', padding: 16, borderRadius: 8, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
                 {/* O conteúdo da data de certificado mantém-se igual! */}
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#dd6b20' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-dd6b20, #dd6b20)' }}>
                   <CalendarClock size={16} /> Vencimento do Certificado (e-CNPJ)
                 </label>
                 <input 
@@ -389,7 +389,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                   onChange={e => setForm({...form, certificateExpiry: e.target.value})} 
                   style={{ width: '100%', maxWidth: '100%' }} /* Alterado para esticar bem no mobile */
                 />
-                <span style={{ fontSize: 11, color: '#718096', marginTop: 4 }}>
+                <span style={{ fontSize: 11, color: 'var(--fg-718096, #718096)', marginTop: 4 }}>
                   Preencha para o sistema criar alertas automáticos no Kanban 30 dias antes de vencer.
                 </span>
               </FormGroup>

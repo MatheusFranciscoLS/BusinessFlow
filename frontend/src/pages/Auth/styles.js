@@ -28,7 +28,7 @@ export const LeftPanel = styled.div`
     }
   }
   p {
-    color: #94a3b8;
+    color: var(--fg-94a3b8, #94a3b8);
     font-size: 18px;
     line-height: 1.6;
     max-width: 480px;
@@ -41,7 +41,7 @@ export const LeftPanel = styled.div`
 
 export const RightPanel = styled.div`
   flex: 1;
-  background: #f7fafc;
+  background: var(--bg-f7fafc, #f7fafc);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -55,19 +55,19 @@ export const RightPanel = styled.div`
 export const FormContainer = styled.div`
   width: 100%;
   max-width: 400px;
-  background: white;
+  background: var(--bg-ffffff, white);
   padding: 40px;
   border-radius: 16px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
 
   h2 {
     font-size: 24px;
-    color: #1a202c;
+    color: var(--fg-1a202c, #1a202c);
     margin-bottom: 8px;
     font-weight: 800;
   }
   p {
-    color: #718096;
+    color: var(--fg-718096, #718096);
     font-size: 14px;
     margin-bottom: 32px;
   }
@@ -83,12 +83,12 @@ export const MobileLogo = styled.h1`
   display: none;
   font-size: 32px;
   font-weight: 800;
-  color: #1e3a8a;
+  color: var(--fg-1e3a8a, #1e3a8a);
   margin-bottom: 32px;
   text-align: center;
   letter-spacing: -1px;
   span {
-    color: #3182ce;
+    color: var(--fg-3182ce, #3182ce);
   }
 
   @media (max-width: 900px) {
@@ -121,7 +121,7 @@ export const InputGroup = styled.div`
   label {
     font-size: 12px;
     font-weight: 800;
-    color: #4a5568;
+    color: var(--fg-4a5568, #4a5568);
     text-transform: uppercase;
     letter-spacing: 0.5px;
     white-space: nowrap;
@@ -134,15 +134,15 @@ export const InputGroup = styled.div`
     height: 52px;
     padding: 0 16px;
     border-radius: 12px;
-    border: 2px solid #e2e8f0;
+    border: 2px solid var(--bd-e2e8f0, #e2e8f0);
     font-size: 15px;
     font-weight: 500;
-    color: #1e293b;
-    background: #f8fafc;
+    color: var(--fg-1e293b, #1e293b);
+    background: var(--bg-f8fafc, #f8fafc);
     transition: all 0.2s;
     &:focus {
       border-color: #3182ce;
-      background: white;
+      background: var(--bg-ffffff, white);
       outline: none;
       box-shadow: 0 4px 12px rgba(49, 130, 206, 0.1);
       transform: translateY(-1px);
@@ -167,7 +167,7 @@ export const Button = styled.button`
     transform: translateY(-2px);
   }
   &:disabled {
-    background: #a0aec0;
+    background: var(--bg-a0aec0, #a0aec0);
     cursor: not-allowed;
     box-shadow: none;
   }
@@ -177,17 +177,17 @@ export const FooterActions = styled.div`
   margin-top: 24px;
   text-align: center;
   font-size: 14px;
-  color: #718096;
+  color: var(--fg-718096, #718096);
   display: flex;
   flex-direction: column;
   gap: 12px;
   a {
-    color: #3182ce;
+    color: var(--fg-3182ce, #3182ce);
     text-decoration: none;
     font-weight: 700;
     transition: 0.2s;
     &:hover {
-      color: #2c5282;
+      color: var(--fg-2c5282, #2c5282);
       text-decoration: underline;
     }
   }
