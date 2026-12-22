@@ -1,11 +1,13 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { loadPdf } from '../../utils/pdf';
 import toast from 'react-hot-toast';
 import { downloadCsv } from '../../utils/csv';
 import { MONTHS_BR, formatCurrency, formatDateDisplay, isIncomeType } from './format';
 
-export function exportPDF({ transactions, filteredTransactions, filteredSummary, user, isClient, selectedCompany, clientFilter, clients, showAllTime, currentMonth, currentYear }) {
+export async function exportPDF({ transactions, filteredTransactions, filteredSummary, user, isClient, selectedCompany, clientFilter, clients, showAllTime, currentMonth, currentYear }) {
     if (!transactions) return;
+    const pdf = await loadPdf();
+    if (!pdf) return;
+    const { jsPDF, autoTable } = pdf;
     const doc = new jsPDF();
     const primaryColor = [49, 130, 206];
     const darkColor = [26, 32, 44];

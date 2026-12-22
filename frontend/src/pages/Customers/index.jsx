@@ -37,6 +37,7 @@ export default function Clients() {
   }, [params]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [openId, setOpenId] = useState(null); // no celular, o cartão aberto
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   
@@ -239,12 +240,12 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
       ) : (
         <Grid>
           {filteredClients.map(client => (
-            <Card key={client.id}>
+            <Card key={client.id} data-open={openId === client.id}>
 <div className="card-header" style={{ gap: 16 }}>
                 {/* 🔥 AVATAR COM A INICIAL DA EMPRESA */}
                 <Avatar>{client.fullName.charAt(0).toUpperCase()}</Avatar>
 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div className="client-name" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={client.fullName}>
+                  <div className="client-name">
                     {client.fullName}
                   </div>
                   <div className="client-doc" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
@@ -258,19 +259,19 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               </div>
 
               <div className="card-body">
-                <div className="info-row"><Briefcase size={16} color="var(--fg-718096, #718096)" /> {client.taxRegime || 'Não Informado'}</div>
+                <div className="info-row extra"><Briefcase size={16} color="var(--fg-718096, #718096)" /> {client.taxRegime || 'Não Informado'}</div>
                 <div className="info-row"><DollarSign size={16} color="var(--fg-38a169, #38a169)" /> Honorários: <strong style={{ color: 'var(--fg-38a169, #38a169)' }}>{formatCurrency(client.monthlyFee)}</strong></div>
-                <div className="info-row"><Mail size={16} color="var(--fg-718096, #718096)" /> {client.email || '-'}</div>
+                <div className="info-row extra"><Mail size={16} color="var(--fg-718096, #718096)" /> {client.email || '-'}</div>
                 
                 {/* 🔥 O NOVO BOTÃO DE COMUNICAÇÃO 1-CLICK */}
-                <div className="info-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div className="info-row" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
                     <Phone size={16} color="var(--fg-718096, #718096)" /> {maskPhone(client.phone) || '-'}
                   </div>
                   {client.phone && (
                     <SecondaryButton
                       type="button"
-                      onClick={() => window.open(`https://api.whatsapp.com/send?phone=55${client.phone.replace(/\\D/g, '')}&text=${encodeURIComponent(`Olá, sou do escritório ${selectedCompany?.name || 'de contabilidade'}. Tudo bem?`)}`, '_blank')}
+                      onClick={() => window.open(`https://api.whatsapp.com/send?phone=55${client.phone.replace(/\D/g, '')}&text=${encodeURIComponent(`Olá, sou do escritório ${selectedCompany?.name || 'de contabilidade'}. Tudo bem?`)}`, '_blank')}
                       title="Chamar no WhatsApp"
                     >
                       <MessageCircle size={14} /> WhatsApp
@@ -284,6 +285,10 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                   </div>
                 )}
               </div>
+
+              <button type="button" className="more" aria-expanded={openId === client.id} onClick={() => setOpenId(openId === client.id ? null : client.id)}>
+                {openId === client.id ? 'Ver menos' : 'Ver mais'}
+              </button>
 
               <div className="card-footer">
                 <SecondaryButton type="button" onClick={() => handleEdit(client)}><Edit size={16}/> Editar Cadastro</SecondaryButton>

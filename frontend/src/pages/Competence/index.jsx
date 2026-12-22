@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import useSWR from 'swr';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { loadPdf } from '../../utils/pdf';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import CompetenceTable, { competenceSummaryText, cellText } from '../../components/CompetenceTable';
@@ -67,8 +66,11 @@ export default function Competence() {
 
   const fileName = (ext) => `Competencia_${period.year}-${String(period.month).padStart(2, '0')}.${ext}`;
 
-  function exportPdf() {
+  async function exportPdf() {
     const [head, ...body] = exportRows(view);
+    const pdf = await loadPdf();
+    if (!pdf) return;
+    const { jsPDF, autoTable } = pdf;
     const doc = new jsPDF({ orientation: 'landscape' });
     doc.setFontSize(14);
     doc.text(`${selectedCompany.name}: competência de ${label}`, 14, 16);

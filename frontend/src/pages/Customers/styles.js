@@ -42,6 +42,9 @@ export const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
+  @media (max-width: 768px) {
+    gap: 12px;
+  }
 `;
 
 export const Card = styled.div`
@@ -85,6 +88,10 @@ export const Card = styled.div`
     gap: 8px;
     font-size: 14px;
     color: ${(props) => props.theme.colors.text};
+    overflow-wrap: anywhere;
+    svg {
+      flex-shrink: 0;
+    }
   }
 
   .card-footer {
@@ -96,14 +103,37 @@ export const Card = styled.div`
     padding-top: 16px;
   }
 
-  /* 🔥 MOBILE: Botões de Editar e Excluir empilham no telemóvel para não espremer! */
+  .more {
+    display: none;
+  }
+
+  /* No celular o cartão começa curto; "Ver mais" mostra o resto. */
   @media (max-width: 768px) {
+    padding: 14px 16px;
+    gap: 10px;
+    .card-body {
+      gap: 8px;
+      padding-top: 10px;
+    }
+    .more {
+      display: block;
+      background: none;
+      border: 0;
+      padding: 6px;
+      font-weight: 600;
+      color: var(--fg-3182ce, #2563eb);
+      cursor: pointer;
+    }
     .card-footer {
-      flex-direction: column;
+      padding-top: 10px;
       button {
-        width: 100%;
+        flex: 1;
         justify-content: center;
       }
+    }
+    &[data-open='false'] .extra,
+    &[data-open='false'] .card-footer {
+      display: none;
     }
   }
 `;
