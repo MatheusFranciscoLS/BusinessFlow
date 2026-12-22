@@ -5,7 +5,7 @@ import bcrypt from "bcryptjs";
 export async function getProfile(userId) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    // 🔥 CORREÇÃO: Agora o sistema lembra-se do cargo (role) e da agência após o F5!
+    // Agora o sistema lembra-se do cargo (role) e da agência após o F5!
     select: { 
       id: true, 
       name: true, 
@@ -50,7 +50,7 @@ export async function updateProfile(userId, data, avatarPath) {
   const update = prisma.user.update({
     where: { id: userId },
     data: updateData,
-    // 🔥 CORREÇÃO: Devolvemos sempre a role para nunca quebrar o sistema
+    // Devolvemos sempre a role para nunca quebrar o sistema
     select: { 
       id: true, 
       name: true, 

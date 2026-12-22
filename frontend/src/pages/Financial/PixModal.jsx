@@ -46,7 +46,7 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
 
             <h3 style={{ fontSize: 28, color: 'var(--fg-2d3748, #2d3748)', margin: '0 0 16px', fontWeight: 700 }}>{formatCurrency(transaction.amount || transaction.price)}</h3>
             <div style={{ marginBottom: 24 }}><PixPayment transactionId={transaction.id} /></div>
-            {/* 🔥 CAIXA DE UPLOAD DO COMPROVANTE PARA A DONA ANA */}
+            {/* CAIXA DE UPLOAD DO COMPROVANTE PARA A DONA ANA */}
             {isClient && (
             <div style={{ padding: '16px', background: 'var(--bg-f7fafc, #f7fafc)', borderRadius: '12px', border: '1px dashed var(--bd-cbd5e0, #cbd5e0)', marginBottom: 24, textAlign: 'left' }}>
               <p style={{ margin: '0 0 12px 0', fontSize: 13, color: 'var(--fg-4a5568, #4a5568)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>

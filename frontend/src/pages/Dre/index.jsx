@@ -24,7 +24,7 @@ export default function DRE() {
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
   const [clientFilter, setClientFilter] = useState('');
 
-  // 🔥 A MÁGICA: Enviamos os dados para o Back-end. O Interceptor garante que o Cliente só receba as SUAS transações.
+  // A Enviamos os dados para o Back-end. O Interceptor garante que o Cliente só receba as SUAS transações.
   const queryParams = queryCompany 
     ? `?month=${currentMonth}&year=${currentYear}&companyId=${queryCompany}&role=${user?.role}&userEmail=${user?.email}` 
     : null;
@@ -46,7 +46,7 @@ const dre = useMemo(() => {
     let filteredTransactions = transactions;
     if (!isClient) {
       if (clientFilter === "CLIENTES") {
-        // 🔥 Considera apenas a saúde financeira das empresas dos clientes
+        // Considera apenas a saúde financeira das empresas dos clientes
         filteredTransactions = transactions.filter(t => t.clientId !== null);
       } else if (clientFilter === "INTERNO") {
         // Considera apenas as movimentações da própria agência
@@ -128,7 +128,7 @@ const receitaLiquida = receitas - impostos;
     doc.text(`Demonstrativo de Resultados (DRE): ${reportSubject}`, 14, 28);
     doc.text(`Período: ${MONTHS_BR[currentMonth - 1]} de ${currentYear}`, 14, 34);
 
-    // 🔥 NOVO: RESUMO EXECUTIVO NO PDF
+    // NOVO: RESUMO EXECUTIVO NO PDF
     doc.setTextColor(45, 55, 72); doc.setFontSize(14); doc.setFont("helvetica", "bold");
     doc.text("Resumo Executivo do Mês", 14, 55);
 
@@ -148,7 +148,7 @@ const receitaLiquida = receitas - impostos;
     // Linha divisória
     doc.setDrawColor(226, 232, 240); doc.line(14, 72, 196, 72);
 
-    // 🔥 TABELA COM A ÚLTIMA LINHA INTELIGENTE (Colorida)
+    // TABELA COM A ÚLTIMA LINHA INTELIGENTE (Colorida)
     autoTable(doc, {
       startY: 80, theme: 'grid', head: [['Estrutura do DRE', 'Valor Computado (R$)']],
       body: dreLines().map(([label, value]) => [label, formatCurrency(value)]),
@@ -159,7 +159,7 @@ const receitaLiquida = receitas - impostos;
         if (data.row.index === 2 || data.row.index === 5 || data.row.index === 7) {
             doc.setFont("helvetica", "bold"); 
         }
-        // 🔥 Cor de fundo para a última linha (Verde clarinho ou Vermelho clarinho)
+        // Cor de fundo para a última linha (Verde clarinho ou Vermelho clarinho)
         if (data.row.index === 7) {
             doc.setFillColor(...(isProfit ? [240, 255, 244] : [255, 245, 245]));
             doc.setTextColor(...(isProfit ? [34, 84, 61] : [116, 42, 42]));
@@ -195,7 +195,7 @@ const receitaLiquida = receitas - impostos;
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 16 }}>
         
-        {/* 🔥 BLINDAGEM: O Cliente não vê a caixa de pesquisa de outras empresas */}
+        {/* O Cliente não vê a caixa de pesquisa de outras empresas */}
 {!isClient ? (
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--bg-f8fafc, #f8fafc)', padding: '12px 20px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', flex: 1, minWidth: 280, maxWidth: 400 }}>
         <Filter size={20} color="var(--fg-718096, #718096)" />
@@ -222,7 +222,7 @@ const receitaLiquida = receitas - impostos;
         <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Calculando métricas...</p>
       ) : (
         <>
-          {/* 🔥 DASHBOARD DE INTELIGÊNCIA: Resumo Rápido para o Cérebro */}
+          {/* DASHBOARD DE INTELIGÊNCIA: Resumo Rápido para o Cérebro */}
           <SummaryGrid>
             <SummaryCard>
               <header><span>Receita Bruta</span><TrendingUp size={24} color="var(--fg-38a169, #38a169)" /></header>

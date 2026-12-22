@@ -10,7 +10,7 @@ import {
   LifeBuoy, Calendar, FileText, ArrowUpRight, ArrowDownRight, Activity, ShieldAlert,
   ArrowRight
 } from 'lucide-react';
-// 🔥 IMPORTAÇÕES DO RECHARTS ATUALIZADAS (BarChart, XAxis, YAxis, etc)
+// IMPORTAÇÕES DO RECHARTS ATUALIZADAS (BarChart, XAxis, YAxis, etc)
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid
@@ -83,7 +83,7 @@ export default function Dashboard() {
     ];
   }, [transactions]);
 
-  // 🔥 LÓGICA DO GRÁFICO 2: BARRAS (Fluxo de Caixa Mensal)
+  // LÓGICA DO GRÁFICO 2: BARRAS (Fluxo de Caixa Mensal)
   const monthlyData = useMemo(() => {
     if (!transactions || transactions.length === 0) return [];
 
@@ -129,7 +129,7 @@ export default function Dashboard() {
   }
 
   // ==========================================
-  // 👔 VISÃO DO CLIENTE
+  // VISÃO DO CLIENTE
   // ==========================================
   if (isClient) {
     return (
@@ -194,7 +194,7 @@ export default function Dashboard() {
   }
 
   // ==========================================
-  // 🏢 VISÃO DO GESTOR
+  // VISÃO DO GESTOR
   // ==========================================
   return (
     <Container>
@@ -267,7 +267,7 @@ export default function Dashboard() {
           </div>
         </Panel>
 
-        {/* 🔥 GRÁFICO 2: BARRAS (Substituindo o "Em breve") */}
+        {/* GRÁFICO 2: BARRAS (Substituindo o "Em breve") */}
         <Panel>
           <h3 style={{ margin: '0 0 16px 0', fontSize: 16, color: 'var(--fg-4a5568, #4a5568)' }}>Fluxo de Caixa Mensal</h3>
           <div style={{ width: '100%', height: 250 }}>

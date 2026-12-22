@@ -9,7 +9,7 @@ if (!fs.existsSync(avatarFolder)) {
 
 export async function show(req, res) {
   try {
-    // 🛡️ VACINA 2: Aceita o ID independentemente de como o authMiddleware o devolva
+    // Aceita o ID independentemente de como o authMiddleware o devolva
     const userId = req.userId || (req.user && req.user.id);
 
     const user = await profileService.getProfile(userId);

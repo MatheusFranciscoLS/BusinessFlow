@@ -241,7 +241,7 @@ export default function Profile() {
       </PageHeader>
 
       {/* ========================================== */}
-      {/* 1. CONFIGURAÇÕES DO PERFIL (WHITE LABEL)     */}
+      {/* 1. CONFIGURAÇÕES DO PERFIL (WHITE LABEL) */}
       {/* ========================================== */}
       <ProfileCard style={{ marginBottom: 40 }}>
         <form onSubmit={handleProfileSubmit}>
@@ -334,7 +334,7 @@ export default function Profile() {
       <TwoFactor />
 
       {/* ========================================== */}
-      {/* 2. EMPRESAS E CONTROLE DE ACESSOS            */}
+      {/* 2. EMPRESAS E CONTROLE DE ACESSOS */}
       {/* ========================================== */}
       <SectionTitle style={{ fontSize: 22, fontWeight: 700, color: 'var(--fg-1a202c, #1a202c)', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
         <Building2 size={28} color="var(--fg-3182ce, #2563eb)" />
@@ -382,7 +382,7 @@ export default function Profile() {
       </ProfileCard>
 
       {/* ========================================== */}
-      {/* 3. INTEGRAÇÕES E CHAVES DE API (NOVO)        */}
+      {/* 3. INTEGRAÇÕES E CHAVES DE API (NOVO) */}
       {/* ========================================== */}
       <SectionTitle style={{ fontSize: 22, fontWeight: 700, color: 'var(--fg-1a202c, #1a202c)', marginBottom: 24, marginTop: 40, display: 'flex', alignItems: 'center', gap: 12 }}>
         <Key size={28} color="var(--fg-3182ce, #2563eb)" />
@@ -445,7 +445,7 @@ export default function Profile() {
       </ProfileCard>
 
       {/* ========================================== */}
-      {/* MODAIS DO SISTEMA                            */}
+      {/* MODAIS DO SISTEMA */}
       {/* ========================================== */}
       {isCompanyModalOpen && (
         <ModalOverlay role="dialog" aria-modal="true" aria-label="Dados da empresa">

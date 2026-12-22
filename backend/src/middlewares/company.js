@@ -6,7 +6,7 @@ export async function companyMiddleware(req, res, next) {
     if (!userId)
       return res.status(401).json({ error: "Usuário não autenticado." });
 
-    // 🔥 OTIMIZAÇÃO DE PERFORMANCE MÁXIMA: Traz apenas o necessário (sem carregar senhas e dados pesados)
+    // OTIMIZAÇÃO DE Traz apenas o necessário (sem carregar senhas e dados pesados)
     const currentUser = await prisma.user.findUnique({
       where: { id: userId },
       select: { name: true, role: true, companyAccessId: true },
@@ -20,7 +20,7 @@ export async function companyMiddleware(req, res, next) {
     // Quem está agindo, para o log de auditoria (vem do banco, não da requisição).
     req.actor = { name: currentUser.name, role: currentUser.role };
 
-    // 🔥 SEGURANÇA TOTAL PARA O CLIENTE
+    // PARA O CLIENTE
     if (currentUser.role === "CLIENT") {
       if (!currentUser.companyAccessId)
         return res
@@ -30,7 +30,7 @@ export async function companyMiddleware(req, res, next) {
       return next();
     }
 
-    // 🔥 PARA O ESCRITÓRIO: Verifica o menu lateral
+    // PARA O ESCRITÓRIO: Verifica o menu lateral
     const companyId = req.headers["x-company-id"];
     if (!companyId)
       return res

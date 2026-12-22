@@ -129,7 +129,7 @@ export default function Documents() {
 
       {isClient && <RequestedDocuments onUploaded={() => mutate()} />}
 
-      {/* 🔥 FILTROS QUE ESTICAM NO MOBILE */}
+      {/* FILTROS QUE ESTICAM NO MOBILE */}
       <FilterContainer>
         <SearchBar>
           <Search size={18} color="var(--fg-a0aec0, #a0aec0)" style={{ marginRight: 8 }} />
@@ -174,7 +174,7 @@ export default function Documents() {
                   </div>
                 </div>
 
-                {/* 🔥 RODAPÉ À PROVA DE MOBILE */}
+                {/* RODAPÉ À PROVA DE MOBILE */}
                 <div className="card-footer">
                   <div className="footer-info">
                     {!isClient && doc.client && <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Building2 size={12} /> {doc.client.fullName}</span>}
@@ -271,7 +271,7 @@ export default function Documents() {
                 </div>
               </FormGroup>
 
-              {/* 🔥 BOTÕES DE AÇÃO EMPILHÁVEIS NO MOBILE */}
+              {/* BOTÕES DE AÇÃO EMPILHÁVEIS NO MOBILE */}
               <ModalActions>
                 <button type="button" className="cancel" onClick={() => setIsModalOpen(false)}>Cancelar</button>
                 <button type="submit" className="save">Salvar no Cofre</button>

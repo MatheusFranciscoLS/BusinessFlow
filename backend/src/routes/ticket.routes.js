@@ -14,7 +14,7 @@ router.use(authMiddleware);
 router.use(companyMiddleware);
 router.use(portalScope);
 
-// 🔥 INTERCEPTOR ZERO TRUST
+// INTERCEPTOR ZERO TRUST
 router.use(async (req, res, next) => {
   try {
     const userId = req.user?.id || req.userId;

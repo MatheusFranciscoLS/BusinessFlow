@@ -137,7 +137,7 @@ export const ModalContent = styled.div`
   max-width: 500px;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 
-  /* 🔥 NO MOBILE: Menos margens para não espremer os inputs */
+  /* NO MOBILE: Menos margens para não espremer os inputs */
   @media (max-width: 768px) {
     padding: 24px 20px;
   }
@@ -168,7 +168,7 @@ export const FormGroup = styled.div`
   }
 `;
 
-/* 🔥 MÁGICA 1: O Empilhador de Colunas (Usado no Modal) */
+/* O Empilhador de Colunas (Usado no Modal) */
 export const FormRow = styled.div`
   display: grid;
   grid-template-columns: ${(props) => props.$columns || "1fr 1fr"};
@@ -178,7 +178,7 @@ export const FormRow = styled.div`
   }
 `;
 
-/* 🔥 MÁGICA 2: O Cabeçalho do Chat Responsivo */
+/* O Cabeçalho do Chat Responsivo */
 export const ChatHeader = styled.div`
   padding: 20px;
   border-bottom: 1px solid var(--bd-edf2f7, #edf2f7);
@@ -202,7 +202,7 @@ export const ChatHeader = styled.div`
   }
 `;
 
-/* 🔥 MÁGICA 3: O Teclado do Chat Responsivo */
+/* O Teclado do Chat Responsivo */
 export const ChatInputArea = styled.div`
   padding: 12px 20px;
   background: var(--bg-f0f2f5, #f0f2f5);

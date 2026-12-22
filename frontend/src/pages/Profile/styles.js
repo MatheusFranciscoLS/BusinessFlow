@@ -49,7 +49,7 @@ export const FormGrid = styled.div`
   gap: 24px;
 `;
 
-/* 🔥 MÁGICA 1: O nosso empilhador de formulários inteligente */
+/* O nosso empilhador de formulários inteligente */
 export const FormRow = styled.div`
   display: grid;
   grid-template-columns: ${(props) => props.$columns || "1fr 1fr"};
@@ -119,7 +119,7 @@ export const SectionTitle = styled.h2`
 
 export const CompanyList = styled.div`
   display: grid;
-  /* 🔥 MÁGICA 2: Reduzido de 320px para 280px para caber nos ecrãs mais estreitos! */
+  /* Reduzido de 320px para 280px para caber nos ecrãs mais estreitos! */
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
 `;
@@ -192,7 +192,7 @@ export const ModalContent = styled.div`
     border-radius: 4px;
   }
 
-  /* 🔥 MÁGICA 3: Reduz muito o padding interno do Modal para não esmagar conteúdo no Mobile */
+  /* Reduz muito o padding interno do Modal para não esmagar conteúdo no Mobile */
   @media (max-width: 768px) {
     padding: 24px 20px !important;
   }

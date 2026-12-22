@@ -50,7 +50,7 @@ export const maskCurrency = (value) => {
 
 export const unmaskCurrency = (value) => {
   if (!value) return 0;
-  // 🔥 BLINDAGEM: Se já for número (ou vier direto do banco), devolve-o imediatamente
+  // Se já for número (ou vier direto do banco), devolve-o imediatamente
   if (typeof value === "number") return value;
 
   // Se for String, limpa os pontos e vírgulas para guardar no Prisma

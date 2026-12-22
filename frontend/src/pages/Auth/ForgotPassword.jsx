@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
-import api from '../../services/api'; // 🔥 A API ESTÁ LIGADA!
+import api from '../../services/api'; // A API ESTÁ LIGADA!
 import { 
   Container, LeftPanel, RightPanel, FormContainer, Form, InputGroup, Button, FooterActions,MobileLogo 
 } from './styles';
@@ -16,7 +16,7 @@ export default function ForgotPassword() {
 
     setLoading(true);
     try {
-      // 🔥 A MÁGICA: Conectando com a rota real de esquecimento de senha!
+      // A Conectando com a rota real de esquecimento de senha!
       await api.post('/auth/forgot-password', { email });
       toast.success("Se o e-mail existir, receberá um link de recuperação!");
       setEmail('');

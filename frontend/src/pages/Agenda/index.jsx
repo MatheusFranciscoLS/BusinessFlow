@@ -51,7 +51,7 @@ export default function Agenda() {
   
   const { data: clients } = useSWR(!isClient && queryCompany ? `/clients?companyId=${queryCompany}` : null, fetcher);
   
-  // 🔥 SEGURANÇA TOTAL: O backend extrai a identidade do token!
+  // O backend extrai a identidade do token!
   const queryParams = queryCompany ? `?companyId=${queryCompany}` : null;
 
   const { data: tasks, mutate: mutateTasks } = useSWR(queryParams ? `/tasks${queryParams}` : null, fetcher);
@@ -103,7 +103,7 @@ export default function Agenda() {
     e.preventDefault();
     const tId = toast.loading("Criando prazo...");
     try {
-      // 🔥 AQUI ENVIAMOS A ORDEM DE REPETIÇÃO PARA O SERVIDOR!
+      // AQUI ENVIAMOS A ORDEM DE REPETIÇÃO PARA O SERVIDOR!
       await api.post('/tasks', { ...form, companyId: queryCompany, installments: isRecurring ? installments : 1 });
       toast.success("Obrigação criada!", { id: tId });
       setIsModalOpen(false);
@@ -255,7 +255,7 @@ export default function Agenda() {
       <TabsContainer>
         <TabButton $active={activeTab === 'KANBAN'} onClick={() => setActiveTab('KANBAN')}>
           <ListTodo size={20} /> Quadro Operacional (Fiscal & RH)
-          {/* 🔥 NOVO: Badge inteligente que avisa quantas tarefas não estão concluídas */}
+          {/* NOVO: Badge inteligente que avisa quantas tarefas não estão concluídas */}
           {pendingTasksCount > 0 && (
             <span style={{ background: '#e53e3e', color: 'white', fontSize: 11, padding: '2px 8px', borderRadius: 12, marginLeft: 8 }}>
               {pendingTasksCount}
@@ -289,7 +289,7 @@ export default function Agenda() {
                   </ColumnHeader>
                   
                   <div style={{ flex: 1, padding: '8px 0', overflowY: 'auto' }}>
-                    {/* 🔥 Troca visibleTasks por sortedTasks */}
+                    {/* Troca visibleTasks por sortedTasks */}
                     {sortedTasks.filter(t => t.status === col.id).map(task => {
                       const isOverdue = isPastDay(task.dueDate) && task.status !== 'CONCLUIDO';
                       

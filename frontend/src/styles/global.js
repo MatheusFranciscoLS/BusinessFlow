@@ -28,7 +28,7 @@ export default createGlobalStyle`
     font-size: 15px; /* Fonte padrão do sistema */
   }
 
-  /* 🔥 SEGREDO MOBILE: Obriga inputs a terem no mínimo 16px para evitar o zoom agressivo do iOS */
+  /* SEGREDO MOBILE: Obriga inputs a terem no mínimo 16px para evitar o zoom agressivo do iOS */
   input {
     font-family: 'Inter', 'Segoe UI', sans-serif;
     font-size: 16px !important; 

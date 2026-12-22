@@ -124,7 +124,7 @@ export default function Helpdesk() {
     } catch (err) { toast.error("Erro ao atualizar status."); }
   }
 
-  // 🔥 PROTEÇÃO VISUAL: Bloqueia a tela se o dossiê ainda não existir no CRM do Escritório!
+  // PROTEÇÃO VISUAL: Bloqueia a tela se o dossiê ainda não existir no CRM do Escritório!
   if (isClient && clients && !myClientRecord && !tickets) {
     return (
       <Container style={{ textAlign: 'center', padding: 60 }}>

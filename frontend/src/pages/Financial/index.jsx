@@ -114,14 +114,13 @@ return filtered.filter(t => {
             const matchesSearch = searchTerm === '' || titleMatch || clientMatch;
             const matchesCategory = filterCategory === 'Todos' || t.category === filterCategory;
             
-            // 🔥 A LÓGICA DO NOVO FILTRO DE STATUS
+            // A LÓGICA DO NOVO FILTRO DE STATUS
             const matchesStatus = statusFilter === 'Todos' || 
                                  (statusFilter === 'Pendentes' && t.status !== 'PAGO') || 
                                  (statusFilter === 'Pagos' && t.status === 'PAGO');
                                  
             return matchesSearch && matchesCategory && matchesStatus;
         });
-    // 🔥 CORREÇÃO: statusFilter adicionado na lista abaixo!
     }, [transactions, searchTerm, filterCategory, clientFilter, isClient, statusFilter]);
 
 const filteredSummary = useMemo(() => {
@@ -304,7 +303,7 @@ function toggleSelectAll() {
                       <SlidersHorizontal size={18} /> {showFilters ? 'Esconder filtros' : 'Filtros'}
                     </SecondaryButton>
                     
-                    {/* 🔥 O NOVO FILTRO DE CATEGORIAS EM FORMATO DROPDOWN */}
+                    {/* O NOVO FILTRO DE CATEGORIAS EM FORMATO DROPDOWN */}
                     <select 
                       className="extra"
                       value={filterCategory} 

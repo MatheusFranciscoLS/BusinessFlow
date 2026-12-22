@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import api from '../services/api';
-import toast from 'react-hot-toast'; // 🔥 1. Adicionámos o toast para o aviso visual
+import toast from 'react-hot-toast'; // 1. Adicionámos o toast para o aviso visual
 
 const AuthContext = createContext({});
 
@@ -11,7 +11,7 @@ export function AuthProvider({ children }) {
   const [companies, setCompanies] = useState([]);
   const [selectedCompany, setSelectedCompany] = useState(null);
 
-  // 🔥 2. Subimos o signOut para o topo para que o Intercetor possa usá-lo
+  // 2. Subimos o signOut para o topo para que o Intercetor possa usá-lo
   async function signOut() {
     await api.post('/auth/logout')?.catch(() => {}); // encerra a sessão no servidor e apaga o cookie
     localStorage.removeItem('@BusinessFlow:token');
@@ -61,7 +61,7 @@ export function AuthProvider({ children }) {
 
     loadStorageData();
 
-    // 🔥 3. A MÁGICA DA UX: O Intercetor inserido com segurança na sua arquitetura
+    // 3. A DA UX: O Intercetor inserido com segurança na sua arquitetura
     const interceptor = api.interceptors.response.use(
       response => response,
       error => {

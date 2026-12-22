@@ -61,7 +61,7 @@ export async function create(req, res) {
         },
       });
 
-      // 🔥 2. ESPIÃO: Alarme disparado na criação simples
+      // 2. Alarme disparado na criação simples
       await registerLog(
         companyId,
         currentUser,
@@ -77,7 +77,7 @@ export async function create(req, res) {
         numInstallments,
       );
 
-      // 🔥 2. ESPIÃO: Alarme disparado na criação do contrato em lote
+      // 2. Alarme disparado na criação do contrato em lote
       await registerLog(
         companyId,
         currentUser,
@@ -97,7 +97,7 @@ export async function create(req, res) {
 
 export async function getAll(req, res) {
   try {
-    // 🔥 1. Capturamos page e limit da URL (Por defeito: Traz os últimos 50)
+    // 1. Capturamos page e limit da URL (Por defeito: Traz os últimos 50)
     const { month, year, page = 1, limit } = req.query;
     const companyId = req.companyId;
 
@@ -118,7 +118,7 @@ export async function getAll(req, res) {
       whereClause.date = { gte: startDate, lte: endDate };
     }
 
-    // 🔥 2. Matemática da Paginação
+    // 2. Matemática da Paginação
     // Sem "limit" na URL devolve tudo (até o teto). As telas somam e concilam em cima desta
     // lista, então cortar em 50 deixava os totais errados em meses com mais lançamentos.
     const take = limit
@@ -126,7 +126,7 @@ export async function getAll(req, res) {
       : MAX_PAGE_SIZE;
     const skip = (Math.max(parseInt(page) || 1, 1) - 1) * take;
 
-    // 🔥 3. Execução Paralela: Busca os registos E conta o total ao mesmo tempo
+    // 3. Execução Paralela: Busca os registos E conta o total ao mesmo tempo
     const [transactions, total] = await Promise.all([
       prisma.transaction.findMany({
         where: whereClause,
@@ -138,7 +138,7 @@ export async function getAll(req, res) {
       prisma.transaction.count({ where: whereClause }),
     ]);
 
-    // 🔥 4. Injeta os metadados nos Headers (Invisível, mas pronto para o Front-end ler no futuro)
+    // 4. Injeta os metadados nos Headers (Invisível, mas pronto para o Front-end ler no futuro)
     res.set("X-Total-Count", total);
     res.set("X-Total-Pages", Math.ceil(total / take));
     res.set("X-Current-Page", page);
@@ -209,7 +209,7 @@ export async function update(req, res) {
     // Anexo novo substitui o antigo, que sai do banco.
     if (req.file) await deleteStoredFile(existingTx.fileUrl);
 
-    // 🔥 3. ESPIÃO: Regista quem alterou e qual era o título antigo
+    // 3. Regista quem alterou e qual era o título antigo
     await registerLog(
       companyId,
       req.actor,
@@ -246,7 +246,7 @@ export async function remove(req, res) {
     await deleteStoredFile(existingTx.fileUrl);
     await deleteStoredFile(existingTx.receiptUrl);
 
-    // 🔥 4. ESPIÃO: A ação mais perigosa do sistema está agora totalmente blindada!
+    // 4. A ação mais perigosa do sistema está agora totalmente blindada!
     await registerLog(
       companyId,
       req.actor,

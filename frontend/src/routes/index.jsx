@@ -1,5 +1,4 @@
 import React, { lazy } from 'react';
-// 👇 AQUI ESTAVA O ERRO! Adicionei o 'Navigate' na importação!
 import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
@@ -57,7 +56,7 @@ const AppRoutes = () => {
 
         <Routes>
           {/* ================================================== */}
-          {/* GRUPO 1: PÁGINAS PÚBLICAS (SEM LAYOUT)             */}
+          {/* GRUPO 1: PÁGINAS PÚBLICAS (SEM LAYOUT) */}
           {/* ================================================== */}
 
           <Route path="/" element={

@@ -5,7 +5,7 @@ export async function getLogs(req, res) {
   try {
     const companyId = req.companyId;
 
-    // 🔥 Proteção Máxima: Apenas o Gestor (ADMIN) pode ver a Caixa Preta!
+    // Proteção Máxima: Apenas o Gestor (ADMIN) pode ver a Caixa Preta!
     if (req.user?.role === "CLIENT" || req.query.role === "CLIENT") {
       return res
         .status(403)

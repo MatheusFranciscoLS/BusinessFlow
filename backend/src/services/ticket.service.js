@@ -30,7 +30,7 @@ export async function createTicket(data) {
   });
 }
 
-// 🔥 Fechadura Zero Trust
+// Fechadura Zero Trust
 export async function getTickets(
   companyId,
   role,

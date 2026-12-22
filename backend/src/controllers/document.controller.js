@@ -2,7 +2,7 @@ import * as documentService from "../services/document.service.js";
 import { saveUploadedFile, deleteStoredFile, sendStoredFile } from "../services/file.service.js";
 import { sendDocumentNotification } from "../services/email.service.js";
 import prisma from "../config/prisma.js";
-import { registerLog } from "../services/audit.service.js"; // 🔥 1. Importamos a Caixa Preta
+import { registerLog } from "../services/audit.service.js"; // 1. Importamos a Caixa Preta
 
 
 export async function create(req, res) {
@@ -29,7 +29,7 @@ export async function create(req, res) {
       fileUrl,
     );
 
-    // 🔥 2. ESPIÃO: Alarme disparado no Upload!
+    // 2. Alarme disparado no Upload!
     await registerLog(
       req.companyId,
       req.actor,
@@ -82,7 +82,7 @@ export async function getAll(req, res) {
 
 export async function remove(req, res) {
   try {
-    // 🔥 Precisamos descobrir o nome do documento ANTES de o apagar, para podermos dedurar no log!
+    // Precisamos descobrir o nome do documento ANTES de o apagar, para podermos dedurar no log!
     const existingDoc = await prisma.document.findFirst({
       where: { id: req.params.id, companyId: req.companyId },
     });
@@ -93,7 +93,7 @@ export async function remove(req, res) {
     await documentService.deleteDocument(req.companyId, req.params.id);
     await deleteStoredFile(existingDoc.fileUrl);
 
-    // 🔥 3. ESPIÃO: Alarme disparado na exclusão do arquivo!
+    // 3. Alarme disparado na exclusão do arquivo!
     await registerLog(
       req.companyId,
       req.actor,
@@ -160,7 +160,7 @@ export async function sign(req, res) {
       ipAddress
     );
 
-    // 🕵️ ESPIÃO: Grava na Caixa Preta que o documento tem valor legal agora
+    // Grava na Caixa Preta que o documento tem valor legal agora
     await registerLog(
       req.companyId,
       req.actor,

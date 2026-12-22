@@ -6,7 +6,7 @@ import { requireSocio } from "../middlewares/roles.js";
 
 const router = Router();
 
-// 🔥 INTERCEPTOR ZERO TRUST: Bloqueia utilizadores com o cargo "CLIENT"
+// INTERCEPTOR ZERO TRUST: Bloqueia utilizadores com o cargo "CLIENT"
 const requireAdmin = (req, res, next) => {
   const role = req.user?.role || req.query.role;
   if (role === "CLIENT") {

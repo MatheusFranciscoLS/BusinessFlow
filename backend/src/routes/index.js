@@ -7,9 +7,9 @@ import transactionRoutes from "./transaction.routes.js";
 import dashboardRoutes from "./dashboard.routes.js";
 import profileRoutes from "./profile.routes.js";
 import companyRoutes from "./company.routes.js";
-import taskRoutes from "./task.routes.js"; // 🔥 O Kanban
-import ticketRoutes from "./ticket.routes.js"; // 🔥 O Helpdesk
-import documentRoutes from "./document.routes.js"; // 🔥 O Cofre Digital
+import taskRoutes from "./task.routes.js"; // O Kanban
+import ticketRoutes from "./ticket.routes.js"; // O Helpdesk
+import documentRoutes from "./document.routes.js"; // O Cofre Digital
 import ofxRoutes from "./ofx.routes.js";
 import auditRoutes from "./audit.routes.js";
 import reconciliationRoutes from "./reconciliation.routes.js";
@@ -24,14 +24,12 @@ import homeRoutes from "./home.routes.js";
 const router = Router();
 
 router.get("/", (req, res) => {
-  res.json({ message: "API BusinessFlow a funcionar 🚀 (Segurança Máxima)" });
+  res.json({ message: "API BusinessFlow no ar" });
 });
 
 router.use("/auth", authRoutes);
 router.use("/companies", companyRoutes);
 router.use("/clients", clientRoutes);
-// router.use("/products", productRoutes); <- REMOVIDO!
-// router.use("/appointments", appointmentRoutes); <- REMOVIDO!
 router.use("/transactions", transactionRoutes);
 router.use("/dashboard", dashboardRoutes);
 router.use("/profile", profileRoutes);

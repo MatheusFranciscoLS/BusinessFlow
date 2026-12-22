@@ -7,7 +7,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
-// 🛡️ A VACINA DEFINITIVA: Cria a pasta ANTES do Multer ser configurado
+// A Cria a pasta ANTES do Multer ser configurado
 const avatarFolder = path.resolve("uploads", "avatars");
 
 if (!fs.existsSync(avatarFolder)) {
