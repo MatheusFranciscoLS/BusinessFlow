@@ -2,8 +2,8 @@
 # Só roda depois de criados os dois segredos em Settings > Secrets and variables > Actions:
 #   BACKUP_DATABASE_URL  endereço do banco (na Neon, a conexão sem "pooler")
 #   BACKUP_PASSPHRASE    senha longa que abre a cópia. Sem ela a cópia não serve: guarde fora do GitHub.
-# Este repositório é público: o arquivo pode ser baixado por qualquer conta do GitHub, e quem
-# protege os dados é a senha. Use uma frase longa e aleatória (25 caracteres ou mais).
+# Só copia com o repositório PRIVADO: num repositório público, qualquer conta do GitHub baixaria
+# o arquivo com os dados dos clientes. Use uma frase longa e aleatória (25 caracteres ou mais).
 #
 # Para abrir:  gpg --output banco.dump --decrypt banco.dump.gpg
 # Para restaurar num banco vazio (pg_restore 18):  pg_restore --no-owner --dbname "ENDERECO" banco.dump
@@ -26,7 +26,11 @@ jobs:
       - name: Conferir se a cópia foi ligada
         id: ligada
         run: |
-          if [ -z "$BACKUP_DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+          # Sem login, o GitHub só esconde (404) um repositório privado. Qualquer outra resposta: não copia.
+          visivel=$(curl -s -o /dev/null -w '%{http_code}' "https://api.github.com/repos/$GITHUB_REPOSITORY" || true)
+          if [ "$visivel" != 404 ]; then
+            echo "::warning::Cópia desligada: o repositório precisa ser privado (resposta $visivel)."
+          elif [ -z "$BACKUP_DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
             echo "::warning::Cópia desligada: faltam os segredos BACKUP_DATABASE_URL e BACKUP_PASSPHRASE."
           elif [ ${#BACKUP_PASSPHRASE} -lt 25 ]; then
             echo "::error::A BACKUP_PASSPHRASE precisa de 25 caracteres ou mais."; exit 1
@@ -45,5 +49,5 @@ jobs:
         with:
           name: banco-${{ github.run_id }}
           path: banco.dump.gpg
-          retention-days: 90
+          retention-days: 30
           if-no-files-found: error
