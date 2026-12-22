@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import styled, { keyframes } from 'styled-components';
 import {
   Plus, Search, FileText, ChevronLeft, ChevronRight, CheckCircle, Repeat,
-  Link as LinkIcon, ShieldAlert, Download, SlidersHorizontal
+  Link as LinkIcon, ShieldAlert, Download, SlidersHorizontal, MoreHorizontal
 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
@@ -47,6 +47,7 @@ export default function Financial() {
     const [filterCategory, setFilterCategory] = useState('Todos');
     const [statusFilter, setStatusFilter] = useState('Todos');
     const [showFilters, setShowFilters] = useState(false);
+    const [showOptions, setShowOptions] = useState(false);
     const [clientFilter, setClientFilter] = useState(''); 
 
     // Vindo da busca: mostra o histórico todo, para o lançamento não ficar escondido em outro mês.
@@ -259,28 +260,31 @@ function toggleSelectAll() {
         <Page>
             <PageHeader>
                 <h1>Financeiro</h1>
-                    <HeaderActions>
+                    <HeaderActions data-open={showOptions}>
                         {!isClient && (
-                          <SecondaryButton type="button" onClick={() => { setIsOfxModalOpen(true); }}>
+                          <SecondaryButton type="button" className="extra" onClick={() => { setIsOfxModalOpen(true); }}>
                             <LinkIcon size={18} /> Conciliar Extrato (OFX)
                           </SecondaryButton>
                         )}
                         {!isClient && !showAllTime && (
-                          <SecondaryButton type="button" onClick={handleGenerateFees}>
+                          <SecondaryButton type="button" className="extra" onClick={handleGenerateFees}>
                             <Repeat size={18} /> Gerar honorários do mês
                           </SecondaryButton>
                         )}
-                        <SecondaryButton type="button" onClick={() => exportCSV(reportData)} disabled={!transactions}>
+                        <SecondaryButton type="button" className="extra" onClick={() => exportCSV(reportData)} disabled={!transactions}>
                           <Download size={18} /> Excel (CSV)
                         </SecondaryButton>
-                        <SecondaryButton type="button" onClick={() => exportPDF(reportData)} disabled={!transactions}>
+                        <SecondaryButton type="button" className="extra" onClick={() => exportPDF(reportData)} disabled={!transactions}>
                           <FileText size={18} /> Relatório PDF
                         </SecondaryButton>
                         {!isClient && (
-                          <PrimaryButton type="button" onClick={handleOpenNew} disabled={!transactions}>
+                          <PrimaryButton type="button" className="main" onClick={handleOpenNew} disabled={!transactions}>
                             <Plus size={20} /> Nova Transação
                           </PrimaryButton>
                         )}
+                        <SecondaryButton type="button" className="toggle" aria-expanded={showOptions} onClick={() => setShowOptions(!showOptions)}>
+                          <MoreHorizontal size={18} /> {showOptions ? 'Menos opções' : 'Mais opções'}
+                        </SecondaryButton>
                     </HeaderActions>
             </PageHeader>
 
