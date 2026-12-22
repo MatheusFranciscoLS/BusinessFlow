@@ -129,7 +129,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                                     ) : <span style={{ color: 'var(--fg-a0aec0, #a0aec0)', fontSize: 12 }}>-</span>
                                 )
                             ) : (
-                                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 16 /* Aumentámos o gap para segurança dos dedos */ }}>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 6, minWidth: 110 }}>
                                     {isNotPaid && displayAsIncome && (
                                         <ActionButton onClick={() => onPix(t)} color="var(--fg-38a169, #38a169)" title="Pix copia e cola"><QrCode size={18} /></ActionButton>
                                     )}
