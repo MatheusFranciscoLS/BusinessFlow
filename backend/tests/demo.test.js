@@ -28,8 +28,8 @@ const asDemo = async (profile) => {
 
 describe("carga da demonstração", () => {
   it("cria o escritório fictício com todas as áreas preenchidas", async () => {
-    expect(summary).toMatchObject({ clients: 12, documents: 5, tickets: 3 });
-    expect(summary.transactions).toBeGreaterThan(80);
+    expect(summary).toMatchObject({ clients: 40, documents: 69, tickets: 24 });
+    expect(summary.transactions).toBeGreaterThan(800);
     expect(summary.obligationTasks).toBeGreaterThan(0);
 
     const [tasks, logs, members, files] = await Promise.all([
@@ -41,7 +41,7 @@ describe("carga da demonstração", () => {
     expect(tasks).toBeGreaterThan(4);
     expect(logs).toBeGreaterThan(0);
     expect(members).toBe(1);
-    expect(files).toBe(5);
+    expect(files).toBe(69);
   });
 
   it("carregar de novo não duplica e não encosta nos dados reais", async () => {
@@ -113,7 +113,7 @@ describe("a demonstração é somente leitura e isolada", () => {
       ),
     );
     expect(reads.map((r) => r.status)).toEqual([200, 200, 200, 200, 200, 200, 200, 200]);
-    expect(reads[0].body).toHaveLength(12);
+    expect(reads[0].body).toHaveLength(40);
   });
 
   it("recusa qualquer alteração: criar, editar, apagar, assinar, trocar senha", async () => {
