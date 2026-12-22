@@ -20,7 +20,7 @@ import {
   Container, Header, GridTop, StatCard, MainGrid, Panel, ListItem, ActionGrid, ActionShortcut,
   ClientAlertBanner, ClientPromoPanel
 } from './styles';
-import { PageHeader } from '../../components/ui';
+import { PageHeader, Waiting } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -36,9 +36,9 @@ export default function Dashboard() {
     : null;
 
   const { data: clients } = useSWR(isClient && queryCompany ? `/clients?companyId=${queryCompany}` : null, fetcher);
-  const { data: summary } = useSWR(secureQuery ? `/dashboard/summary${secureQuery}` : null, fetcher);
-  const { data: tasks } = useSWR(secureQuery ? `/tasks${secureQuery}` : null, fetcher);
-  const { data: transactions } = useSWR(secureQuery ? `/transactions${secureQuery}` : null, fetcher);
+  const { error: summaryError, data: summary } = useSWR(secureQuery ? `/dashboard/summary${secureQuery}` : null, fetcher);
+  const { error: tasksError, data: tasks } = useSWR(secureQuery ? `/tasks${secureQuery}` : null, fetcher);
+  const { error: transError, data: transactions } = useSWR(secureQuery ? `/transactions${secureQuery}` : null, fetcher);
 
   // Lógica do Cliente (Faturas Pendentes)
   const pendingClientBills = useMemo(() => {
@@ -190,7 +190,7 @@ export default function Dashboard() {
   }
 
   if (!summary || !metrics || !transactions) {
-    return <Container><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 40, textAlign: 'center' }}>Compilando indicadores estratégicos...</p></Container>;
+    return <Container><Waiting error={summaryError || tasksError || transError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 40, textAlign: 'center' }}>Compilando indicadores estratégicos...</p></Waiting></Container>;
   }
 
   // ==========================================

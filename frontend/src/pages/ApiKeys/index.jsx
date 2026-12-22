@@ -3,12 +3,12 @@ import useSWR from 'swr';
 import api from '../../services/api';
 import toast from 'react-hot-toast';
 import { Key, Plus, Copy, Trash2, ShieldCheck } from 'lucide-react';
-import { Page, PageHeader } from '../../components/ui';
+import { Page, PageHeader, Waiting } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
 export default function ApiKeys() {
-    const { data: keys, mutate } = useSWR('/apikeys', fetcher);
+    const { error: keysError, data: keys, mutate } = useSWR('/apikeys', fetcher);
     const [newKeyName, setNewKeyName] = useState('');
     const [isGenerating, setIsGenerating] = useState(false);
 
@@ -78,7 +78,7 @@ export default function ApiKeys() {
             </div>
 
             <div style={{ display: 'grid', gap: '16px' }}>
-                {!keys ? <p>Carregando chaves...</p> : keys.length === 0 ? <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Nenhuma chave ativa.</p> : (
+                {!keys ? <Waiting error={keysError}><p>Carregando chaves...</p></Waiting> : keys.length === 0 ? <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Nenhuma chave ativa.</p> : (
                     keys.map(k => (
                         <div key={k.id} style={{ background: 'var(--bg-ffffff, white)', padding: '20px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
                             <div>

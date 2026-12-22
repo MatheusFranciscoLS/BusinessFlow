@@ -5,18 +5,18 @@ import api from '../../services/api';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../contexts/AuthContext';
 import { 
-  Calendar, Plus, Clock, AlertTriangle, Zap, Building2, 
-  CheckCircle, ListTodo, DollarSign, ArrowDownCircle, ArrowUpCircle, Receipt, Repeat,
-  Trash2, ArrowRight, MoreHorizontal
+  Plus, Clock, AlertTriangle, Zap, Building2, 
+  CheckCircle, ListTodo, DollarSign, ArrowDownCircle, ArrowUpCircle, Receipt,
+  Trash2, ArrowRight, MoreHorizontal, Repeat
 } from 'lucide-react';
 
 import {
   Container, ActionGroup, CardsGrid, StatCard,
   TabsContainer, TabButton, KanbanBoard, Column, ColumnHeader, Card,
-  RadarGrid, RadarCard, ModalOverlay, ModalContent, FormGroup,
-  FormRow
+  RadarGrid, RadarCard, 
 } from './styles';
-import { PageHeader, PrimaryButton, SecondaryButton } from '../../components/ui';
+import { PageHeader, PrimaryButton, SecondaryButton, Waiting } from '../../components/ui';
+import TaskModal from './TaskModal';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -54,8 +54,8 @@ export default function Agenda() {
   // O backend extrai a identidade do token!
   const queryParams = queryCompany ? `?companyId=${queryCompany}` : null;
 
-  const { data: tasks, mutate: mutateTasks } = useSWR(queryParams ? `/tasks${queryParams}` : null, fetcher);
-  const { data: allTransactions, mutate: mutateTrans } = useSWR(queryParams ? `/transactions${queryParams}` : null, fetcher);
+  const { error: tasksError, data: tasks, mutate: mutateTasks } = useSWR(queryParams ? `/tasks${queryParams}` : null, fetcher);
+  const { error: transError, data: allTransactions, mutate: mutateTrans } = useSWR(queryParams ? `/transactions${queryParams}` : null, fetcher);
   
   const visibleTasks = useMemo(() => tasks || [], [tasks]);
   
@@ -67,10 +67,7 @@ export default function Agenda() {
 
   const [activeTab, setActiveTab] = useState('KANBAN');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [form, setForm] = useState({ title: '', description: '', priority: 'NORMAL', dueDate: '', clientId: '' });
   const [isScanning, setIsScanning] = useState(false);
-  const [isRecurring, setIsRecurring] = useState(false);
-  const [installments, setInstallments] = useState(1);
 
   const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
 
@@ -97,20 +94,6 @@ export default function Agenda() {
     }
   };
 
-  const todayStr = new Date().toLocaleDateString('en-CA');
-
-  async function handleCreateTask(e) {
-    e.preventDefault();
-    const tId = toast.loading("Criando prazo...");
-    try {
-      // AQUI ENVIAMOS A ORDEM DE REPETIÇÃO PARA O SERVIDOR!
-      await api.post('/tasks', { ...form, companyId: queryCompany, installments: isRecurring ? installments : 1 });
-      toast.success("Obrigação criada!", { id: tId });
-      setIsModalOpen(false);
-      setForm({ title: '', description: '', priority: 'NORMAL', dueDate: '', clientId: '' });
-      mutateTasks();
-    } catch (err) { toast.error("Erro ao criar obrigação.", { id: tId }); }
-  }
 
   async function handleDeleteTask(taskId) {
     if(!window.confirm("Apagar esta obrigação do quadro?")) return;
@@ -276,7 +259,7 @@ export default function Agenda() {
       {activeTab === 'KANBAN' && (
         <div style={{ marginBottom: 40 }}>
           {!tasks ? (
-            <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando quadro fiscal...</p>
+            <Waiting error={tasksError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando quadro fiscal...</p></Waiting>
           ) : (
             <KanbanBoard>
               {COLUMNS.map(col => (
@@ -346,7 +329,7 @@ export default function Agenda() {
       {activeTab === 'BPO' && (
         <div>
           {!allTransactions ? (
-             <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando radar financeiro...</p>
+             <Waiting error={transError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando radar financeiro...</p></Waiting>
           ) : pendingTransactions.length === 0 ? (
             <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-c6f6d5, #c6f6d5)', padding: 24, borderRadius: 12, color: 'var(--fg-22543d, #22543d)', display: 'flex', alignItems: 'center', gap: 12 }}>
               <CheckCircle size={24} /> <strong>Excelente!</strong> Não existem pendências financeiras para o período.
@@ -411,74 +394,7 @@ export default function Agenda() {
 
       {/* MODAL KANBAN */}
       {isModalOpen && !isClient && (
-        <ModalOverlay role="dialog" aria-modal="true" aria-label="Obrigação">
-          <ModalContent>
-            <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-2d3748, #2d3748)' }}>
-              <Calendar color="var(--fg-3182ce, #2563eb)" /> Agendar Obrigação Fiscal
-            </h2>
-            <form onSubmit={handleCreateTask}>
-              <FormGroup>
-                <label>Título da Obrigação</label>
-                <input value={form.title} onChange={e => setForm({...form, title: e.target.value})} required placeholder="Ex: Enviar DAS Simples Nacional" />
-              </FormGroup>
-
-              <FormGroup>
-                <label>Vincular a Cliente (Opcional)</label>
-                <select value={form.clientId} onChange={e => setForm({...form, clientId: e.target.value})}>
-                  <option value="">Obrigação Interna da Agência...</option>
-                  {clients?.map(c => <option key={c.id} value={c.id}>{c.fullName}</option>)}
-                </select>
-              </FormGroup>
-              
-              <FormRow>
-                <FormGroup>
-                  <label>Data de Vencimento</label>
-                  <input 
-                    type="date" 
-                    min={todayStr} 
-                    value={form.dueDate} 
-                    onChange={e => setForm({...form, dueDate: e.target.value})} 
-                    required 
-                  />
-                </FormGroup>
-                
-                <FormGroup>
-                  <label>Prioridade</label>
-                  <select value={form.priority} onChange={e => setForm({...form, priority: e.target.value})}>
-                    <option value="BAIXA">Baixa</option>
-                    <option value="NORMAL">Normal</option>
-                    <option value="ALTA">Alta</option>
-                    <option value="URGENTE">Urgente</option>
-                  </select>
-                </FormGroup>
-              </FormRow>
-
-              <div style={{ background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-edf2f7, #edf2f7)', padding: '16px', borderRadius: '8px', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 600, color: 'var(--fg-2d3748, #2d3748)' }}>
-                  <input type="checkbox" checked={isRecurring} onChange={(e) => setIsRecurring(e.target.checked)} style={{ width: '18px', height: '18px' }} />
-                  <Repeat size={18} color="var(--fg-3182ce, #2563eb)" /> Tornar esta obrigação recorrente (Mensal)
-                </label>
-                {isRecurring && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '26px' }}>
-                    <span style={{ fontSize: '13px', color: 'var(--fg-4a5568, #4a5568)' }}>Gerar prazos para os próximos</span>
-                    <input type="number" min="2" max="60" value={installments} onChange={(e) => setInstallments(e.target.value)} style={{ width: '80px', padding: '8px', borderRadius: '6px', border: '1px solid var(--bd-cbd5e0, #cbd5e0)' }} />
-                    <span style={{ fontSize: '13px', color: 'var(--fg-4a5568, #4a5568)' }}>meses</span>
-                  </div>
-                )}
-              </div>
-
-              <FormGroup>
-                <label>Instruções / Notas</label>
-                <textarea rows="3" value={form.description} onChange={e => setForm({...form, description: e.target.value})} placeholder="Observações para a equipe (opcional)..." style={{ fontFamily: 'inherit' }} />
-              </FormGroup>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 24 }}>
-                <button type="button" onClick={() => setIsModalOpen(false)} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
-                <button type="submit" style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Salvar no Quadro</button>
-              </div>
-            </form>
-          </ModalContent>
-        </ModalOverlay>
+        <TaskModal clients={clients} companyId={queryCompany} onClose={() => setIsModalOpen(false)} onSaved={mutateTasks} />
       )}
     </Container>
   );

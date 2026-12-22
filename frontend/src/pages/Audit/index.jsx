@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import api from '../../services/api';
 import { Loader2 } from 'lucide-react';
 import { Container, LogTable, TableHeader, LogRow, Badge, TextCol } from './styles';
-import { PageHeader } from '../../components/ui';
+import { PageHeader, Waiting } from '../../components/ui';
 
 const ACTION_LABEL = { CREATE: 'Criou', UPDATE: 'Alterou', DELETE: 'Excluiu', DOWNLOAD: 'Baixou' };
 
 export default function Audit() {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function loadLogs() {
@@ -16,7 +17,7 @@ export default function Audit() {
         const response = await api.get('/audit');
         setLogs(response.data);
       } catch (error) {
-        console.error("Erro ao carregar auditoria", error);
+        setError(error);
       } finally {
         setLoading(false);
       }
@@ -49,13 +50,15 @@ export default function Audit() {
           <div>Detalhes do Evento</div>
         </TableHeader>
 
+        <Waiting error={error} />
+
         {loading && (
           <div style={{ padding: '40px', textAlign: 'center', color: 'var(--fg-94a3b8, #94a3b8)' }}>
             <Loader2 size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto' }} />
           </div>
         )}
 
-        {!loading && logs.length === 0 && (
+        {!loading && !error && logs.length === 0 && (
           <div style={{ padding: '40px', textAlign: 'center', color: 'var(--fg-94a3b8, #94a3b8)' }}>
             Nenhum evento registrado ainda na caixa preta.
           </div>

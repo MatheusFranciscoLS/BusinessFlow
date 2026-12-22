@@ -51,19 +51,19 @@ export default function Register() {
           <Form onSubmit={handleRegister}>
             <FormRow>
               <InputGroup>
-                <label>Nome Completo</label>
-                <input value={name} onChange={e => setName(e.target.value)} placeholder="Sócio ou Gestor" />
+                <label htmlFor="cadastro-nome-completo">Nome Completo</label>
+                <input id="cadastro-nome-completo" value={name} onChange={e => setName(e.target.value)} placeholder="Sócio ou Gestor" />
               </InputGroup>
 
               <InputGroup>
-                <label>Escritório</label>
-                <input value={agencyName} onChange={e => setAgencyName(e.target.value)} placeholder="Nome da Agência" />
+                <label htmlFor="cadastro-escritorio">Escritório</label>
+                <input id="cadastro-escritorio" value={agencyName} onChange={e => setAgencyName(e.target.value)} placeholder="Nome da Agência" />
               </InputGroup>
             </FormRow>
 
             <InputGroup>
-              <label>E-mail Corporativo</label>
-              <input 
+              <label htmlFor="cadastro-e-mail-corporativo">E-mail Corporativo</label>
+              <input id="cadastro-e-mail-corporativo" 
   type="email" 
   value={email} 
   onChange={e => setEmail(e.target.value.trim().toLowerCase())} 
@@ -72,8 +72,8 @@ export default function Register() {
             </InputGroup>
 
             <InputGroup>
-              <label>Senha Mestre de Acesso</label>
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo 6 caracteres" />
+              <label htmlFor="cadastro-senha-mestre-de">Senha Mestre de Acesso</label>
+              <input id="cadastro-senha-mestre-de" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo 6 caracteres" />
             </InputGroup>
 
             <Button type="submit" disabled={loading} style={{ marginTop: 8 }}>

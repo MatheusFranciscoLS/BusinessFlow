@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { ArrowDownCircle, ArrowUpCircle, Repeat } from 'lucide-react';
 import api from '../../services/api';
 import { ModalOverlay, ModalContent, FormGroup, TransactionTypeContainer, RadioBox, ModalActions, FormRow } from './styles';
+import { useEsc } from '../../utils/useEsc';
 
 const selectStyle = { padding: '0 40px 0 16px', borderRadius: '8px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', background: 'var(--bg-f7fafc, #f7fafc) url("data:image/svg+xml;utf8,<svg fill=\'%23a0aec0\' height=\'24\' viewBox=\'0 0 24 24\' width=\'24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/><path d=\'M0 0h24v24H0z\' fill=\'none\'/></svg>") no-repeat right 12px center', WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none', cursor: 'pointer' };
 
@@ -66,6 +67,8 @@ export default function TransactionModal({ transaction, clients, categories, com
     }
     }
 
+    useEsc(isSubmitting ? null : onClose);
+
     return (
         <ModalOverlay role="dialog" aria-modal="true" aria-label="Lançamento">
             <ModalContent style={{ maxWidth: 650 }}>
@@ -84,19 +87,19 @@ export default function TransactionModal({ transaction, clients, categories, com
                     {/* 1ª LINHA: Descrição e Valor */}
                     <FormRow $columns="2fr 1fr">
                       <FormGroup>
-                        <label>Descrição do Lançamento *</label>
-                        <input value={title} onChange={e => setTitle(e.target.value)} required placeholder="Ex: Honorários Mensais" />
+                        <label htmlFor="lancamento-descricao-do-lancamento">Descrição do Lançamento *</label>
+                        <input id="lancamento-descricao-do-lancamento" value={title} onChange={e => setTitle(e.target.value)} required placeholder="Ex: Honorários Mensais" />
                       </FormGroup>
                       <FormGroup>
-                        <label>Valor (R$) *</label>
-                        <input type="number" step="0.01" value={price} onChange={e => setPrice(e.target.value)} required />
+                        <label htmlFor="lancamento-valor">Valor (R$) *</label>
+                        <input id="lancamento-valor" type="number" step="0.01" value={price} onChange={e => setPrice(e.target.value)} required />
                       </FormGroup>
                     </FormRow>
 
                     {/* CLIENTE: Ocupa a linha toda */}
                     <FormGroup>
-                      <label>Vincular a um Cliente (Opcional)</label>
-                      <select value={clientId} onChange={e => setClientId(e.target.value)} style={{ padding: '12px', borderRadius: '8px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', background: 'var(--bg-f7fafc, #f7fafc)' }}>
+                      <label htmlFor="lancamento-vincular-a-um">Vincular a um Cliente (Opcional)</label>
+                      <select id="lancamento-vincular-a-um" value={clientId} onChange={e => setClientId(e.target.value)} style={{ padding: '12px', borderRadius: '8px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', background: 'var(--bg-f7fafc, #f7fafc)' }}>
                         <option value="">Não vincular (Despesa Interna do Escritório)</option>
                         {clients?.map(c => (<option key={c.id} value={c.id}>{c.fullName}</option>))}
                       </select>
@@ -105,8 +108,8 @@ export default function TransactionModal({ transaction, clients, categories, com
                     {/* 2ª LINHA: Categoria e Data */}
                     <FormRow>
                       <FormGroup>
-                        <label>Categoria (Selecione ou digite uma nova) *</label>
-                        <input 
+                        <label htmlFor="lancamento-categoria">Categoria (Selecione ou digite uma nova) *</label>
+                        <input id="lancamento-categoria" 
                           list="categorias-dinamicas"
                           value={category} 
                           onChange={e => setCategory(e.target.value)} 
@@ -126,8 +129,8 @@ export default function TransactionModal({ transaction, clients, categories, com
                         </datalist>
                       </FormGroup>
                       <FormGroup>
-                        <label>Data de Vencimento *</label>
-                        <input type="date" value={date} onChange={e => setDate(e.target.value)} required />
+                        <label htmlFor="lancamento-data-de-vencimento">Data de Vencimento *</label>
+                        <input id="lancamento-data-de-vencimento" type="date" value={date} onChange={e => setDate(e.target.value)} required />
                       </FormGroup>
                     </FormRow>
 
@@ -151,8 +154,8 @@ export default function TransactionModal({ transaction, clients, categories, com
                     {/* 3ª LINHA: Situação e Meio de Pagamento */}
                     <FormRow>
                       <FormGroup>
-                        <label>Situação</label>
-                        <select value={status} onChange={e => setStatus(e.target.value)} style={selectStyle}>
+                        <label htmlFor="lancamento-situacao">Situação</label>
+                        <select id="lancamento-situacao" value={status} onChange={e => setStatus(e.target.value)} style={selectStyle}>
                           <option value="PAGO">Pago (Em Caixa)</option>
                           <option value="PENDENTE">Pendente</option>
                           <option value="ATRASADO">Atrasado</option>
@@ -160,8 +163,8 @@ export default function TransactionModal({ transaction, clients, categories, com
                         </select>
                       </FormGroup>
                       <FormGroup>
-                        <label>Meio de Pagamento</label>
-                        <select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value)} style={selectStyle}>
+                        <label htmlFor="lancamento-meio-de-pagamento">Meio de Pagamento</label>
+                        <select id="lancamento-meio-de-pagamento" value={paymentMethod} onChange={e => setPaymentMethod(e.target.value)} style={selectStyle}>
                           <option value="">Não informado</option>
                           <option value="PIX">PIX</option>
                           <option value="Boleto Bancário">Boleto</option>
@@ -171,8 +174,8 @@ export default function TransactionModal({ transaction, clients, categories, com
 
                     {/* COMPROVANTE */}
                     <FormGroup>
-                      <label>Comprovante (Imagem/PDF)</label>
-                      <input type="file" onChange={e => setFile(e.target.files[0])} accept="image/*,application/pdf" style={{ padding: 8, background: 'var(--bg-f7fafc, #f7fafc)' }}/>
+                      <label htmlFor="lancamento-comprovante">Comprovante (Imagem/PDF)</label>
+                      <input id="lancamento-comprovante" type="file" onChange={e => setFile(e.target.files[0])} accept="image/*,application/pdf" style={{ padding: 8, background: 'var(--bg-f7fafc, #f7fafc)' }}/>
                     </FormGroup>
 
                     {/* BOTÕES DE AÇÃO */}

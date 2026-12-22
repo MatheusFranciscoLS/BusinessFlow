@@ -125,8 +125,8 @@ export default function Login() {
           ) : (
           <Form onSubmit={handleLogin}>
             <InputGroup>
-              <label>E-mail Corporativo</label>
-              <input
+              <label htmlFor="entrar-e-mail-corporativo">E-mail Corporativo</label>
+              <input id="entrar-e-mail-corporativo"
   type="email"
   value={email}
   onChange={e => setEmail(e.target.value.trim().toLowerCase())}
@@ -135,8 +135,8 @@ export default function Login() {
             </InputGroup>
 
             <InputGroup>
-              <label>Senha de Acesso</label>
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" />
+              <label htmlFor="entrar-senha-de-acesso">Senha de Acesso</label>
+              <input id="entrar-senha-de-acesso" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" />
             </InputGroup>
 
 <Button type="submit" disabled={loading}>
