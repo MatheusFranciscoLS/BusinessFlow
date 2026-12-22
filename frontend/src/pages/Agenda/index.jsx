@@ -283,7 +283,7 @@ export default function Agenda() {
                           $isClient={isClient} 
                           draggable={!isClient} 
                           onDragStart={(e) => handleDragStart(e, task.id)}
-                          style={{ background: isOverdue ? 'var(--bg-fff5f5, #fff5f5)' : 'var(--bg-ffffff, white)', opacity: task.status === 'CONCLUIDO' ? 0.7 : 1 }}
+                          style={{ background: isOverdue ? 'var(--bg-fff5f5, #fff5f5)' : 'var(--bg-ffffff, white)', ...(task.status === 'CONCLUIDO' && { background: 'var(--bg-f7fafc, #f7fafc)', borderStyle: 'dashed' }) }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
                             <h2 style={{ margin: 0, color: isOverdue ? 'var(--fg-9b2c2c, #9b2c2c)' : 'var(--fg-2d3748, #2d3748)', fontSize: 15, fontWeight: 700 }}>{task.title}</h2>
