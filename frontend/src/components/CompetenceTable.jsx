@@ -43,46 +43,54 @@ const Table = styled.table`
   }
 `;
 
+// Cada célula vira [tom, texto]; sem tom é texto apagado. A tela e a exportação usam o mesmo texto.
 function obligationCell(cell) {
   switch (cell.status) {
-    case 'ok': return <StatusChip tone="ok">Concluída</StatusChip>;
-    case 'pendente': return <StatusChip tone="pendente">Vence {formatDate(cell.dueDate)}</StatusChip>;
-    case 'atrasado': return <StatusChip tone="atrasado">Atrasada</StatusChip>;
-    case 'sem_tarefa': return <StatusChip tone="aviso">Tarefa não gerada</StatusChip>;
-    default: return <Muted>não se aplica</Muted>;
+    case 'ok': return ['ok', 'Concluída'];
+    case 'pendente': return ['pendente', `Vence ${formatDate(cell.dueDate)}`];
+    case 'atrasado': return ['atrasado', 'Atrasada'];
+    case 'sem_tarefa': return ['aviso', 'Tarefa não gerada'];
+    default: return [null, 'não se aplica'];
   }
 }
 
 // "Fechado" = obrigações do regime entregues. Honorário é cobrança e fica em coluna à parte.
 function closingCell(cell) {
   switch (cell.status) {
-    case 'fechado': return <StatusChip tone="ok">Fechado</StatusChip>;
-    case 'aberto': return <StatusChip tone="pendente">Em aberto</StatusChip>;
-    case 'atrasado': return <StatusChip tone="atrasado">Atrasado</StatusChip>;
-    default: return <Muted>sem obrigação acompanhada</Muted>;
+    case 'fechado': return ['ok', 'Fechado'];
+    case 'aberto': return ['pendente', 'Em aberto'];
+    case 'atrasado': return ['atrasado', 'Atrasado'];
+    default: return [null, 'sem obrigação acompanhada'];
   }
 }
 
 function feeCell(cell) {
   switch (cell.status) {
-    case 'ok': return <StatusChip tone="ok">{cell.reconciled ? 'Pago, conciliado' : 'Pago'}</StatusChip>;
-    case 'pendente': return <StatusChip tone="pendente">A receber</StatusChip>;
-    case 'atrasado': return <StatusChip tone="atrasado">Em atraso</StatusChip>;
-    case 'sem_cobranca': return <StatusChip tone="aviso">Cobrança não gerada</StatusChip>;
-    default: return <Muted>sem honorário</Muted>;
+    case 'ok': return ['ok', cell.reconciled ? 'Pago, conciliado' : 'Pago'];
+    case 'pendente': return ['pendente', 'A receber'];
+    case 'atrasado': return ['atrasado', 'Em atraso'];
+    case 'sem_cobranca': return ['aviso', 'Cobrança não gerada'];
+    default: return [null, 'sem honorário'];
   }
 }
 
 function documentsCell(cell) {
   if (cell.requested) {
     const done = cell.received === cell.requested;
-    return <StatusChip tone={done ? 'ok' : 'pendente'}>{cell.received} de {cell.requested} recebidos</StatusChip>;
+    return [done ? 'ok' : 'pendente', `${cell.received} de ${cell.requested} recebidos`];
   }
-  if (!cell.count) return <Muted>nenhum</Muted>;
-  return <StatusChip tone="aviso">{cell.count === 1 ? '1 documento' : `${cell.count} documentos`}</StatusChip>;
+  if (!cell.count) return [null, 'nenhum'];
+  return ['aviso', cell.count === 1 ? '1 documento' : `${cell.count} documentos`];
 }
 
 const RENDER = { fechamento: closingCell, das: obligationCell, dctfweb: obligationCell, honorario: feeCell, documentos: documentsCell };
+
+export const cellText = (key, cell) => RENDER[key](cell)[1];
+
+function renderCell(key, cell) {
+  const [tone, text] = RENDER[key](cell);
+  return tone ? <StatusChip tone={tone}>{text}</StatusChip> : <Muted>{text}</Muted>;
+}
 
 // Quem precisa de atenção primeiro: atraso, depois o que falta gerar, depois o que está em andamento.
 const PRIORITY = { atrasado: 0, sem_tarefa: 1, sem_cobranca: 1, pendente: 2 };
@@ -116,7 +124,7 @@ export default function CompetenceTable({ data, limit }) {
                 <small>{row.client.regime || 'Regime não informado'}</small>
               </th>
               {data.columns.map((col) => (
-                <td key={col.key} data-label={col.label} className={row.cells[col.key].status === 'na' && col.key !== 'fechamento' ? 'skip' : undefined}>{RENDER[col.key](row.cells[col.key])}</td>
+                <td key={col.key} data-label={col.label} className={row.cells[col.key].status === 'na' && col.key !== 'fechamento' ? 'skip' : undefined}>{renderCell(col.key, row.cells[col.key])}</td>
               ))}
             </tr>
           ))}

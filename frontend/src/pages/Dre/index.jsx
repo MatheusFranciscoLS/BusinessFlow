@@ -4,6 +4,7 @@ import api from '../../services/api';
 import toast from 'react-hot-toast';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { downloadCsv } from '../../utils/csv';
 import { ChevronLeft, ChevronRight, FileText, PieChart, Filter, ChevronDown, TrendingUp, TrendingDown, DollarSign, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { Container, Header, DREContainer, DRERow, MonthNavigator, SummaryGrid, SummaryCard } from './styles';
@@ -78,17 +79,42 @@ const receitaLiquida = receitas - impostos;
     return { receitas, impostos, receitaLiquida, pessoal, operacionais, lucroOperacional, distribuicao, lucroLiquido, despesasTotais, margemLucro };
   }, [transactions, clientFilter, isClient]);
 
-function exportDRE() {
-    if (!dre) return;
-    const doc = new jsPDF();
-    const brandingName = user?.agencyName || user?.name || "Consultoria Financeira";
-    
+  function reportName() {
     let reportSubject = selectedCompany?.name || 'Visão Geral (Agência)';
     if (isClient) reportSubject = user.name;
+    else if (clientFilter === 'INTERNO') reportSubject = 'Caixa Interno do Escritório';
     else if (clientFilter && clients) {
         const c = clients.find(c => c.id === clientFilter);
         if (c) reportSubject = c.fullName;
     }
+    return reportSubject;
+  }
+
+  // Linhas do demonstrativo, iguais no PDF e na planilha.
+  const dreLines = () => [
+    ['(+) RECEITA BRUTA DE VENDAS / SERVIÇOS', dre.receitas],
+    ['(-) Impostos, Taxas e Deduções', dre.impostos],
+    ['(=) RECEITA LÍQUIDA', dre.receitaLiquida],
+    ['(-) Custos com Pessoal e Encargos', dre.pessoal],
+    ['(-) Despesas Operacionais e Administrativas', dre.operacionais],
+    ['(=) RESULTADO OPERACIONAL (EBITDA)', dre.lucroOperacional],
+    ['(-) Distribuição de Lucros aos Sócios', dre.distribuicao],
+    ['(=) LUCRO / PREJUÍZO LÍQUIDO DO EXERCÍCIO', dre.lucroLiquido],
+  ];
+
+  const fileName = (ext) => `DRE_${reportName().replace(/\s/g, '_')}_${MONTHS_BR[currentMonth - 1]}_${currentYear}.${ext}`;
+
+  function exportDRECsv() {
+    if (!dre) return;
+    downloadCsv(fileName('csv'), [['Estrutura do DRE', 'Valor (R$)'], ...dreLines()]);
+    toast.success("Excel (CSV) gerado com sucesso!");
+  }
+
+  function exportDRE() {
+    if (!dre) return;
+    const doc = new jsPDF();
+    const brandingName = user?.agencyName || user?.name || "Consultoria Financeira";
+    const reportSubject = reportName();
 
     // CABEÇALHO ESCURO (BRANDING)
     doc.setFillColor(26, 32, 44); doc.rect(0, 0, 210, 42, 'F');
@@ -121,16 +147,7 @@ function exportDRE() {
     // 🔥 TABELA COM A ÚLTIMA LINHA INTELIGENTE (Colorida)
     autoTable(doc, {
       startY: 80, theme: 'grid', head: [['Estrutura do DRE', 'Valor Computado (R$)']],
-      body: [
-        ['(+) RECEITA BRUTA DE VENDAS / SERVIÇOS', formatCurrency(dre.receitas)],
-        ['(-) Impostos, Taxas e Deduções', formatCurrency(dre.impostos)],
-        ['(=) RECEITA LÍQUIDA', formatCurrency(dre.receitaLiquida)],
-        ['(-) Custos com Pessoal e Encargos', formatCurrency(dre.pessoal)],
-        ['(-) Despesas Operacionais e Administrativas', formatCurrency(dre.operacionais)],
-        ['(=) RESULTADO OPERACIONAL (EBITDA)', formatCurrency(dre.lucroOperacional)],
-        ['(-) Distribuição de Lucros aos Sócios', formatCurrency(dre.distribuicao)],
-        ['(=) LUCRO / PREJUÍZO LÍQUIDO DO EXERCÍCIO', formatCurrency(dre.lucroLiquido)],
-      ],
+      body: dreLines().map(([label, value]) => [label, formatCurrency(value)]),
       headStyles: { fillColor: [49, 130, 206], fontSize: 11 }, 
       styles: { fontSize: 10, textColor: [45, 55, 72] },
       willDrawCell: function(data) { 
@@ -153,7 +170,7 @@ function exportDRE() {
         doc.text(`Gerado via BusinessFlow de forma autenticada em ${new Date().toLocaleString('pt-BR')}`, 14, 290);
     }
 
-    doc.save(`DRE_${reportSubject.replace(/\s/g, '_')}_${MONTHS_BR[currentMonth-1]}.pdf`);
+    doc.save(fileName('pdf'));
     toast.success("Relatório Executivo exportado com sucesso!");
   }
 
@@ -166,9 +183,14 @@ function exportDRE() {
            <PieChart size={32} color="#3182ce" />
            <h1 style={{ margin: 0 }}>Análise de Dados e DRE</h1>
         </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <button onClick={exportDRECsv} disabled={!dre} style={{ height: 48, padding: '0 20px', borderRadius: 8, background: 'white', color: '#2b6cb0', fontWeight: 600, border: '1px solid #3182ce', cursor: 'pointer' }}>
+          Excel (CSV)
+        </button>
         <button onClick={exportDRE} disabled={!dre} style={{ height: 48, padding: '0 20px', borderRadius: 8, background: '#3182ce', color: 'white', fontWeight: 600, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}>
           <FileText size={18} /> Baixar Relatório (PDF)
         </button>
+        </div>
       </Header>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 16 }}>
