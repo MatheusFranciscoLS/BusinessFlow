@@ -253,24 +253,42 @@ export const Table = styled.table`
       color: ${(props) => props.theme.colors.textSecondary};
     }
 
+    /* Duas ações grandes e o "⋯"; o resto abre em lista, uma por linha. */
+    .col-actions > div {
+      width: 100%;
+    }
     .col-actions button {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 40px;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      min-height: 44px;
       font-weight: 600;
+      border: 1px solid ${(props) => props.theme.colors.border} !important;
+      border-radius: 10px;
     }
     .col-actions .label {
       display: inline;
     }
     .col-actions .more {
       display: inline-flex;
+      order: 1;
+      flex: 0 0 48px;
     }
-    tr[data-open='false'] .col-actions .secondary {
+    .col-actions .secondary {
+      order: 2;
+      flex: 0 0 100%;
+      justify-content: flex-start;
+      padding: 8px 14px;
+      border: 0 !important;
+    }
+    tr[data-open='false'] .col-actions .secondary,
+    .col-client.repeated {
       display: none;
     }
-    .col-checkbox ~ .col-actions {
-      padding-left: 36px !important;
+    .col-checkbox ~ .col-desc {
+      padding-left: 30px !important;
     }
 
     /* 7. Barra de Ações e Checkbox no Rodapé do Cartão */
@@ -281,11 +299,16 @@ export const Table = styled.table`
       justify-content: flex-end;
     }
     .col-checkbox {
-      order: 8;
       position: absolute;
-      bottom: 20px;
-      left: 20px;
+      top: 20px;
+      left: 18px;
       width: auto;
+    }
+    .col-checkbox input:disabled {
+      display: none;
+    }
+    .col-checkbox:has(input:disabled) ~ .col-desc {
+      padding-left: 0 !important;
     }
   }
 `;
