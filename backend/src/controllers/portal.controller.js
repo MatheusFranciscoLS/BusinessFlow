@@ -2,6 +2,8 @@ import path from "path";
 import prisma from "../config/prisma.js";
 import { saveUploadedFile, deleteStoredFile } from "../services/file.service.js";
 import { isIncome } from "../utils/transactionType.js";
+import { sumMoney } from "../utils/money.js";
+import { monthRange } from "../services/home.service.js";
 import { registerLog } from "../services/audit.service.js";
 import { findPendingItemForClient, pendingForClient } from "../services/documentRequest.service.js";
 
@@ -109,7 +111,9 @@ export async function pending(req, res) {
     }
 
     const where = { companyId: req.companyId, clientId: req.portal.clientId };
-    const [unpaid, toSign, unreadDocuments, ticketsWithReply, openTasks, documentRequests] = await Promise.all([
+    const now = new Date();
+    const thisMonth = monthRange(now.getUTCFullYear(), now.getUTCMonth() + 1);
+    const [unpaid, toSign, unreadDocuments, ticketsWithReply, openTasks, documentRequests, paid, documents, tasksDone] = await Promise.all([
       prisma.transaction.findMany({
         where: { ...where, status: { not: "PAGO" }, type: { in: ["entrada", "income"] } },
         select: { id: true, title: true, amount: true, date: true },
@@ -129,6 +133,12 @@ export async function pending(req, res) {
         take: 20,
       }),
       pendingForClient(req.companyId, req.portal.clientId),
+      prisma.transaction.findMany({
+        where: { ...where, status: "PAGO", type: { in: ["entrada", "income"] }, date: thisMonth },
+        select: { amount: true },
+      }),
+      prisma.document.count({ where: { ...where, createdAt: thisMonth, category: { not: CLIENT_UPLOAD_CATEGORY } } }),
+      prisma.task.count({ where: { ...where, status: "CONCLUIDO", updatedAt: thisMonth } }),
     ]);
 
     return res.json({
@@ -138,6 +148,7 @@ export async function pending(req, res) {
       ticketsWithReply,
       openTasks,
       documentRequests,
+      month: { paid: sumMoney(paid.map((t) => t.amount)), documents, tasksDone },
     });
   } catch (err) {
     return res.status(500).json({ error: "Erro ao buscar as pendências." });

@@ -113,6 +113,13 @@ describe("o que falta resolver (portal)", () => {
     expect(res.body.documentsToSign.map((d) => d.name)).not.toContain("Do outro");
     expect(res.body.openTasks.map((t) => t.title)).toEqual(["Minha tarefa"]);
     expect(res.body.ticketsWithReply).toBe(1);
+
+    // Resumo do mês: só o que é do próprio cliente.
+    await createTransaction(office.company.id, { title: "Pago", amount: 150, status: "PAGO", date: new Date(), clientId: office.client.id });
+    await createTransaction(office.company.id, { title: "Pago do outro", amount: 999, status: "PAGO", date: new Date(), clientId: otherClient.id });
+    await prisma.task.create({ data: { title: "Feita", status: "CONCLUIDO", dueDate: new Date(), clientId: office.client.id, companyId: office.company.id } });
+    const after = await api().get("/api/portal/pending").set(authHeaders(portal));
+    expect(after.body.month).toMatchObject({ paid: 250, tasksDone: 1 }); // 100 já pagos antes + 150
   });
 
   it("o gestor não usa a rota do portal", async () => {
