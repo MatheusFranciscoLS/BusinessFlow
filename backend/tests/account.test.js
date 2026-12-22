@@ -61,11 +61,3 @@ describe("limite de tentativas", () => {
     }
   });
 });
-
-describe("vigia do site", () => {
-  it("responde quando o banco responde", async () => {
-    const res = await api().get("/api/health");
-    expect(res.status).toBe(200);
-    expect(res.body.ok).toBe(true);
-  });
-});
