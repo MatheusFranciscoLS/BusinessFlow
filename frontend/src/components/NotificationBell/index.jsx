@@ -28,11 +28,11 @@ export default function NotificationBell({ isClient, companyId, align = 'left' }
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label={`Notificações: ${items.length}`}
-        style={{ position: 'relative', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', padding: 8, display: 'flex' }}
+        style={{ position: 'relative', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', padding: 6, display: 'flex' }}
       >
-        <Bell size={22} />
+        <Bell size={20} />
         {items.length > 0 && (
-          <span style={{ position: 'absolute', top: 0, right: 0, background: '#ef4444', borderRadius: 10, fontSize: 11, fontWeight: 800, padding: '0 6px' }}>{items.length}</span>
+          <span style={{ position: 'absolute', top: -2, right: -2, background: '#ef4444', borderRadius: 10, fontSize: 11, fontWeight: 800, padding: '0 6px' }}>{items.length}</span>
         )}
       </button>
       {open && (
