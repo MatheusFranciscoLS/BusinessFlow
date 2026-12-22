@@ -3,11 +3,14 @@ import { parseMoney, sumMoney } from "../utils/money.js";
 
 // Conciliação bancária no padrão do mercado (como no Omie): para cada movimento do
 // extrato procura o lançamento pendente que o explica, nesta ordem de confiança:
+//   0. valor exato e a descrição diz quem pagou (identificador do Pix, nome ou CPF/CNPJ), até 60 dias
 //   1. valor exato, data com até 3 dias de diferença
 //   2. soma de 2 a 4 lançamentos que dão o valor do banco
 //   3. valor aproximado (até 10% de diferença), data com até 3 dias
 
 const DATE_TOLERANCE_DAYS = 3;
+// Quem pagou está identificado: aceita honorário atrasado.
+const IDENTIFIED_WINDOW_DAYS = 60;
 const APPROX_TOLERANCE = 0.1;
 const MAX_SUM_ITEMS = 4;
 const MAX_SUM_CANDIDATES = 12;
@@ -26,6 +29,22 @@ function directionOf(type) {
   if (value === "entrada" || value === "income") return "entrada";
   if (value === "saida" || value === "outcome") return "saida";
   return null;
+}
+
+const words = (text) => String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+const COMPANY_SUFFIXES = new Set(["LTDA", "ME", "EPP", "MEI", "SA", "EIRELI", "DE", "DA", "DO", "DOS", "DAS", "E"]);
+
+// A descrição do extrato aponta este lançamento? Vale o identificador do Pix gerado pelo sistema,
+// o CPF/CNPJ do cliente ou as duas primeiras palavras do nome dele.
+function identifies(description, t) {
+  const found = words(description);
+  const joined = found.join("");
+  const txid = `BF${String(t.id).replace(/-/g, "").slice(0, 20)}`.toUpperCase();
+  if (txid.length === 22 && joined.includes(txid)) return true;
+  const document = String(t.client?.document || "").replace(/\D/g, "");
+  if (document.length >= 11 && String(description || "").replace(/[.\-/]/g, "").includes(document)) return true;
+  const name = words(t.client?.fullName).filter((w) => !COMPANY_SUFFIXES.has(w)).slice(0, 2);
+  return name.length === 2 && name.every((w) => found.includes(w));
 }
 
 // Combinações de 2 até `maxSize` itens cuja soma (em centavos) é `target`.
@@ -53,7 +72,7 @@ export function suggestMatches(bankMovements, pending) {
   const used = new Set();
   const suggestions = [];
   const items = pending
-    .map((t) => ({ id: t.id, date: t.date, direction: directionOf(t.type), cents: cents(t.amount) }))
+    .map((t) => ({ id: t.id, date: t.date, client: t.client, direction: directionOf(t.type), cents: cents(t.amount) }))
     .filter((t) => t.direction);
 
   const bank = bankMovements.map((m) => ({ ...m, direction: directionOf(m.type), cents: cents(m.amount) }));
@@ -65,8 +84,17 @@ export function suggestMatches(bankMovements, pending) {
     suggestions.push({ bankId: m.id, kind, transactionIds: list.map((t) => t.id), difference: diff / 100 });
   };
 
-  // 1. valor exato (o de data mais próxima)
+  // 0. pagador identificado. Se a descrição servir para dois clientes, não decide.
   for (const m of bank) {
+    const named = items
+      .filter((t) => !used.has(t.id) && t.direction === m.direction && t.cents === m.cents)
+      .filter((t) => daysApart(t.date, m.date) <= IDENTIFIED_WINDOW_DAYS && identifies(m.description, t))
+      .sort((a, b) => daysApart(a.date, m.date) - daysApart(b.date, m.date));
+    if (named.length && named.every((t) => t.client?.fullName === named[0].client?.fullName)) take(m, "identificada", [named[0]], 0);
+  }
+
+  // 1. valor exato (o de data mais próxima)
+  for (const m of bank.filter(open)) {
     const exact = available(m)
       .filter((t) => t.cents === m.cents)
       .sort((a, b) => daysApart(a.date, m.date) - daysApart(b.date, m.date))[0];
@@ -125,7 +153,7 @@ export async function suggest(companyId, movements) {
 
   const pending = await prisma.transaction.findMany({
     where: { companyId, status: { not: "PAGO" }, reconciledAt: null },
-    select: { id: true, date: true, type: true, amount: true },
+    select: { id: true, date: true, type: true, amount: true, client: { select: { fullName: true, document: true } } },
   });
 
   const { suggestions, unmatched } = suggestMatches(toMatch, pending);

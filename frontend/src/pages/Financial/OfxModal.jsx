@@ -151,6 +151,7 @@ export default function OfxModal({ pendingTransactions, onClose, onChanged }) {
                         </h4>
                         <p style={{ color: '#276749', margin: 0, fontSize: 14 }}>
                           Encontrei <strong>{autoMatches.length}</strong> correspondências:{' '}
+                          {autoMatches.filter(m => m.kind === 'identificada').length} pelo pagador,{' '}
                           {autoMatches.filter(m => m.kind === 'exata').length} exatas,{' '}
                           {autoMatches.filter(m => m.kind === 'soma').length} somando vários lançamentos,{' '}
                           {autoMatches.filter(m => m.kind === 'aproximada').length} com valor aproximado.
