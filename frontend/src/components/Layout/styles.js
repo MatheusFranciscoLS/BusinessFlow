@@ -10,7 +10,7 @@ export const Container = styled.div`
   }
 `;
 
-export const MobileHeader = styled.div`
+export const MobileHeader = styled.header`
   display: none;
   @media (max-width: 768px) {
     display: flex;

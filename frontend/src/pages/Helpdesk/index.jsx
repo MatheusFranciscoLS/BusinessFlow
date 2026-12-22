@@ -161,7 +161,7 @@ export default function Helpdesk() {
                 <MessageSquare size={18} /> Histórico de Conversas
               </h2>
             </div>
-            <div style={{ flex: 1, overflowY: 'auto' }}>
+            <div tabIndex={0} role="region" aria-label="Lista de chamados" style={{ flex: 1, overflowY: 'auto' }}>
               {tickets.length === 0 ? (
                 <p style={{ padding: 20, textAlign: 'center', color: 'var(--fg-a0aec0, #66748a)', fontSize: 14 }}>Nenhum chamado aberto.</p>
               ) : (
