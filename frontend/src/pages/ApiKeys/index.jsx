@@ -60,17 +60,17 @@ export default function ApiKeys() {
                     Gere chaves secretas para conectar o BusinessFlow ao Zapier, Make, ou outros ERPs.
                 </p>
 
-                <form onSubmit={handleCreateKey} style={{ display: 'flex', gap: '12px' }}>
+                <form onSubmit={handleCreateKey} style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                     <input
                         placeholder="Ex: Integração com Zapier"
                         value={newKeyName}
                         onChange={e => setNewKeyName(e.target.value)}
-                        style={{ flex: 1, padding: '12px', borderRadius: '8px', border: '1px solid var(--bd-cbd5e0, #cbd5e0)', outline: 'none' }}
+                        style={{ flex: '1 1 200px', minWidth: 0, padding: '12px', borderRadius: '8px', border: '1px solid var(--bd-cbd5e0, #cbd5e0)', outline: 'none' }}
                     />
                     <button
                         type="submit"
                         disabled={isGenerating}
-                        style={{ background: '#2563eb', color: 'white', border: 'none', padding: '0 24px', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+                        style={{ background: '#2563eb', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer' }}
                     >
                         <Plus size={18} /> {isGenerating ? 'A gerar...' : 'Gerar Chave'}
                     </button>

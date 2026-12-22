@@ -19,6 +19,8 @@ import { PageHeader, PrimaryButton } from '../../components/ui';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
+const STATUS_LABEL = { ABERTO: 'Aberto', EM_ANDAMENTO: 'Em análise', RESOLVIDO: 'Resolvido' };
+
 export default function Helpdesk() {
   const { user, selectedCompany } = useAuth();
   const isClient = user?.role === 'CLIENT';
@@ -166,7 +168,7 @@ export default function Helpdesk() {
                       onClick={() => setSelectedTicketId(ticket.id)}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                        <Badge $status={ticket.status}>{ticket.status}</Badge>
+                        <Badge $status={ticket.status}>{STATUS_LABEL[ticket.status] || ticket.status}</Badge>
                         <span style={{ fontSize: 12, color: 'var(--fg-a0aec0, #a0aec0)', display: 'flex', alignItems: 'center', gap: 4 }}>
                           <Clock size={12} /> {new Date(ticket.createdAt).toLocaleDateString('pt-BR')}
                         </span>

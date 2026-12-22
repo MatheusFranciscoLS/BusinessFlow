@@ -248,7 +248,7 @@ export default function Profile() {
               )}
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: '1 1 220px' }}>
               <h3 style={{ margin: 0, color: 'var(--fg-2d3748, #2d3748)', fontSize: 20, fontWeight: 700 }}>Identidade Visual (White Label)</h3>
               <p style={{ margin: 0, color: 'var(--fg-718096, #718096)', fontSize: 14 }}>Esta é a marca oficial que os seus clientes verão no Portal e impressa nos Relatórios Financeiros (PDF).</p>
 
