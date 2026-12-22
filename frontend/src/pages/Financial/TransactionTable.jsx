@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
-import { CheckCircle, CreditCard, Edit, MoreHorizontal, Link as LinkIcon, Paperclip, QrCode, Receipt, Repeat, Trash2, User } from 'lucide-react';
+import { CheckCircle, CreditCard, Edit, MoreHorizontal, Link as LinkIcon, Paperclip, Receipt, Repeat, Trash2, User } from 'lucide-react';
 import { openProtectedFile } from '../../services/api';
 import { TableContainer, Table, ActionButton } from './styles';
 import { formatCurrency, formatDateDisplay, isIncomeType } from './format';
 import StatusBadge from './StatusBadge';
+import PixIcon from '@mui/icons-material/Pix';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 
 function openAttachment(transactionId, kind = '') {
@@ -121,7 +122,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                             {isClient ? (
                                 (isNotPaid && !displayAsIncome) ? (
                                     <ActionButton onClick={() => onPix(t)} style={{ background: '#38a169', color: 'white', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
-                                        <QrCode size={16} /> Pagar via PIX
+                                        <PixIcon style={{ fontSize: 16 }} /> Pagar via PIX
                                     </ActionButton>
                                 ) : (
                                     t.fileUrl ? (
@@ -133,7 +134,7 @@ export default function TransactionTable({ filteredTransactions, isClient, selec
                             ) : (
                                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 6, minWidth: 110 }}>
                                     {isNotPaid && displayAsIncome && (
-                                        <ActionButton onClick={() => onPix(t)} color="var(--fg-38a169, #38a169)" title="Pix copia e cola" className="secondary"><QrCode size={18} /><span className="label">Pix</span></ActionButton>
+                                        <ActionButton onClick={() => onPix(t)} color="var(--fg-38a169, #38a169)" title="Pix copia e cola" className="secondary"><PixIcon style={{ fontSize: 18 }} /><span className="label">Pix</span></ActionButton>
                                     )}
                                     {isNotPaid && t.client && (
                                         <ActionButton onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${t.client.fullName.split(' ')[0]}...`)}`, '_blank')} color="var(--fg-25d366, #25D366)" title="Cobrar WhatsApp" style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-9ae6b4, #9ae6b4)' }}>

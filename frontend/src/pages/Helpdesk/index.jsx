@@ -251,9 +251,9 @@ export default function Helpdesk() {
                       onChange={e => handleUpdateStatus(e.target.value)} 
                       style={{ padding: '12px', borderRadius: 12, border: 'none', fontSize: 13, background: 'var(--bg-ffffff, white)', fontWeight: 700, outline: 'none', boxShadow: '0 1px 2px rgba(0,0,0,0.05)', cursor: 'pointer' }}
                     >
-                      <option value="ABERTO">🔴 Aberto</option>
-                      <option value="EM_ANDAMENTO">🟡 Em Análise</option>
-                      <option value="RESOLVIDO">🟢 Resolvido</option>
+                      <option value="ABERTO">Aberto</option>
+                      <option value="EM_ANDAMENTO">Em Análise</option>
+                      <option value="RESOLVIDO">Resolvido</option>
                     </select>
                   )}
 
