@@ -85,7 +85,7 @@ export const FormGroup = styled.div`
     &:disabled {
       background: var(--bg-f7fafc, #f7fafc);
       cursor: not-allowed;
-      color: var(--fg-a0aec0, #a0aec0);
+      color: var(--fg-a0aec0, #66748a);
     }
   }
 `;

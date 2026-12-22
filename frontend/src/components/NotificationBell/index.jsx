@@ -32,7 +32,7 @@ export default function NotificationBell({ isClient, companyId, align = 'left' }
       >
         <Bell size={20} />
         {items.length > 0 && (
-          <span style={{ position: 'absolute', top: -2, right: -2, background: '#ef4444', borderRadius: 10, fontSize: 11, fontWeight: 800, padding: '0 6px' }}>{items.length}</span>
+          <span style={{ position: 'absolute', top: -2, right: -2, background: '#dc2626', borderRadius: 10, fontSize: 11, fontWeight: 800, padding: '0 6px' }}>{items.length}</span>
         )}
       </button>
       {open && (

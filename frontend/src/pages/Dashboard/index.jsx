@@ -78,8 +78,8 @@ export default function Dashboard() {
     }, { received: 0, pending: 0 });
 
     return [
-      { name: 'Recebido', value: stats.received, color: 'var(--fg-38a169, #38a169)' },
-      { name: 'A Receber', value: stats.pending, color: 'var(--fg-d69e2e, #d69e2e)' }
+      { name: 'Recebido', value: stats.received, color: 'var(--fg-38a169, #27774b)' },
+      { name: 'A Receber', value: stats.pending, color: 'var(--fg-d69e2e, #8a5d0a)' }
     ];
   }, [transactions]);
 
@@ -121,7 +121,7 @@ export default function Dashboard() {
   if (isClient && clients && !myClientRecord) {
     return (
       <Container style={{ textAlign: 'center', padding: 60 }}>
-        <ShieldAlert size={48} color="var(--fg-e53e3e, #e53e3e)" style={{ marginBottom: 16 }} />
+        <ShieldAlert size={48} color="var(--fg-e53e3e, #c53030)" style={{ marginBottom: 16 }} />
         <h2>Acesso Pendente</h2>
         <p>O seu e-mail não foi encontrado no dossiê. Fale com o seu contador.</p>
       </Container>
@@ -146,13 +146,13 @@ export default function Dashboard() {
         {pendingClientBills?.length > 0 && (
           <ClientAlertBanner>
             <div className="icon-area" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-              <div style={{ background: '#dd6b20', color: 'white', padding: 16, borderRadius: 12 }}><AlertTriangle size={28} /></div>
+              <div style={{ background: '#b34d0e', color: 'white', padding: 16, borderRadius: 12 }}><AlertTriangle size={28} /></div>
               <div style={{ textAlign: 'left' }}>
                 <h3 style={{ margin: '0 0 6px 0', color: 'var(--fg-975a16, #975a16)', fontSize: 18, fontWeight: 800 }}>Atenção: Você tem {pendingClientBills.length} fatura(s) pendente(s).</h3>
                 <p style={{ margin: 0, color: 'var(--fg-b7791f, #b7791f)', fontWeight: 600, fontSize: 15 }}>Valor total em aberto: {formatCurrency(totalPendingAmount)}</p>
               </div>
             </div>
-            <button onClick={() => navigate('/app/financeiro')} style={{ background: '#38a169', color: 'white', border: 'none', padding: '14px 28px', borderRadius: 12, fontWeight: 800, fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: '0.2s', boxShadow: '0 4px 10px rgba(56, 161, 105, 0.3)' }}>
+            <button onClick={() => navigate('/app/financeiro')} style={{ background: '#27774b', color: 'white', border: 'none', padding: '14px 28px', borderRadius: 12, fontWeight: 800, fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: '0.2s', boxShadow: '0 4px 10px rgba(56, 161, 105, 0.3)' }}>
               Resolver Agora <ArrowRight size={18} />
             </button>
           </ClientAlertBanner>
@@ -173,15 +173,15 @@ export default function Dashboard() {
         <h3 style={{ color: 'var(--fg-4a5568, #4a5568)', marginBottom: 20, fontSize: 18, fontWeight: 800 }}>Acessos Rápidos</h3>
         <ActionGrid>
           <ActionShortcut onClick={() => navigate('/app/documentos')}>
-            <div style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', padding: 12, borderRadius: 50, color: 'var(--fg-3182ce, #3182ce)' }}><FileText size={24} /></div>
+            <div style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', padding: 12, borderRadius: 50, color: 'var(--fg-3182ce, #2563eb)' }}><FileText size={24} /></div>
             Cofre de Documentos
           </ActionShortcut>
           <ActionShortcut onClick={() => navigate('/app/agenda')}>
-            <div style={{ background: 'var(--bg-fffaf0, #fffaf0)', padding: 12, borderRadius: 50, color: 'var(--fg-dd6b20, #dd6b20)' }}><Calendar size={24} /></div>
+            <div style={{ background: 'var(--bg-fffaf0, #fffaf0)', padding: 12, borderRadius: 50, color: 'var(--fg-dd6b20, #b34d0e)' }}><Calendar size={24} /></div>
             Tarefas e Prazos
           </ActionShortcut>
           <ActionShortcut onClick={() => navigate('/app/financeiro')}>
-            <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', padding: 12, borderRadius: 50, color: 'var(--fg-38a169, #38a169)' }}><Activity size={24} /></div>
+            <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', padding: 12, borderRadius: 50, color: 'var(--fg-38a169, #27774b)' }}><Activity size={24} /></div>
             Extrato Financeiro
           </ActionShortcut>
         </ActionGrid>
@@ -190,7 +190,7 @@ export default function Dashboard() {
   }
 
   if (!summary || !metrics || !transactions) {
-    return <Container><Waiting error={summaryError || tasksError || transError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 40, textAlign: 'center' }}>Compilando indicadores estratégicos...</p></Waiting></Container>;
+    return <Container><Waiting error={summaryError || tasksError || transError}><p style={{ color: 'var(--fg-a0aec0, #66748a)', padding: 40, textAlign: 'center' }}>Compilando indicadores estratégicos...</p></Waiting></Container>;
   }
 
   // ==========================================
@@ -207,7 +207,7 @@ export default function Dashboard() {
         <StatCard role="button" tabIndex={0} onKeyDown={onActivate(() => navigate('/app/financeiro'))} onClick={() => navigate('/app/financeiro')} title="Acessar o Financeiro">
           <div className="header">
             <span className="title">Receita Mensal (MRR)</span>
-            <div className="icon-wrap" style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-38a169, #38a169)' }}><TrendingUp size={24} /></div>
+            <div className="icon-wrap" style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-38a169, #27774b)' }}><TrendingUp size={24} /></div>
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, marginBottom: 8 }}>
             <div className="value" style={{ marginBottom: 0 }}>{formatCurrency(summary.entradas)}</div>
@@ -218,16 +218,16 @@ export default function Dashboard() {
               </span>
             )}
           </div>
-          <div className="subtitle" style={{ color: 'var(--fg-38a169, #38a169)' }}><ArrowUpRight size={16} /> Honorários Recebidos</div>
+          <div className="subtitle" style={{ color: 'var(--fg-38a169, #27774b)' }}><ArrowUpRight size={16} /> Honorários Recebidos</div>
         </StatCard>
 
         <StatCard role="button" tabIndex={0} onKeyDown={onActivate(() => navigate('/app/financeiro'))} onClick={() => navigate('/app/financeiro')} style={{ borderColor: summary.inadimplentes?.length > 0 ? 'var(--bd-fed7d7, #fed7d7)' : undefined }} title="Analisar Inadimplência">
           <div className="header">
             <span className="title">Risco de Inadimplência</span>
-            <div className="icon-wrap" style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #e53e3e)' }}><AlertTriangle size={24} /></div>
+            <div className="icon-wrap" style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #c53030)' }}><AlertTriangle size={24} /></div>
           </div>
           <div className="value">{summary.inadimplentes?.length || 0}</div>
-          <div className="subtitle" style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}><ArrowDownRight size={16} /> Com pendências de faturamento</div>
+          <div className="subtitle" style={{ color: 'var(--fg-e53e3e, #c53030)' }}><ArrowDownRight size={16} /> Com pendências de faturamento</div>
         </StatCard>
 
         <StatCard role="button" tabIndex={0} onKeyDown={onActivate(() => navigate('/app/agenda'))} onClick={() => navigate('/app/agenda')} title="Acessar o Quadro Kanban" style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -238,9 +238,9 @@ export default function Dashboard() {
             <div className="value" style={{ fontSize: 26, marginBottom: 4 }}>{metrics.productivityPercent}%</div>
             <div className="subtitle">Tarefas no prazo</div>
           </div>
-          <div style={{ position: 'relative', width: 76, height: 76, borderRadius: '50%', background: `conic-gradient(${metrics.productivityPercent < 50 ? '#e53e3e' : metrics.productivityPercent < 80 ? '#d69e2e' : '#38a169'} ${metrics.productivityPercent * 3.6}deg, var(--bg-edf2f7, #edf2f7) 0deg)` }}>
+          <div style={{ position: 'relative', width: 76, height: 76, borderRadius: '50%', background: `conic-gradient(${metrics.productivityPercent < 50 ? '#c53030' : metrics.productivityPercent < 80 ? '#8a5d0a' : '#27774b'} ${metrics.productivityPercent * 3.6}deg, var(--bg-edf2f7, #edf2f7) 0deg)` }}>
             <div style={{ position: 'absolute', top: 8, left: 8, right: 8, bottom: 8, background: 'var(--bg-ffffff, white)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <CheckCircle size={22} color={metrics.productivityPercent < 50 ? 'var(--fg-e53e3e, #e53e3e)' : metrics.productivityPercent < 80 ? 'var(--fg-d69e2e, #d69e2e)' : 'var(--fg-38a169, #38a169)'} />
+              <CheckCircle size={22} color={metrics.productivityPercent < 50 ? 'var(--fg-e53e3e, #c53030)' : metrics.productivityPercent < 80 ? 'var(--fg-d69e2e, #8a5d0a)' : 'var(--fg-38a169, #27774b)'} />
             </div>
           </div>
         </StatCard>
@@ -272,24 +272,24 @@ export default function Dashboard() {
           <h3 style={{ margin: '0 0 16px 0', fontSize: 16, color: 'var(--fg-4a5568, #4a5568)' }}>Fluxo de Caixa Mensal</h3>
           <div style={{ width: '100%', height: 250 }}>
             {monthlyData.length === 0 ? (
-              <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: 'var(--fg-a0aec0, #a0aec0)' }}>
+              <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', color: 'var(--fg-a0aec0, #66748a)' }}>
                 Sem movimentações pagas no período.
               </div>
             ) : (
               <ResponsiveContainer>
                 <BarChart data={monthlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--bd-edf2f7, #edf2f7)" />
-                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: 'var(--fg-718096, #718096)' }} axisLine={false} tickLine={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 12, fill: 'var(--fg-718096, #5a6678)' }} axisLine={false} tickLine={false} />
                   <YAxis
-                    tick={{ fontSize: 12, fill: 'var(--fg-718096, #718096)' }}
+                    tick={{ fontSize: 12, fill: 'var(--fg-718096, #5a6678)' }}
                     axisLine={false}
                     tickLine={false}
                     tickFormatter={(val) => `R$ ${val >= 1000 ? (val / 1000).toFixed(0) + 'k' : val}`}
                   />
                   <Tooltip cursor={{ fill: 'var(--bg-f7fafc, #f7fafc)' }} formatter={(value) => formatCurrency(value)} />
                   <Legend verticalAlign="bottom" height={36} iconType="circle" />
-                  <Bar dataKey="Receitas" fill="var(--fg-38a169, #38a169)" radius={[4, 4, 0, 0]} maxBarSize={40} />
-                  <Bar dataKey="Despesas" fill="var(--fg-e53e3e, #e53e3e)" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                  <Bar dataKey="Receitas" fill="var(--fg-38a169, #27774b)" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                  <Bar dataKey="Despesas" fill="var(--fg-e53e3e, #c53030)" radius={[4, 4, 0, 0]} maxBarSize={40} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -300,16 +300,16 @@ export default function Dashboard() {
       <MainGrid>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <Panel>
-            <h3><Users color="var(--fg-3182ce, #3182ce)" /> Atenção: Clientes com Pendências</h3>
+            <h3><Users color="var(--fg-3182ce, #2563eb)" /> Atenção: Clientes com Pendências</h3>
             {summary.inadimplentes?.length === 0 ? (
-              <p style={{ color: 'var(--fg-718096, #718096)', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}><CheckCircle size={18} color="var(--fg-38a169, #38a169)" /> Todas as contas recorrentes operam em total conformidade.</p>
+              <p style={{ color: 'var(--fg-718096, #5a6678)', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}><CheckCircle size={18} color="var(--fg-38a169, #27774b)" /> Todas as contas recorrentes operam em total conformidade.</p>
             ) : (
               <div>
                 {summary.inadimplentes?.map((c, index) => (
                   <ListItem key={index}>
                     <span className="name">{c.fullName}</span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <span className="status" style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #e53e3e)', fontWeight: 700 }}>Atenção Financeira</span>
+                      <span className="status" style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #c53030)', fontWeight: 700 }}>Atenção Financeira</span>
                       <button
                         onClick={() => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá ${c.fullName.split(' ')[0]}, tudo bem? Consta no nosso sistema uma pendência em aberto. Podemos ajudar com a 2ª via ou link do PIX para facilitar?`)}`, '_blank')}
                         title="Cobrar via WhatsApp"
@@ -326,18 +326,18 @@ export default function Dashboard() {
         </div>
 
         <Panel>
-          <h3><Calendar color="var(--fg-d69e2e, #d69e2e)" /> Próximas Entregas (Top 5)</h3>
+          <h3><Calendar color="var(--fg-d69e2e, #8a5d0a)" /> Próximas Entregas (Top 5)</h3>
           {tasks?.filter(t => t.status !== 'CONCLUIDO').slice(0, 5).map(t => {
             const isOverdue = new Date(t.dueDate).setHours(0, 0, 0, 0) < new Date().setHours(0, 0, 0, 0);
             return (
               <ListItem key={t.id} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
-                  <span className="name" style={{ color: isOverdue ? 'var(--fg-e53e3e, #e53e3e)' : 'var(--fg-2d3748, #2d3748)' }}>{t.title}</span>
-                  <span className="status" style={{ background: isOverdue ? 'var(--bg-fff5f5, #fff5f5)' : 'var(--bg-edf2f7, #edf2f7)', color: isOverdue ? 'var(--fg-e53e3e, #e53e3e)' : 'var(--fg-4a5568, #4a5568)' }}>
+                  <span className="name" style={{ color: isOverdue ? 'var(--fg-e53e3e, #c53030)' : 'var(--fg-2d3748, #2d3748)' }}>{t.title}</span>
+                  <span className="status" style={{ background: isOverdue ? 'var(--bg-fff5f5, #fff5f5)' : 'var(--bg-edf2f7, #edf2f7)', color: isOverdue ? 'var(--fg-e53e3e, #c53030)' : 'var(--fg-4a5568, #4a5568)' }}>
                     {new Date(t.dueDate).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
                   </span>
                 </div>
-                <span style={{ fontSize: 12, color: 'var(--fg-a0aec0, #a0aec0)', fontWeight: 600 }}>{t.client?.fullName || 'Tarefa Interna do Escritório'}</span>
+                <span style={{ fontSize: 12, color: 'var(--fg-a0aec0, #66748a)', fontWeight: 600 }}>{t.client?.fullName || 'Tarefa Interna do Escritório'}</span>
               </ListItem>
             )
           })}

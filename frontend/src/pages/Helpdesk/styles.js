@@ -197,7 +197,7 @@ export const ChatHeader = styled.div`
     display: flex;
     gap: 16px;
     font-size: 13px;
-    color: var(--fg-718096, #718096);
+    color: var(--fg-718096, #5a6678);
     flex-wrap: wrap; /* Impede que corte a tela em ecrãs pequenos */
   }
 `;

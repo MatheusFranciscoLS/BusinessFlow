@@ -159,6 +159,10 @@ export const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho
 // Enquanto carrega mostra o filho; se a busca falhou, avisa em vez de ficar "Carregando" para sempre.
 export function Waiting({ error, children }) {
   if (!error) return children;
+  // Falta de permissão não é servidor fora do ar: mostra o motivo que o servidor deu.
+  if (error.response?.status === 403) {
+    return <p role="alert" style={{ padding: 40, textAlign: 'center' }}>{error.response.data?.error || 'Você não tem permissão para ver isto.'}</p>;
+  }
   return (
     <div role="alert" style={{ padding: 40, textAlign: 'center', color: 'var(--fg-991b1b, #991b1b)' }}>
       <p style={{ marginBottom: 12 }}>Não foi possível carregar. O servidor pode estar indisponível.</p>

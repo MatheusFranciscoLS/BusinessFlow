@@ -92,7 +92,7 @@ export default function Privacy() {
       <div style={card}>
         <h3 style={{ marginTop: 0 }}>Termos e política de privacidade</h3>
         {terms?.upToDate ? (
-          <p style={{ color: 'var(--fg-38a169, #38a169)', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600, margin: 0 }}>
+          <p style={{ color: 'var(--fg-38a169, #27774b)', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600, margin: 0 }}>
             <CheckCircle size={18} /> Aceito em {new Date(terms.acceptedAt).toLocaleDateString('pt-BR')}.
           </p>
         ) : (
@@ -125,7 +125,7 @@ export default function Privacy() {
             autoComplete="current-password"
             style={{ padding: 12, borderRadius: 8, border: '1px solid var(--bd-cbd5e0, #cbd5e0)', marginRight: 12, minWidth: 220 }}
           />
-          <button type="submit" style={{ ...button, background: '#e53e3e', color: 'white' }}>
+          <button type="submit" style={{ ...button, background: '#c53030', color: 'white' }}>
             <Trash2 size={18} /> Apagar meu acesso
           </button>
         </form>

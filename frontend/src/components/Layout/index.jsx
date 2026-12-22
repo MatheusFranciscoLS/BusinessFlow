@@ -17,11 +17,12 @@ import NotificationBell from '../NotificationBell';
 import GlobalSearch from '../GlobalSearch';
 import ThemeToggle from '../ThemeToggle';
 import LoadError from '../LoadError';
+import NoCompany from '../NoCompany';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
 export default function Layout() {
-  const { signOut, user, companies = [], selectedCompany, changeCompany } = useAuth();
+  const { signOut, user, companies = [], selectedCompany, companiesFailed, changeCompany } = useAuth();
   const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -29,6 +30,7 @@ export default function Layout() {
   const closeMenu = () => setIsOpen(false);
 
   const isClient = user?.role === 'CLIENT';
+  const needsCompany = !isClient && !selectedCompany && !['/app/perfil', '/app/privacidade'].includes(pathname);
   const activeCompanyId = isClient ? user?.companyAccessId : selectedCompany?.id;
 
   // Consultas de Notificações (SWR)
@@ -69,10 +71,10 @@ export default function Layout() {
 
           {!isClient && companies?.length > 0 && (
             <div style={{ marginBottom: 32 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--fg-a0aec0, #a0aec0)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8, fontWeight: 700 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--fg-a0aec0, #66748a)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8, fontWeight: 700 }}>
                 <Building2 size={14} /> Empresa Ativa
               </div>
-              <CompanySelector value={selectedCompany?.id || ''} onChange={(e) => changeCompany(e.target.value)}>
+              <CompanySelector aria-label="Empresa ativa" value={selectedCompany?.id || ''} onChange={(e) => changeCompany(e.target.value)}>
                 {companies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </CompanySelector>
             </div>
@@ -87,7 +89,7 @@ export default function Layout() {
                 <CircleUser size={28} color="#cbd5e1" strokeWidth={1.5} />
               )}
             </div>
-            <div style={{ color: 'var(--fg-94a3b8, #94a3b8)', fontSize: 13, fontWeight: 500 }}>
+            <div style={{ color: 'var(--fg-94a3b8, #64748b)', fontSize: 13, fontWeight: 500 }}>
               {isClient ? 'Área do Cliente' : 'Olá,'} <br />
               <strong style={{ color: 'white', fontSize: 14 }}>{user?.name || 'Gestor'}</strong>
             </div>
@@ -132,7 +134,7 @@ export default function Layout() {
             <StyledNavLink to="/app/helpdesk" onClick={closeMenu}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><LifeBuoy size={20} /> Suporte e Chat</div>
-                {helpdeskCount > 0 && <span style={{ background: '#ef4444', color: 'white', fontSize: '11px', fontWeight: '800', padding: '2px 8px', borderRadius: '12px', boxShadow: '0 2px 6px rgba(239, 68, 68, 0.5)' }}>{helpdeskCount}</span>}
+                {helpdeskCount > 0 && <span style={{ background: '#dc2626', color: 'white', fontSize: '11px', fontWeight: '800', padding: '2px 8px', borderRadius: '12px', boxShadow: '0 2px 6px rgba(239, 68, 68, 0.5)' }}>{helpdeskCount}</span>}
               </div>
             </StyledNavLink>
 
@@ -140,7 +142,7 @@ export default function Layout() {
             <StyledNavLink to="/app/agenda" onClick={closeMenu}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Calendar size={20} /> Tarefas e Prazos</div>
-                {agendaCount > 0 && <span style={{ background: '#ef4444', color: 'white', fontSize: '11px', fontWeight: '800', padding: '2px 8px', borderRadius: '12px', boxShadow: '0 2px 6px rgba(239, 68, 68, 0.5)' }}>{agendaCount}</span>}
+                {agendaCount > 0 && <span style={{ background: '#dc2626', color: 'white', fontSize: '11px', fontWeight: '800', padding: '2px 8px', borderRadius: '12px', boxShadow: '0 2px 6px rgba(239, 68, 68, 0.5)' }}>{agendaCount}</span>}
               </div>
             </StyledNavLink>
 
@@ -188,9 +190,9 @@ export default function Layout() {
         )}
         <LoadError key={pathname}>
         <Suspense fallback={
-          <div style={{ padding: 40, color: 'var(--fg-a0aec0, #a0aec0)', display: 'flex', justifyContent: 'center' }}>Carregando módulo...</div>
+          <div style={{ padding: 40, color: 'var(--fg-a0aec0, #66748a)', display: 'flex', justifyContent: 'center' }}>Carregando módulo...</div>
         }>
-          <Outlet />
+          {needsCompany ? <NoCompany failed={companiesFailed} /> : <Outlet />}
         </Suspense>
         </LoadError>
       </MainContent>

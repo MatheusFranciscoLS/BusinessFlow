@@ -30,7 +30,7 @@
 <p align="center"><strong>Experimente sem cadastro:</strong> no link acima, entre como <em>gestor</em> ou como <em>cliente</em>. A primeira carga pode levar cerca de 1 minuto (servidor gratuito).</p>
 
 <div align="center">
-  <img src="docs/prints/inicio.jpg" alt="Início do gestor" width="100%">
+  <img src="docs/prints/demonstracao.png" alt="Demonstração animada: entrada, início, competência, clientes, financeiro, resultados e tarefas" width="100%">
 </div>
 
 ---

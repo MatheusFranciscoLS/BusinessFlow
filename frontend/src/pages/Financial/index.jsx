@@ -254,7 +254,7 @@ function toggleSelectAll() {
     if (isClient && clients && !myClientRecord && !transactions) {
         return (
           <Container style={{ textAlign: 'center', padding: 60 }}>
-            <ShieldAlert size={48} color="var(--fg-e53e3e, #e53e3e)" style={{ marginBottom: 16 }} />
+            <ShieldAlert size={48} color="var(--fg-e53e3e, #c53030)" style={{ marginBottom: 16 }} />
             <h2>Acesso Pendente</h2>
             <p>Os seus dados financeiros estão a ser configurados. Fale com o seu contador.</p>
           </Container>
@@ -296,7 +296,7 @@ function toggleSelectAll() {
             <Filters data-open={showFilters} style={{ marginBottom: 24 }}>
                 <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', width: '100%', marginBottom: 16 }}>
                     <SearchContainer style={{ flex: '1 1 250px', maxWidth: 'none', margin: 0 }}>
-                      <Search size={20} color="var(--fg-a0aec0, #a0aec0)" />
+                      <Search size={20} color="var(--fg-a0aec0, #66748a)" />
                       <input placeholder="Procurar por descrição ou cliente..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} disabled={!transactions} />
                     </SearchContainer>
                     <SecondaryButton type="button" className="toggle" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
@@ -304,7 +304,7 @@ function toggleSelectAll() {
                     </SecondaryButton>
                     
                     {/* O NOVO FILTRO DE CATEGORIAS EM FORMATO DROPDOWN */}
-                    <select 
+                    <select aria-label="Categoria" 
                       className="extra"
                       value={filterCategory} 
                       onChange={e => setFilterCategory(e.target.value)} 
@@ -317,7 +317,7 @@ function toggleSelectAll() {
 
                     {/* SELECT DE CLIENTES */}
                     {!isClient && (
-                      <select 
+                      <select aria-label="Cliente" 
                         className="extra"
                         value={clientFilter} 
                         onChange={e => setClientFilter(e.target.value)} 
@@ -332,11 +332,11 @@ function toggleSelectAll() {
 
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                         <MonthNavigator style={{ opacity: showAllTime ? 0.4 : 1, pointerEvents: showAllTime ? 'none' : 'auto', margin: 0 }}>
-                          <button onClick={handlePreviousMonth}><ChevronLeft size={20} /></button>
+                          <button type="button" aria-label="Mês anterior" onClick={handlePreviousMonth}><ChevronLeft size={20} /></button>
                           <span>{MONTHS_BR[currentMonth - 1]} de {currentYear}</span>
-                          <button onClick={handleNextMonth}><ChevronRight size={20} /></button>
+                          <button type="button" aria-label="Próximo mês" onClick={handleNextMonth}><ChevronRight size={20} /></button>
                         </MonthNavigator>
-                        <button className="extra" onClick={() => setShowAllTime(!showAllTime)} style={{ height: 48, padding: '0 16px', borderRadius: 8, border: '1px solid', background: showAllTime ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', color: showAllTime ? 'var(--fg-3182ce, #2563eb)' : 'var(--fg-718096, #718096)', borderColor: showAllTime ? '#2563eb' : 'var(--bd-e2e8f0, #e2e8f0)', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
+                        <button className="extra" onClick={() => setShowAllTime(!showAllTime)} style={{ height: 48, padding: '0 16px', borderRadius: 8, border: '1px solid', background: showAllTime ? 'var(--bg-ebf8ff, #ebf8ff)' : 'var(--bg-ffffff, white)', color: showAllTime ? 'var(--fg-3182ce, #2563eb)' : 'var(--fg-718096, #5a6678)', borderColor: showAllTime ? '#2563eb' : 'var(--bd-e2e8f0, #e2e8f0)', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap' }}>
                           {showAllTime ? 'Filtrar por Mês' : 'Todo o Histórico'}
                         </button>
                     </div>
@@ -357,7 +357,7 @@ function toggleSelectAll() {
                 <>
                     <Summary filteredSummary={filteredSummary} isClient={isClient} hasRows={filteredTransactions.length > 0} />
 
-                    {filteredTransactions.length === 0 ? (<p style={{textAlign: 'center', marginTop: 40, color: 'var(--fg-a0aec0, #a0aec0)'}}>Nenhuma movimentação encontrada neste período.</p>) : (
+                    {filteredTransactions.length === 0 ? (<p style={{textAlign: 'center', marginTop: 40, color: 'var(--fg-a0aec0, #66748a)'}}>Nenhuma movimentação encontrada neste período.</p>) : (
                         <TransactionTable
                             filteredTransactions={filteredTransactions} isClient={isClient} selectedIds={selectedIds}
                             onToggle={toggleSelect} onToggleAll={toggleSelectAll} onPix={setPixTransaction} onPay={handleMarkAsPaid}
@@ -371,7 +371,7 @@ function toggleSelectAll() {
             {selectedIds.length > 0 && !isClient && (
               <div style={{ position: 'fixed', bottom: 40, left: '50%', transform: 'translateX(-50%)', background: '#2d3748', color: 'white', padding: '16px 32px', borderRadius: 50, display: 'flex', gap: 24, alignItems: 'center', boxShadow: '0 10px 25px rgba(0,0,0,0.3)', zIndex: 1000 }}>
                 <span style={{ fontWeight: 600, fontSize: 16 }}>{selectedIds.length} transações selecionadas</span>
-                <button onClick={handleBulkPay} disabled={isSubmitting} style={{ background: '#38a169', color: 'white', border: 'none', padding: '10px 20px', borderRadius: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, transition: '0.2s' }}>
+                <button onClick={handleBulkPay} disabled={isSubmitting} style={{ background: '#27774b', color: 'white', border: 'none', padding: '10px 20px', borderRadius: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, transition: '0.2s' }}>
                   {isSubmitting ? 'Processando...' : <><CheckCircle size={18} /> Dar Baixa em Todas</>}
                 </button>
               </div>

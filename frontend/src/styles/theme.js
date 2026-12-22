@@ -15,12 +15,12 @@ export const theme = {
     // Texto
     text: "var(--fg-1a202c, #1a202c)",
     textSecondary: "var(--fg-64748b, #64748b)",
-    textMuted: "var(--fg-a0aec0, #a0aec0)",
+    textMuted: "var(--fg-a0aec0, #66748a)",
 
     // Status (Sucesso, Erro, Alerta)
     success: "#10b981",
     successLight: "var(--bg-d1fae5, #d1fae5)",
-    danger: "#ef4444",
+    danger: "#dc2626",
     dangerLight: "var(--bg-fee2e2, #fee2e2)",
     warning: "#f59e0b",
     warningLight: "var(--bg-fef3c7, #fef3c7)",

@@ -61,7 +61,7 @@ export default function PortalPending() {
     <div style={card}>
       <h3 style={title}>O que falta resolver</h3>
       {items.length === 0 ? (
-        <p style={{ margin: 0, color: 'var(--fg-38a169, #38a169)', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
+        <p style={{ margin: 0, color: 'var(--fg-38a169, #27774b)', display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
           <CheckCircle size={18} /> Tudo em dia por aqui.
         </p>
       ) : (
@@ -72,7 +72,7 @@ export default function PortalPending() {
               onClick={() => navigate(to)}
               style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: 8, cursor: 'pointer', color: 'var(--fg-2d3748, #2d3748)', fontSize: 14, textAlign: 'left' }}
             >
-              <Icon size={18} color="var(--fg-3182ce, #3182ce)" />
+              <Icon size={18} color="var(--fg-3182ce, #2563eb)" />
               <strong>{count}</strong> {label}
             </button>
           ))}

@@ -47,7 +47,8 @@ export default function Helpdesk() {
   }, [tickets, isClient]);
   const [textMessage, setTextMessage] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  useEsc(isModalOpen ? () => setIsModalOpen(false) : null);
+  const [isSaving, setIsSaving] = useState(false);
+  useEsc(isModalOpen && !isSaving ? () => setIsModalOpen(false) : null);
   const messagesEndRef = useRef(null);
 
   const [form, setForm] = useState({ subject: '', department: 'Fiscal e Tributário', description: '', priority: 'NORMAL', clientId: '' });
@@ -81,6 +82,8 @@ export default function Helpdesk() {
     e.preventDefault();
     if (!isClient && !form.clientId) return toast.error("Selecione um cliente.");
 
+    if (isSaving) return;
+    setIsSaving(true);
     const tId = toast.loading("Abrindo chamado...");
     try {
       const payload = {
@@ -100,6 +103,7 @@ export default function Helpdesk() {
       setForm({ subject: '', department: 'Fiscal e Tributário', description: '', priority: 'NORMAL', clientId: '' });
       mutate();
     } catch (err) { toast.error("Erro ao criar chamado.", { id: tId }); }
+    finally { setIsSaving(false); }
   }
 
   async function handleSendMessage(e) {
@@ -130,7 +134,7 @@ export default function Helpdesk() {
   if (isClient && clients && !myClientRecord && !tickets) {
     return (
       <Container style={{ textAlign: 'center', padding: 60 }}>
-        <ShieldAlert size={48} color="var(--fg-e53e3e, #e53e3e)" style={{ marginBottom: 16 }} />
+        <ShieldAlert size={48} color="var(--fg-e53e3e, #c53030)" style={{ marginBottom: 16 }} />
         <h2>Acesso Pendente</h2>
         <p>A sua conta está a ser configurada. Fale com o seu contador.</p>
       </Container>
@@ -147,7 +151,7 @@ export default function Helpdesk() {
       </PageHeader>
 
       {!tickets ? (
-        <Waiting error={ticketsError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Carregando chamados...</p></Waiting>
+        <Waiting error={ticketsError}><p style={{ color: 'var(--fg-a0aec0, #66748a)', textAlign: 'center' }}>Carregando chamados...</p></Waiting>
       ) : (
         <Layout>
           {/* PAINEL ESQUERDO: Lista de Tickets */}
@@ -159,7 +163,7 @@ export default function Helpdesk() {
             </div>
             <div style={{ flex: 1, overflowY: 'auto' }}>
               {tickets.length === 0 ? (
-                <p style={{ padding: 20, textAlign: 'center', color: 'var(--fg-a0aec0, #a0aec0)', fontSize: 14 }}>Nenhum chamado aberto.</p>
+                <p style={{ padding: 20, textAlign: 'center', color: 'var(--fg-a0aec0, #66748a)', fontSize: 14 }}>Nenhum chamado aberto.</p>
               ) : (
                 sortedTickets.map(ticket => {
                   const isUnread = isClient ? ticket.hasUnreadClient : ticket.hasUnreadAdmin;
@@ -171,7 +175,7 @@ export default function Helpdesk() {
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                         <Badge $status={ticket.status}>{STATUS_LABEL[ticket.status] || ticket.status}</Badge>
-                        <span style={{ fontSize: 12, color: 'var(--fg-a0aec0, #a0aec0)', display: 'flex', alignItems: 'center', gap: 4 }}>
+                        <span style={{ fontSize: 12, color: 'var(--fg-a0aec0, #66748a)', display: 'flex', alignItems: 'center', gap: 4 }}>
                           <Clock size={12} /> {new Date(ticket.createdAt).toLocaleDateString('pt-BR')}
                         </span>
                       </div>
@@ -179,12 +183,12 @@ export default function Helpdesk() {
                         {ticket.subject}
                       </h4>
                       {!isClient && ticket.client && (
-                        <div style={{ fontSize: 12, color: 'var(--fg-718096, #718096)', display: 'flex', alignItems: 'center', gap: 4, marginTop: 8 }}>
+                        <div style={{ fontSize: 12, color: 'var(--fg-718096, #5a6678)', display: 'flex', alignItems: 'center', gap: 4, marginTop: 8 }}>
                           <Building2 size={12} /> {ticket.client.fullName}
                         </div>
                       )}
                       {isUnread && (
-                        <div style={{ width: 8, height: 8, background: '#e53e3e', borderRadius: '50%', marginTop: 8 }} />
+                        <div style={{ width: 8, height: 8, background: '#c53030', borderRadius: '50%', marginTop: 8 }} />
                       )}
                     </TicketCard>
                   );
@@ -196,7 +200,7 @@ export default function Helpdesk() {
           {/* PAINEL DIREITO: Área de Chat */}
           <ChatArea $hasSelectedTicket={!!selectedTicket}>
             {!selectedTicket ? (
-              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--fg-a0aec0, #a0aec0)' }}>
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--fg-a0aec0, #66748a)' }}>
                 <MessageSquare size={48} style={{ marginBottom: 16, opacity: 0.5 }} />
                 <p>Selecione um chamado para ver as mensagens</p>
               </div>
@@ -211,7 +215,7 @@ export default function Helpdesk() {
                       <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><User size={14} /> Departamento: {selectedTicket.department}</span>
                     </div>
                   </div>
-                  <button onClick={() => setSelectedTicketId(null)} style={{ background: 'var(--bg-ffffff, white)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: '8px', padding: '6px', cursor: 'pointer', color: 'var(--fg-a0aec0, #a0aec0)' }}>
+                  <button onClick={() => setSelectedTicketId(null)} style={{ background: 'var(--bg-ffffff, white)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', borderRadius: '8px', padding: '6px', cursor: 'pointer', color: 'var(--fg-a0aec0, #66748a)' }}>
                     <X size={20} />
                   </button>
                 </ChatHeader>
@@ -268,7 +272,7 @@ export default function Helpdesk() {
                       placeholder="Digite uma mensagem..."
                       style={{ flex: 1, padding: '14px 20px', borderRadius: 12, border: 'none', outline: 'none', fontSize: 15, background: 'var(--bg-ffffff, white)', boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
                     />
-                    <button type="submit" disabled={!textMessage.trim() || selectedTicket.status === 'RESOLVIDO'} style={{ background: textMessage.trim() && selectedTicket.status !== 'RESOLVIDO' ? '#00a884' : 'var(--bg-a0aec0, #a0aec0)', color: 'white', border: 'none', width: 48, height: 48, borderRadius: '50%', cursor: selectedTicket.status === 'RESOLVIDO' ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: '0.2s', flexShrink: 0, boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
+                    <button type="submit" disabled={!textMessage.trim() || selectedTicket.status === 'RESOLVIDO'} style={{ background: textMessage.trim() && selectedTicket.status !== 'RESOLVIDO' ? '#00a884' : 'var(--bg-a0aec0, #66748a)', color: 'white', border: 'none', width: 48, height: 48, borderRadius: '50%', cursor: selectedTicket.status === 'RESOLVIDO' ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: '0.2s', flexShrink: 0, boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
                       <Send size={20} style={{ marginLeft: textMessage.trim() ? 4 : 0 }} />
                     </button>
                   </form>
@@ -331,8 +335,8 @@ export default function Helpdesk() {
               </FormGroup>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 32 }}>
-                <button type="button" onClick={() => setIsModalOpen(false)} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
-                <button type="submit" style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Abrir Chamado</button>
+                <button type="button" onClick={() => setIsModalOpen(false)} disabled={isSaving} style={{ background: 'var(--bg-edf2f7, #edf2f7)', color: 'var(--fg-4a5568, #4a5568)', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
+                <button type="submit" disabled={isSaving} style={{ background: '#2563eb', color: 'white', padding: '12px 24px', borderRadius: 8, border: 'none', fontWeight: 600, cursor: 'pointer' }}>Abrir Chamado</button>
               </div>
             </form>
           </ModalContent>

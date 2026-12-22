@@ -81,7 +81,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
   if (isClient) {
     return (
       <Page style={{ textAlign: 'center', padding: 60 }}>
-        <ShieldAlert size={48} color="var(--fg-e53e3e, #e53e3e)" style={{ marginBottom: 16 }} />
+        <ShieldAlert size={48} color="var(--fg-e53e3e, #c53030)" style={{ marginBottom: 16 }} />
         <h2>Acesso Negado</h2>
         <p>A gestão de carteira de clientes é restrita ao escritório contábil.</p>
       </Page>
@@ -124,15 +124,15 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
 
       <Toolbar>
         <SearchBar style={{ maxWidth: 400 }}>
-          <Search size={18} color="var(--fg-a0aec0, #a0aec0)" style={{ marginRight: 8 }} />
+          <Search size={18} color="var(--fg-a0aec0, #66748a)" style={{ marginRight: 8 }} />
           <input placeholder="Procurar por Razão Social ou CNPJ..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
         </SearchBar>
       </Toolbar>
 
       {!clients ? (
-        <Waiting error={clientsError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Carregando carteira de clientes...</p></Waiting>
+        <Waiting error={clientsError}><p style={{ color: 'var(--fg-a0aec0, #66748a)', textAlign: 'center' }}>Carregando carteira de clientes...</p></Waiting>
       ) : filteredClients.length === 0 ? (
-        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 40, background: 'var(--bg-ffffff, white)', borderRadius: 12 }}>Nenhum cliente encontrado.</p>
+        <p style={{ color: 'var(--fg-a0aec0, #66748a)', textAlign: 'center', padding: 40, background: 'var(--bg-ffffff, white)', borderRadius: 12 }}>Nenhum cliente encontrado.</p>
       ) : (
         <Grid>
           {filteredClients.map(client => (
@@ -149,7 +149,7 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                     {client.fullName} <ChevronDown size={16} />
                   </button>
                   <div className="client-doc" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
-                    <Building2 size={14} style={{ flexShrink: 0, color: 'var(--fg-a0aec0, #a0aec0)' }} />
+                    <Building2 size={14} style={{ flexShrink: 0, color: 'var(--fg-a0aec0, #66748a)' }} />
                     <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--fg-4a5568, #4a5568)' }}>
                       {maskCPFOrCNPJ(client.document) || 'Sem CNPJ'}
                     </span>
@@ -159,9 +159,9 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
               </div>
 
               <div className="card-body">
-                <div className="info-row extra"><Briefcase size={16} color="var(--fg-718096, #718096)" /> {client.taxRegime || 'Não Informado'}</div>
-                <div className="info-row"><DollarSign size={16} color="var(--fg-38a169, #38a169)" /> Honorários: <strong style={{ color: 'var(--fg-38a169, #38a169)' }}>{formatCurrency(client.monthlyFee)}</strong></div>
-                <div className="info-row extra"><Mail size={16} color="var(--fg-718096, #718096)" /> {client.email ? <a className="contact" href={`mailto:${client.email}`}>{client.email}</a> : '-'}</div>
+                <div className="info-row extra"><Briefcase size={16} color="var(--fg-718096, #5a6678)" /> {client.taxRegime || 'Não Informado'}</div>
+                <div className="info-row"><DollarSign size={16} color="var(--fg-38a169, #27774b)" /> Honorários: <strong style={{ color: 'var(--fg-38a169, #27774b)' }}>{formatCurrency(client.monthlyFee)}</strong></div>
+                <div className="info-row extra"><Mail size={16} color="var(--fg-718096, #5a6678)" /> {client.email ? <a className="contact" href={`mailto:${client.email}`}>{client.email}</a> : '-'}</div>
                 
                 <div className="info-row">
                   {client.phone ? (
@@ -175,12 +175,12 @@ const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currenc
                       <WhatsAppIcon style={{ fontSize: 20, color: '#25D366' }} /> {maskPhone(client.phone)}
                     </a>
                   ) : (
-                    <><Phone size={16} color="var(--fg-718096, #718096)" /> -</>
+                    <><Phone size={16} color="var(--fg-718096, #5a6678)" /> -</>
                   )}
                 </div>
                 
                 {client.certificateExpiry && (
-                  <div className="info-row" style={{ color: 'var(--fg-d69e2e, #d69e2e)', fontWeight: 700, background: 'var(--bg-fffff0, #fffff0)', padding: '8px 12px', borderRadius: 8, marginTop: 4 }}>
+                  <div className="info-row" style={{ color: 'var(--fg-d69e2e, #8a5d0a)', fontWeight: 700, background: 'var(--bg-fffff0, #fffff0)', padding: '8px 12px', borderRadius: 8, marginTop: 4 }}>
                     <CalendarClock size={16} /> e-CNPJ Vence: {new Date(client.certificateExpiry).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
                   </div>
                 )}

@@ -187,7 +187,7 @@ export default function CustomerModal({ client, companyId, onClose, onSaved }) {
 
           <FormGroup style={{ marginTop: 8, background: 'var(--bg-f7fafc, #f7fafc)', padding: 16, borderRadius: 8, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
             {/* O conteúdo da data de certificado mantém-se igual! */}
-            <label htmlFor="cliente-certificado" style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-dd6b20, #dd6b20)' }}>
+            <label htmlFor="cliente-certificado" style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg-dd6b20, #b34d0e)' }}>
               <CalendarClock size={16} /> Vencimento do Certificado (e-CNPJ)
             </label>
             <input id="cliente-certificado" 
@@ -196,7 +196,7 @@ export default function CustomerModal({ client, companyId, onClose, onSaved }) {
               onChange={e => setForm({...form, certificateExpiry: e.target.value})} 
               style={{ width: '100%', maxWidth: '100%' }} /* Alterado para esticar bem no mobile */
             />
-            <span style={{ fontSize: 11, color: 'var(--fg-718096, #718096)', marginTop: 4 }}>
+            <span style={{ fontSize: 11, color: 'var(--fg-718096, #5a6678)', marginTop: 4 }}>
               Preencha para o sistema criar alertas automáticos no Kanban 30 dias antes de vencer.
             </span>
           </FormGroup>

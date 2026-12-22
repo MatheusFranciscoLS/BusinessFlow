@@ -20,7 +20,6 @@ const Dre = lazy(() => import('../pages/Dre'));
 const Financial = lazy(() => import('../pages/Financial'));
 const Profile = lazy(() => import('../pages/Profile'));
 const Audit = lazy(() => import('../pages/Audit'));
-const ApiKeys = lazy(() => import('../pages/ApiKeys'));
 const Privacy = lazy(() => import('../pages/Privacy'));
 const Team = lazy(() => import('../pages/Team'));
 const Home = lazy(() => import('../pages/Home'));
@@ -85,7 +84,7 @@ const AppRoutes = () => {
             <Route index element={<StartPage />} />
             <Route path="competencia" element={<Competence />} />
             <Route path="pedidos" element={<DocumentRequests />} />
-            <Route path="apikeys" element={<ApiKeys />} />
+            <Route path="apikeys" element={<Navigate to="/app/perfil" replace />} />
             <Route path="clientes" element={<Customers />} />
             <Route path="dre" element={<Dre />} />
             {/* endereço antigo do DRE, para quem salvou o link */}

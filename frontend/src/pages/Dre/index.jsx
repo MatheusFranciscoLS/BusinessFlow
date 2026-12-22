@@ -198,47 +198,47 @@ const receitaLiquida = receitas - impostos;
         {/* O Cliente não vê a caixa de pesquisa de outras empresas */}
 {!isClient ? (
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--bg-f8fafc, #f8fafc)', padding: '12px 20px', borderRadius: '12px', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', flex: 1, minWidth: 280, maxWidth: 400 }}>
-        <Filter size={20} color="var(--fg-718096, #718096)" />
-        <select value={clientFilter} onChange={e => setClientFilter(e.target.value)} style={{ border: 'none', outline: 'none', width: '100%', background: 'transparent', color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, fontSize: 15, cursor: 'pointer', appearance: 'none' }}>
+        <Filter size={20} color="var(--fg-718096, #5a6678)" />
+        <select aria-label="Cliente" value={clientFilter} onChange={e => setClientFilter(e.target.value)} style={{ border: 'none', outline: 'none', width: '100%', background: 'transparent', color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, fontSize: 15, cursor: 'pointer', appearance: 'none' }}>
           <option value="">Tudo (escritório e clientes)</option>
           <option value="CLIENTES">Consolidado de Clientes (BPO)</option>
           <option value="INTERNO">Caixa Interno do Escritório</option>
           {clients?.map(c => <option key={c.id} value={c.id}>Cliente: {c.fullName}</option>)}
         </select>
-        <ChevronDown size={20} color="var(--fg-a0aec0, #a0aec0)" style={{ pointerEvents: 'none' }} />
+        <ChevronDown size={20} color="var(--fg-a0aec0, #66748a)" style={{ pointerEvents: 'none' }} />
       </div>
     ) : (
       <div style={{ flex: 1, minWidth: 280, maxWidth: 400 }}></div>
     )}
 
         <MonthNavigator>
-          <button onClick={handlePrev}><ChevronLeft size={20} /></button>
+          <button type="button" aria-label="Mês anterior" onClick={handlePrev}><ChevronLeft size={20} /></button>
           <span style={{ minWidth: 140, textAlign: 'center' }}>{MONTHS_BR[currentMonth - 1]} de {currentYear}</span>
-          <button onClick={handleNext}><ChevronRight size={20} /></button>
+          <button type="button" aria-label="Próximo mês" onClick={handleNext}><ChevronRight size={20} /></button>
         </MonthNavigator>
       </div>
 
 {!dre ? (
-        <p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Calculando métricas...</p>
+        <p style={{ color: 'var(--fg-a0aec0, #66748a)' }}>Calculando métricas...</p>
       ) : (
         <>
           {/* DASHBOARD DE INTELIGÊNCIA: Resumo Rápido para o Cérebro */}
           <SummaryGrid>
             <SummaryCard>
-              <header><span>Receita Bruta</span><TrendingUp size={24} color="var(--fg-38a169, #38a169)" /></header>
-              <strong style={{ color: 'var(--fg-38a169, #38a169)' }}>{formatCurrency(dre.receitas)}</strong>
-              <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <header><span>Receita Bruta</span><TrendingUp size={24} color="var(--fg-38a169, #27774b)" /></header>
+              <strong style={{ color: 'var(--fg-38a169, #27774b)' }}>{formatCurrency(dre.receitas)}</strong>
+              <span style={{ fontSize: 13, color: 'var(--fg-718096, #5a6678)', display: 'flex', alignItems: 'center', gap: 6 }}>
                 Faturamento total do mês
               </span>
             </SummaryCard>
             
             <SummaryCard>
-              <header><span>Despesas e Custos Totais</span><TrendingDown size={24} color="var(--fg-e53e3e, #e53e3e)" /></header>
-              <strong style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.despesasTotais)}</strong>
-              <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)' }}>Impostos, folha e operacionais</span>
+              <header><span>Despesas e Custos Totais</span><TrendingDown size={24} color="var(--fg-e53e3e, #c53030)" /></header>
+              <strong style={{ color: 'var(--fg-e53e3e, #c53030)' }}>{formatCurrency(dre.despesasTotais)}</strong>
+              <span style={{ fontSize: 13, color: 'var(--fg-718096, #5a6678)' }}>Impostos, folha e operacionais</span>
             </SummaryCard>
             
-            <SummaryCard $highlight={true} style={{ background: dre.lucroLiquido < 0 ? 'linear-gradient(135deg, #742a2a 0%, #e53e3e 100%)' : 'linear-gradient(135deg, #1a202c 0%, #2d3748 100%)' }}>
+            <SummaryCard $highlight={true} style={{ background: dre.lucroLiquido < 0 ? 'linear-gradient(135deg, #742a2a 0%, #c53030 100%)' : 'linear-gradient(135deg, #1a202c 0%, #2d3748 100%)' }}>
               <header><span>Resultado Líquido</span><DollarSign size={24} color="white" /></header>
               <strong>{formatCurrency(dre.lucroLiquido)}</strong>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
@@ -258,14 +258,14 @@ const receitaLiquida = receitas - impostos;
 
           {/* TABELA DO DRE */}
           <DREContainer>
-            <DRERow $isTotal><span>(+) RECEITA BRUTA DE VENDAS E SERVIÇOS</span><span style={{ color: 'var(--fg-12a454, #12a454)' }}>{formatCurrency(dre.receitas)}</span></DRERow>
-            <DRERow $indent><span>(-) Impostos, Taxas e Deduções sobre Vendas</span><span style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.impostos)}</span></DRERow>
+            <DRERow $isTotal><span>(+) RECEITA BRUTA DE VENDAS E SERVIÇOS</span><span style={{ color: 'var(--fg-12a454, #0f7a3f)' }}>{formatCurrency(dre.receitas)}</span></DRERow>
+            <DRERow $indent><span>(-) Impostos, Taxas e Deduções sobre Vendas</span><span style={{ color: 'var(--fg-e53e3e, #c53030)' }}>{formatCurrency(dre.impostos)}</span></DRERow>
             <DRERow $isTotal style={{ background: 'var(--bg-ebf8ff, #ebf8ff)', borderTop: '2px solid #2563eb', borderBottom: '2px solid #2563eb' }}><span>(=) RECEITA LÍQUIDA</span><span style={{ color: 'var(--fg-2b6cb0, #2b6cb0)' }}>{formatCurrency(dre.receitaLiquida)}</span></DRERow>
-            <DRERow $indent><span>(-) Custos com Pessoal e Encargos (Folha / Pró-labore)</span><span style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.pessoal)}</span></DRERow>
-            <DRERow $indent><span>(-) Despesas Operacionais e Administrativas</span><span style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.operacionais)}</span></DRERow>
+            <DRERow $indent><span>(-) Custos com Pessoal e Encargos (Folha / Pró-labore)</span><span style={{ color: 'var(--fg-e53e3e, #c53030)' }}>{formatCurrency(dre.pessoal)}</span></DRERow>
+            <DRERow $indent><span>(-) Despesas Operacionais e Administrativas</span><span style={{ color: 'var(--fg-e53e3e, #c53030)' }}>{formatCurrency(dre.operacionais)}</span></DRERow>
             <DRERow $isTotal style={{ background: 'var(--bg-edf2f7, #edf2f7)' }}><span>(=) RESULTADO OPERACIONAL (EBITDA / LAIR)</span><span>{formatCurrency(dre.lucroOperacional)}</span></DRERow>
-            <DRERow $indent><span>(-) Distribuição de Lucros aos Sócios</span><span style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.distribuicao)}</span></DRERow>
-            <DRERow $isTotal style={{ background: dre.lucroLiquido >= 0 ? 'var(--bg-f0fff4, #f0fff4)' : 'var(--bg-fff5f5, #fff5f5)', borderTop: dre.lucroLiquido >= 0 ? '2px solid #48bb78' : '2px solid var(--bd-f56565, #f56565)' }}><span style={{ fontSize: 18, color: dre.lucroLiquido >= 0 ? 'var(--fg-22543d, #22543d)' : 'var(--fg-742a2a, #742a2a)' }}>(=) LUCRO LÍQUIDO DO EXERCÍCIO</span><span style={{ fontSize: 18, color: dre.lucroLiquido >= 0 ? 'var(--fg-38a169, #38a169)' : 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(dre.lucroLiquido)}</span></DRERow>
+            <DRERow $indent><span>(-) Distribuição de Lucros aos Sócios</span><span style={{ color: 'var(--fg-e53e3e, #c53030)' }}>{formatCurrency(dre.distribuicao)}</span></DRERow>
+            <DRERow $isTotal style={{ background: dre.lucroLiquido >= 0 ? 'var(--bg-f0fff4, #f0fff4)' : 'var(--bg-fff5f5, #fff5f5)', borderTop: dre.lucroLiquido >= 0 ? '2px solid #48bb78' : '2px solid var(--bd-f56565, #f56565)' }}><span style={{ fontSize: 18, color: dre.lucroLiquido >= 0 ? 'var(--fg-22543d, #22543d)' : 'var(--fg-742a2a, #742a2a)' }}>(=) LUCRO LÍQUIDO DO EXERCÍCIO</span><span style={{ fontSize: 18, color: dre.lucroLiquido >= 0 ? 'var(--fg-38a169, #27774b)' : 'var(--fg-e53e3e, #c53030)' }}>{formatCurrency(dre.lucroLiquido)}</span></DRERow>
           </DREContainer>
         </>
       )}
