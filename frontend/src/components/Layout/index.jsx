@@ -14,6 +14,7 @@ import {
   CompanySelector, BellRow
 } from './styles';
 import NotificationBell from '../NotificationBell';
+import GlobalSearch from '../GlobalSearch';
 
 const fetcher = (url) => api.get(url).then(res => res.data);
 
@@ -45,6 +46,7 @@ export default function Layout() {
       <MobileHeader>
         <Logo style={{ fontSize: 20, margin: 0 }}>Business<span>Flow</span></Logo>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <GlobalSearch isClient={isClient} user={user} companyId={activeCompanyId} />
           <NotificationBell isClient={isClient} companyId={activeCompanyId} align="right" />
           <HamburgerButton onClick={toggleMenu} aria-label="Menu">{isOpen ? <X size={24} /> : <Menu size={24} />}</HamburgerButton>
         </div>
@@ -56,7 +58,10 @@ export default function Layout() {
         <div>
           <BellRow>
             <Logo>Business<span>Flow</span></Logo>
-            <NotificationBell isClient={isClient} companyId={activeCompanyId} align="right" />
+            <div style={{ alignItems: 'center' }}>
+              <GlobalSearch isClient={isClient} user={user} companyId={activeCompanyId} />
+              <NotificationBell isClient={isClient} companyId={activeCompanyId} align="right" />
+            </div>
           </BellRow>
 
           {!isClient && companies?.length > 0 && (

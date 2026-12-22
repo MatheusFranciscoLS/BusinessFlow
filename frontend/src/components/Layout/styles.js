@@ -208,6 +208,9 @@ export const BellRow = styled.div`
   > div:first-child {
     margin-bottom: 0;
   }
+  > div:last-child {
+    display: flex;
+  }
   @media (max-width: 768px) {
     > div:last-child {
       display: none;
