@@ -28,7 +28,7 @@ export const LeftPanel = styled.div`
     }
   }
   p {
-    color: var(--fg-94a3b8, #94a3b8);
+    color: var(--fg-94a3b8, #64748b);
     font-size: 18px;
     line-height: 1.6;
     max-width: 480px;
@@ -67,7 +67,7 @@ export const FormContainer = styled.div`
     font-weight: 800;
   }
   p {
-    color: var(--fg-718096, #718096);
+    color: var(--fg-718096, #5a6678);
     font-size: 14px;
     margin-bottom: 32px;
   }
@@ -88,7 +88,7 @@ export const MobileLogo = styled.h1`
   text-align: center;
   letter-spacing: -1px;
   span {
-    color: var(--fg-3182ce, #3182ce);
+    color: var(--fg-3182ce, #2563eb);
   }
 
   @media (max-width: 900px) {
@@ -141,7 +141,7 @@ export const InputGroup = styled.div`
     background: var(--bg-f8fafc, #f8fafc);
     transition: all 0.2s;
     &:focus {
-      border-color: #3182ce;
+      border-color: #2563eb;
       background: var(--bg-ffffff, white);
       outline: none;
       box-shadow: 0 4px 12px rgba(49, 130, 206, 0.1);
@@ -152,7 +152,7 @@ export const InputGroup = styled.div`
 
 export const Button = styled.button`
   height: 48px;
-  background: #3182ce;
+  background: #2563eb;
   color: white;
   border: none;
   border-radius: 8px;
@@ -167,7 +167,7 @@ export const Button = styled.button`
     transform: translateY(-2px);
   }
   &:disabled {
-    background: var(--bg-a0aec0, #a0aec0);
+    background: var(--bg-a0aec0, #66748a);
     cursor: not-allowed;
     box-shadow: none;
   }
@@ -177,12 +177,12 @@ export const FooterActions = styled.div`
   margin-top: 24px;
   text-align: center;
   font-size: 14px;
-  color: var(--fg-718096, #718096);
+  color: var(--fg-718096, #5a6678);
   display: flex;
   flex-direction: column;
   gap: 12px;
   a {
-    color: var(--fg-3182ce, #3182ce);
+    color: var(--fg-3182ce, #2563eb);
     text-decoration: none;
     font-weight: 700;
     transition: 0.2s;

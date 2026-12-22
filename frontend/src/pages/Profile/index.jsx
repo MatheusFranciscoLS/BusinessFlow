@@ -145,7 +145,7 @@ export default function Profile() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: '1 1 220px' }}>
               <h3 style={{ margin: 0, color: 'var(--fg-2d3748, #2d3748)', fontSize: 20, fontWeight: 700 }}>Identidade Visual (White Label)</h3>
-              <p style={{ margin: 0, color: 'var(--fg-718096, #718096)', fontSize: 14 }}>Esta é a marca oficial que os seus clientes verão no Portal e impressa nos Relatórios Financeiros (PDF).</p>
+              <p style={{ margin: 0, color: 'var(--fg-718096, #5a6678)', fontSize: 14 }}>Esta é a marca oficial que os seus clientes verão no Portal e impressa nos Relatórios Financeiros (PDF).</p>
 
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 8, flexWrap: 'wrap' }}>
                 <label style={{ cursor: 'pointer', background: '#2563eb', color: 'white', padding: '10px 20px', borderRadius: '8px', fontSize: '14px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: 8, transition: '0.2s', boxShadow: '0 4px 6px rgba(49, 130, 206, 0.2)' }}>
@@ -154,7 +154,7 @@ export default function Profile() {
                 </label>
 
                 {preview && (
-                  <button type="button" onClick={handleRemoveAvatar} style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #e53e3e)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: '700', transition: '0.2s' }}>
+                  <button type="button" onClick={handleRemoveAvatar} style={{ background: 'var(--bg-fff5f5, #fff5f5)', color: 'var(--fg-e53e3e, #c53030)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: '700', transition: '0.2s' }}>
                     Remover Marca
                   </button>
                 )}
@@ -176,7 +176,7 @@ export default function Profile() {
 
             <div style={{ background: 'var(--bg-ffffff, white)', padding: 24, borderRadius: 12, border: '1px solid var(--bd-edf2f7, #edf2f7)', marginTop: 24 }}>
               <h3 style={{ color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, margin: '0 0 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Shield size={20} color="var(--fg-38a169, #38a169)" />
+                <Shield size={20} color="var(--fg-38a169, #27774b)" />
                 Segurança do Gestor (Seu Login)
               </h3>
               <FormRow $gap="20px">
@@ -231,7 +231,7 @@ export default function Profile() {
       <ProfileCard style={{ padding: '32px', border: '1px solid var(--bd-edf2f7, #edf2f7)', borderRadius: 12 }}>
         <CompanyList>
           {!userCompanies ? (
-            <Waiting error={companiesError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', padding: 20, textAlign: 'center' }}>Carregando ecossistema...</p></Waiting>
+            <Waiting error={companiesError}><p style={{ color: 'var(--fg-a0aec0, #66748a)', padding: 20, textAlign: 'center' }}>Carregando ecossistema...</p></Waiting>
           ) : userCompanies.map(comp => (
             <CompanyItem key={comp.id}>
               <div className="info" style={{ marginBottom: 20 }}>
@@ -239,7 +239,7 @@ export default function Profile() {
                   <Building2 size={24} />
                 </div>
                 <strong style={{ display: 'block', fontSize: 18, color: 'var(--fg-2d3748, #2d3748)', fontWeight: 700, marginBottom: 8, lineHeight: 1.2 }}>{comp.name}</strong>
-                <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)', display: 'flex', alignItems: 'center', gap: 6, background: 'var(--bg-f7fafc, #f7fafc)', padding: '6px 10px', borderRadius: 6, width: 'fit-content' }}>
+                <span style={{ fontSize: 13, color: 'var(--fg-718096, #5a6678)', display: 'flex', alignItems: 'center', gap: 6, background: 'var(--bg-f7fafc, #f7fafc)', padding: '6px 10px', borderRadius: 6, width: 'fit-content' }}>
                   <FileText size={14} /> {maskCPFOrCNPJ(comp.document) || 'CNPJ Não Cadastrado'}
                 </span>
               </div>
@@ -251,7 +251,7 @@ export default function Profile() {
                 <button type="button" onClick={() => setCompanyModal(comp)} title="Editar Estrutura" style={{ padding: '10px', borderRadius: 8, background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', color: 'var(--fg-4a5568, #4a5568)', cursor: 'pointer', transition: '0.2s' }}>
                   <Edit size={18} />
                 </button>
-                <button type="button" onClick={() => handleDeleteCompany(comp)} title="Excluir Definitivamente" style={{ padding: '10px', borderRadius: 8, background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', color: 'var(--fg-e53e3e, #e53e3e)', cursor: 'pointer', transition: '0.2s' }}>
+                <button type="button" onClick={() => handleDeleteCompany(comp)} title="Excluir Definitivamente" style={{ padding: '10px', borderRadius: 8, background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', color: 'var(--fg-e53e3e, #c53030)', cursor: 'pointer', transition: '0.2s' }}>
                   <Trash2 size={18} />
                 </button>
               </div>
@@ -263,7 +263,7 @@ export default function Profile() {
               <Plus size={32} color="var(--fg-3182ce, #2563eb)" />
             </div>
             Cadastrar Nova Empresa
-            <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)', fontWeight: 500 }}>Adicionar Filial ou Matriz</span>
+            <span style={{ fontSize: 13, color: 'var(--fg-718096, #5a6678)', fontWeight: 500 }}>Adicionar Filial ou Matriz</span>
           </AddButton>
         </CompanyList>
       </ProfileCard>

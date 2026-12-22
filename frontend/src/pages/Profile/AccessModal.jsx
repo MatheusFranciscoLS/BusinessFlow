@@ -47,12 +47,12 @@ export default function AccessModal({ company, onClose }) {
             <h2 style={{ margin: '0 0 8px 0', color: 'var(--fg-1a202c, #1a202c)', display: 'flex', alignItems: 'center', gap: 10 }}>
               <Key color="var(--fg-3182ce, #2563eb)" /> Gestão de Acessos
             </h2>
-            <p style={{ margin: 0, color: 'var(--fg-718096, #718096)' }}>
+            <p style={{ margin: 0, color: 'var(--fg-718096, #5a6678)' }}>
               Controle quem pode entrar no Portal do Cliente da empresa <strong>{company.name}</strong>.
             </p>
           </div>
           <button onClick={onClose} style={{ background: 'var(--bg-ffffff, white)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', padding: 8, borderRadius: 8, cursor: 'pointer' }}>
-            <X size={20} color="var(--fg-a0aec0, #a0aec0)" />
+            <X size={20} color="var(--fg-a0aec0, #66748a)" />
           </button>
         </div>
 
@@ -63,9 +63,9 @@ export default function AccessModal({ company, onClose }) {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxHeight: 250, overflowY: 'auto' }}>
             {!clientAccesses ? (
-              <Waiting error={accessesError}><p style={{ fontSize: 14, color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center', padding: 20 }}>Carregando base de segurança...</p></Waiting>
+              <Waiting error={accessesError}><p style={{ fontSize: 14, color: 'var(--fg-a0aec0, #66748a)', textAlign: 'center', padding: 20 }}>Carregando base de segurança...</p></Waiting>
             ) : clientAccesses.length === 0 ? (
-              <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', fontSize: 14, margin: 0, textAlign: 'center', padding: 30, background: 'var(--bg-f7fafc, #f7fafc)', borderRadius: 8, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
+              <p style={{ color: 'var(--fg-a0aec0, #66748a)', fontSize: 14, margin: 0, textAlign: 'center', padding: 30, background: 'var(--bg-f7fafc, #f7fafc)', borderRadius: 8, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
                 O Portal do Cliente está vazio. Gere as credenciais abaixo para os sócios desta empresa.
               </p>
             ) : (
@@ -77,10 +77,10 @@ export default function AccessModal({ company, onClose }) {
                     </div>
                     <div>
                       <strong style={{ display: 'block', fontSize: 15, color: 'var(--fg-2d3748, #2d3748)' }}>{client.name}</strong>
-                      <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)' }}>{client.email}</span>
+                      <span style={{ fontSize: 13, color: 'var(--fg-718096, #5a6678)' }}>{client.email}</span>
                     </div>
                   </div>
-                  <button onClick={() => handleRevokeAccess(client.id)} title="Revogar e Expulsar do Sistema" style={{ background: 'var(--bg-ffffff, white)', color: 'var(--fg-e53e3e, #e53e3e)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: '10px', borderRadius: 8, cursor: 'pointer', transition: 'all 0.2s', boxShadow: '0 2px 4px rgba(229, 62, 62, 0.1)' }}>
+                  <button onClick={() => handleRevokeAccess(client.id)} title="Revogar e Expulsar do Sistema" style={{ background: 'var(--bg-ffffff, white)', color: 'var(--fg-e53e3e, #c53030)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: '10px', borderRadius: 8, cursor: 'pointer', transition: 'all 0.2s', boxShadow: '0 2px 4px rgba(229, 62, 62, 0.1)' }}>
                     <Trash2 size={18} />
                   </button>
                 </div>

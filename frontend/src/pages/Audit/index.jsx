@@ -53,13 +53,13 @@ export default function Audit() {
         <Waiting error={error} />
 
         {loading && (
-          <div style={{ padding: '40px', textAlign: 'center', color: 'var(--fg-94a3b8, #94a3b8)' }}>
+          <div style={{ padding: '40px', textAlign: 'center', color: 'var(--fg-94a3b8, #64748b)' }}>
             <Loader2 size={24} style={{ animation: 'spin 1s linear infinite', margin: '0 auto' }} />
           </div>
         )}
 
         {!loading && !error && logs.length === 0 && (
-          <div style={{ padding: '40px', textAlign: 'center', color: 'var(--fg-94a3b8, #94a3b8)' }}>
+          <div style={{ padding: '40px', textAlign: 'center', color: 'var(--fg-94a3b8, #64748b)' }}>
             Nenhum evento registrado ainda na caixa preta.
           </div>
         )}

@@ -77,7 +77,7 @@ export default function TransactionModal({ transaction, clients, categories, com
 
                     <TransactionTypeContainer style={{ marginBottom: 24 }}>
                         <RadioBox type="button" onClick={() => setType('income')} $isActive={type === 'income' || type === 'entrada'} $activeColor="green">
-                          <ArrowUpCircle size={24} color="var(--fg-12a454, #12a454)" /> <span>Receita (Entrada)</span>
+                          <ArrowUpCircle size={24} color="var(--fg-12a454, #0f7a3f)" /> <span>Receita (Entrada)</span>
                         </RadioBox>
                         <RadioBox type="button" onClick={() => setType('outcome')} $isActive={type === 'outcome' || type === 'saida'} $activeColor="red">
                           <ArrowDownCircle size={24} color="var(--fg-e52e4d, #e52e4d)" /> <span>Despesa (Saída)</span>

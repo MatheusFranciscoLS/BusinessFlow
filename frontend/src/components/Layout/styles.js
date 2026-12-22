@@ -111,7 +111,7 @@ export const Logo = styled.div`
   color: white;
   margin-bottom: 48px;
   span {
-    color: #3182ce;
+    color: #2563eb;
   }
 `;
 
@@ -125,7 +125,7 @@ export const StyledNavLink = styled(NavLink)`
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #94a3b8; /* 🔥 Tom mais moderno de cinza azulado */
+  color: #64748b; /* 🔥 Tom mais moderno de cinza azulado */
   padding: 12px 16px;
   border-radius: 8px;
   text-decoration: none;

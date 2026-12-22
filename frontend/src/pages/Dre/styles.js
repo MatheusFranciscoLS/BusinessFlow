@@ -88,7 +88,7 @@ export const SummaryCard = styled.div`
     margin-bottom: 16px;
     font-size: 15px;
     font-weight: 600;
-    color: ${(props) => (props.$highlight ? "#e2e8f0" : "var(--fg-718096, #718096)")};
+    color: ${(props) => (props.$highlight ? "#e2e8f0" : "var(--fg-718096, #5a6678)")};
   }
 
   strong {

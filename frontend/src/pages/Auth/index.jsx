@@ -100,7 +100,7 @@ export default function Login() {
   }
 
   return (
-    <Container>
+    <Container as="main">
       <LeftPanel>
         <h1>Business<span>Flow</span></h1>
         <p>A plataforma definitiva para Gestão Contábil, BPO Financeiro e Relacionamento com o Cliente.</p>
@@ -143,8 +143,8 @@ export default function Login() {
               {loading ? 'Entrando no sistema...' : 'Entrar na Plataforma'}
             </Button>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, color: 'var(--fg-718096, #718096)', fontSize: 12, fontWeight: 600 }}>
-               <ShieldCheck size={16} color="var(--fg-38a169, #38a169)" /> Ambiente Seguro e Criptografado
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, color: 'var(--fg-718096, #5a6678)', fontSize: 12, fontWeight: 600 }}>
+               <ShieldCheck size={16} color="var(--fg-38a169, #27774b)" /> Ambiente Seguro e Criptografado
             </div>
           </Form>
           )}

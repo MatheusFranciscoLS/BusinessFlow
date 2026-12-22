@@ -22,8 +22,8 @@ const fetcher = (url) => api.get(url).then(res => res.data);
 
 const COLUMNS = [
   { id: 'A_FAZER', title: 'A Fazer', color: 'var(--fg-4a5568, #4a5568)', bg: 'var(--bg-edf2f7, #edf2f7)', icon: <ListTodo size={18} /> },
-  { id: 'EM_ANDAMENTO', title: 'Em Processamento', color: 'var(--fg-d69e2e, #d69e2e)', bg: 'var(--bg-fffff0, #fffff0)', icon: <Clock size={18} /> },
-  { id: 'CONCLUIDO', title: 'Concluído / Entregue', color: 'var(--fg-38a169, #38a169)', bg: 'var(--bg-f0fff4, #f0fff4)', icon: <CheckCircle size={18} /> }
+  { id: 'EM_ANDAMENTO', title: 'Em Processamento', color: 'var(--fg-d69e2e, #8a5d0a)', bg: 'var(--bg-fffff0, #fffff0)', icon: <Clock size={18} /> },
+  { id: 'CONCLUIDO', title: 'Concluído / Entregue', color: 'var(--fg-38a169, #27774b)', bg: 'var(--bg-f0fff4, #f0fff4)', icon: <CheckCircle size={18} /> }
 ];
 
 // Descrição longa aparece em 3 linhas; o botão abre o resto.
@@ -165,7 +165,7 @@ export default function Agenda() {
   }
 
   const getPriorityColor = (prio) => {
-    switch(prio) { case 'URGENTE': return '#e53e3e'; case 'ALTA': return '#ed8936'; case 'NORMAL': return '#2563eb'; case 'BAIXA': return '#718096'; default: return '#a0aec0'; }
+    switch(prio) { case 'URGENTE': return '#c53030'; case 'ALTA': return '#a84d0b'; case 'NORMAL': return '#2563eb'; case 'BAIXA': return '#5a6678'; default: return '#66748a'; }
   };
 
   const sortedTasks = useMemo(() => {
@@ -222,16 +222,16 @@ export default function Agenda() {
           <div className="value" style={{ color: 'var(--fg-3182ce, #2563eb)' }}>{pendingTasksCount}</div>
         </StatCard>
         <StatCard>
-          <div className="title">Tarefas Atrasadas <AlertTriangle size={18} color="var(--fg-e53e3e, #e53e3e)" /></div>
-          <div className="value" style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{overdueTasksCount}</div>
+          <div className="title">Tarefas Atrasadas <AlertTriangle size={18} color="var(--fg-e53e3e, #c53030)" /></div>
+          <div className="value" style={{ color: 'var(--fg-e53e3e, #c53030)' }}>{overdueTasksCount}</div>
         </StatCard>
         <StatCard>
-          <div className="title">Contas a Receber (BPO) <ArrowUpCircle size={18} color="var(--fg-38a169, #38a169)" /></div>
-          <div className="value" style={{ color: 'var(--fg-38a169, #38a169)' }}>{toReceiveCount}</div>
+          <div className="title">Contas a Receber (BPO) <ArrowUpCircle size={18} color="var(--fg-38a169, #27774b)" /></div>
+          <div className="value" style={{ color: 'var(--fg-38a169, #27774b)' }}>{toReceiveCount}</div>
         </StatCard>
         <StatCard>
-          <div className="title">Contas a Pagar (BPO) <ArrowDownCircle size={18} color="var(--fg-e53e3e, #e53e3e)" /></div>
-          <div className="value" style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{toPayCount}</div>
+          <div className="title">Contas a Pagar (BPO) <ArrowDownCircle size={18} color="var(--fg-e53e3e, #c53030)" /></div>
+          <div className="value" style={{ color: 'var(--fg-e53e3e, #c53030)' }}>{toPayCount}</div>
         </StatCard>
       </CardsGrid>
 
@@ -240,7 +240,7 @@ export default function Agenda() {
           <ListTodo size={20} /> Quadro Operacional (Fiscal & RH)
           {/* NOVO: Badge inteligente que avisa quantas tarefas não estão concluídas */}
           {pendingTasksCount > 0 && (
-            <span style={{ background: '#e53e3e', color: 'white', fontSize: 11, padding: '2px 8px', borderRadius: 12, marginLeft: 8 }}>
+            <span style={{ background: '#c53030', color: 'white', fontSize: 11, padding: '2px 8px', borderRadius: 12, marginLeft: 8 }}>
               {pendingTasksCount}
             </span>
           )}
@@ -249,7 +249,7 @@ export default function Agenda() {
           <DollarSign size={20} /> Radar de Contas (BPO Financeiro)
           {/* O badge do financeiro que já funcionava perfeitamente */}
           {pendingTransactions.length > 0 && (
-            <span style={{ background: '#e53e3e', color: 'white', fontSize: 11, padding: '2px 8px', borderRadius: 12, marginLeft: 8 }}>
+            <span style={{ background: '#c53030', color: 'white', fontSize: 11, padding: '2px 8px', borderRadius: 12, marginLeft: 8 }}>
               {pendingTransactions.length}
             </span>
           )}
@@ -259,7 +259,7 @@ export default function Agenda() {
       {activeTab === 'KANBAN' && (
         <div style={{ marginBottom: 40 }}>
           {!tasks ? (
-            <Waiting error={tasksError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando quadro fiscal...</p></Waiting>
+            <Waiting error={tasksError}><p style={{ color: 'var(--fg-a0aec0, #66748a)' }}>Carregando quadro fiscal...</p></Waiting>
           ) : (
             <KanbanBoard>
               {COLUMNS.map(col => (
@@ -286,18 +286,18 @@ export default function Agenda() {
                           style={{ background: isOverdue ? 'var(--bg-fff5f5, #fff5f5)' : 'var(--bg-ffffff, white)', opacity: task.status === 'CONCLUIDO' ? 0.7 : 1 }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-                            <h4 style={{ margin: 0, color: isOverdue ? 'var(--fg-9b2c2c, #9b2c2c)' : 'var(--fg-2d3748, #2d3748)', fontSize: 15, fontWeight: 700 }}>{task.title}</h4>
+                            <h2 style={{ margin: 0, color: isOverdue ? 'var(--fg-9b2c2c, #9b2c2c)' : 'var(--fg-2d3748, #2d3748)', fontSize: 15, fontWeight: 700 }}>{task.title}</h2>
                             
                             {/* O BOTÃO DE EXCLUIR PARA A EQUIPA */}
                             {!isClient && (
-                              <button onClick={() => handleDeleteTask(task.id)} style={{ background: 'none', border: 'none', color: '#cbd5e0', cursor: 'pointer', padding: 0, transition: '0.2s' }} title="Excluir Obrigação" onMouseOver={e => e.currentTarget.style.color = 'var(--fg-e53e3e, #e53e3e)'} onMouseOut={e => e.currentTarget.style.color = '#cbd5e0'}>
+                              <button onClick={() => handleDeleteTask(task.id)} style={{ background: 'none', border: 'none', color: '#cbd5e0', cursor: 'pointer', padding: 0, transition: '0.2s' }} title="Excluir Obrigação" onMouseOver={e => e.currentTarget.style.color = 'var(--fg-e53e3e, #c53030)'} onMouseOut={e => e.currentTarget.style.color = '#cbd5e0'}>
                                 <Trash2 size={16} />
                               </button>
                             )}
                           </div>
 
                           {!isClient && task.client && (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'var(--fg-718096, #718096)', marginBottom: 8, fontWeight: 600 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'var(--fg-718096, #5a6678)', marginBottom: 8, fontWeight: 600 }}>
                               <Building2 size={12} /> {task.client.fullName}
                             </div>
                           )}
@@ -310,7 +310,7 @@ export default function Agenda() {
                             <span style={{ color: getPriorityColor(task.priority), background: `${getPriorityColor(task.priority)}15`, padding: '4px 8px', borderRadius: 6 }}>
                               {task.priority}
                             </span>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: isOverdue ? 'var(--fg-e53e3e, #e53e3e)' : 'var(--fg-718096, #718096)' }}>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: 4, color: isOverdue ? 'var(--fg-e53e3e, #c53030)' : 'var(--fg-718096, #5a6678)' }}>
                               {isOverdue ? <AlertTriangle size={14} /> : <Clock size={14} />} 
                               {new Date(task.dueDate).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}
                             </span>
@@ -329,7 +329,7 @@ export default function Agenda() {
       {activeTab === 'BPO' && (
         <div>
           {!allTransactions ? (
-             <Waiting error={transError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)' }}>Carregando radar financeiro...</p></Waiting>
+             <Waiting error={transError}><p style={{ color: 'var(--fg-a0aec0, #66748a)' }}>Carregando radar financeiro...</p></Waiting>
           ) : pendingTransactions.length === 0 ? (
             <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', border: '1px solid var(--bd-c6f6d5, #c6f6d5)', padding: 24, borderRadius: 12, color: 'var(--fg-22543d, #22543d)', display: 'flex', alignItems: 'center', gap: 12 }}>
               <CheckCircle size={24} /> <strong>Excelente!</strong> Não existem pendências financeiras para o período.
@@ -344,20 +344,20 @@ export default function Agenda() {
                   <RadarCard key={t.id} $isIncome={isIncome}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        {isIncome ? <ArrowUpCircle size={20} color="var(--fg-48bb78, #48bb78)" /> : <ArrowDownCircle size={20} color="var(--fg-e53e3e, #e53e3e)" />}
+                        {isIncome ? <ArrowUpCircle size={20} color="var(--fg-48bb78, #48bb78)" /> : <ArrowDownCircle size={20} color="var(--fg-e53e3e, #c53030)" />}
                         <strong style={{ color: 'var(--fg-2d3748, #2d3748)', fontSize: 15 }}>{t.title || t.description}</strong>
                       </div>
-                      <span style={{ fontSize: 18, fontWeight: 700, color: isIncome ? 'var(--fg-38a169, #38a169)' : 'var(--fg-e53e3e, #e53e3e)' }}>
+                      <span style={{ fontSize: 18, fontWeight: 700, color: isIncome ? 'var(--fg-38a169, #27774b)' : 'var(--fg-e53e3e, #c53030)' }}>
                          {formatCurrency(t.amount || t.price)}
                       </span>
                     </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: 'var(--fg-718096, #718096)' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: 'var(--fg-718096, #5a6678)' }}>
                       {!isClient && t.client && (
                         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Building2 size={14}/> {t.client.fullName}</span>
                       )}
                       <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Receipt size={14}/> {t.category || 'Geral'}</span>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: isOverdue ? 'var(--fg-e53e3e, #e53e3e)' : 'var(--fg-718096, #718096)', fontWeight: isOverdue ? 700 : 400 }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: isOverdue ? 'var(--fg-e53e3e, #c53030)' : 'var(--fg-718096, #5a6678)', fontWeight: isOverdue ? 700 : 400 }}>
                         <Clock size={14}/> Vencimento: {new Date(t.date).toLocaleDateString('pt-BR', { timeZone: 'UTC' })} {isOverdue && "(Atrasado)"}
                       </span>
                     </div>
@@ -368,7 +368,7 @@ export default function Agenda() {
                         <button 
                           onClick={() => handlePayBoleto(t)} 
                           style={{ background: 'var(--bg-f7fafc, #f7fafc)', border: '1px solid var(--bd-e2e8f0, #e2e8f0)', color: 'var(--fg-4a5568, #4a5568)', padding: '8px 16px', borderRadius: 6, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, transition: '0.2s' }}
-                          onMouseOver={e => { e.currentTarget.style.background = '#38a169'; e.currentTarget.style.color = 'white'; e.currentTarget.style.borderColor = '#38a169'; }}
+                          onMouseOver={e => { e.currentTarget.style.background = '#27774b'; e.currentTarget.style.color = 'white'; e.currentTarget.style.borderColor = '#27774b'; }}
                           onMouseOut={e => { e.currentTarget.style.background = 'var(--bg-f7fafc, #f7fafc)'; e.currentTarget.style.color = 'var(--fg-4a5568, #4a5568)'; e.currentTarget.style.borderColor = 'var(--bd-e2e8f0, #e2e8f0)'; }}
                         >
                           <CheckCircle size={16} /> Dar Baixa (Marcar como Pago)
@@ -379,7 +379,7 @@ export default function Agenda() {
                     {/* AÇÃO DO CLIENTE: Pagar Conta */}
                     {isClient && !isIncome && (
                       <div style={{ borderTop: '1px solid var(--bd-edf2f7, #edf2f7)', paddingTop: 12, marginTop: 'auto', display: 'flex', justifyContent: 'flex-end' }}>
-                         <button onClick={() => window.location.hash = '#/app/financeiro'} style={{ background: '#38a169', color: 'white', border: 'none', padding: '8px 16px', borderRadius: 6, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, transition: '0.2s', boxShadow: '0 2px 6px rgba(56,161,105,0.3)' }}>
+                         <button onClick={() => window.location.hash = '#/app/financeiro'} style={{ background: '#27774b', color: 'white', border: 'none', padding: '8px 16px', borderRadius: 6, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, transition: '0.2s', boxShadow: '0 2px 6px rgba(56,161,105,0.3)' }}>
                             Pagar no Financeiro <ArrowRight size={16} />
                          </button>
                       </div>

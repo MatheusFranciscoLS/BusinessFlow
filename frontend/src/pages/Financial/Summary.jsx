@@ -11,12 +11,12 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
                                         /* OS CARTÕES EXCLUSIVOS PARA O CLIENTE (Painel de Dívidas) */
                                         <>
                                             <SummaryCard>
-                                                <header><span>A Pagar (Pendentes)</span><Clock size={24} color="var(--fg-d69e2e, #d69e2e)" /></header>
-                                                <strong style={{ color: 'var(--fg-d69e2e, #d69e2e)' }}>{formatCurrency(filteredSummary.clientPendente)}</strong>
+                                                <header><span>A Pagar (Pendentes)</span><Clock size={24} color="var(--fg-d69e2e, #8a5d0a)" /></header>
+                                                <strong style={{ color: 'var(--fg-d69e2e, #8a5d0a)' }}>{formatCurrency(filteredSummary.clientPendente)}</strong>
                                             </SummaryCard>
                                             <SummaryCard>
-                                                <header><span>Em Atraso</span><AlertTriangle size={24} color="var(--fg-e53e3e, #e53e3e)" /></header>
-                                                <strong style={{ color: 'var(--fg-e53e3e, #e53e3e)' }}>{formatCurrency(filteredSummary.clientAtrasado)}</strong>
+                                                <header><span>Em Atraso</span><AlertTriangle size={24} color="var(--fg-e53e3e, #c53030)" /></header>
+                                                <strong style={{ color: 'var(--fg-e53e3e, #c53030)' }}>{formatCurrency(filteredSummary.clientAtrasado)}</strong>
                                             </SummaryCard>
                                             <SummaryCard>
                                                 <header><span>Total Pago (Realizado)</span><CheckCircle size={24} color="var(--fg-48bb78, #48bb78)" /></header>
@@ -27,8 +27,8 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
                                         /* OS CARTÕES DE FLUXO DE CAIXA PARA O ESCRITÓRIO */
                                         <>
                                             <SummaryCard>
-                                                <header><span>Entradas (Realizado)</span><ArrowUpCircle size={24} color="var(--fg-12a454, #12a454)" /></header>
-                                                <strong style={{ color: 'var(--fg-12a454, #12a454)' }}>{formatCurrency(filteredSummary.entradas)}</strong>
+                                                <header><span>Entradas (Realizado)</span><ArrowUpCircle size={24} color="var(--fg-12a454, #0f7a3f)" /></header>
+                                                <strong style={{ color: 'var(--fg-12a454, #0f7a3f)' }}>{formatCurrency(filteredSummary.entradas)}</strong>
                                             </SummaryCard>
                                             <SummaryCard>
                                                 <header><span>Saídas (Realizado)</span><ArrowDownCircle size={24} color="var(--fg-e52e4d, #e52e4d)" /></header>
@@ -49,7 +49,7 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
                                             <span style={{ fontWeight: 700, color: 'var(--fg-2d3748, #2d3748)', display: 'flex', alignItems: 'center', gap: 8 }}>
                                                 Fluxo de Caixa (Visão do Período)
                                             </span>
-                                            <span style={{ fontSize: 13, color: 'var(--fg-718096, #718096)', fontWeight: 600, background: 'var(--bg-f7fafc, #f7fafc)', padding: '4px 12px', borderRadius: 12 }}>
+                                            <span style={{ fontSize: 13, color: 'var(--fg-718096, #5a6678)', fontWeight: 600, background: 'var(--bg-f7fafc, #f7fafc)', padding: '4px 12px', borderRadius: 12 }}>
                                                 Volume: {formatCurrency(filteredSummary.entradas + filteredSummary.saidas)}
                                             </span>
                                         </div>
@@ -67,11 +67,11 @@ export default function Summary({ filteredSummary, isClient, hasRows }) {
                                         </div>
 
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, fontSize: 12, fontWeight: 700 }}>
-                                            <span style={{ color: 'var(--fg-38a169, #38a169)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                                            <span style={{ color: 'var(--fg-38a169, #27774b)', display: 'flex', alignItems: 'center', gap: 6 }}>
                                               <div style={{width: 8, height: 8, borderRadius: 4, background: '#48bb78'}}></div>
                                               {((filteredSummary.entradas + filteredSummary.saidas) === 0 ? 0 : Math.round((filteredSummary.entradas / (filteredSummary.entradas + filteredSummary.saidas)) * 100))}% Receitas
                                             </span>
-                                            <span style={{ color: 'var(--fg-e53e3e, #e53e3e)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                                            <span style={{ color: 'var(--fg-e53e3e, #c53030)', display: 'flex', alignItems: 'center', gap: 6 }}>
                                               <div style={{width: 8, height: 8, borderRadius: 4, background: '#f56565'}}></div>
                                               {((filteredSummary.entradas + filteredSummary.saidas) === 0 ? 0 : Math.round((filteredSummary.saidas / (filteredSummary.entradas + filteredSummary.saidas)) * 100))}% Despesas
                                             </span>

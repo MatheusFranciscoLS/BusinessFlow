@@ -72,7 +72,7 @@ export default function Team() {
             <div key={person.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid var(--bd-edf2f7, #edf2f7)', gap: 12, flexWrap: 'wrap' }}>
               <div>
                 <strong style={{ color: 'var(--fg-2d3748, #2d3748)' }}>{person.name}</strong>
-                <div style={{ color: 'var(--fg-718096, #718096)', fontSize: 13 }}>{person.email}</div>
+                <div style={{ color: 'var(--fg-718096, #5a6678)', fontSize: 13 }}>{person.email}</div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 {isOwner && person.role !== 'OWNER' ? (
@@ -84,7 +84,7 @@ export default function Team() {
                   <span style={{ background: 'var(--bg-edf2f7, #edf2f7)', padding: '4px 10px', borderRadius: 12, fontSize: 13, fontWeight: 600 }}>{ROLE_LABELS[person.role]}</span>
                 )}
                 {canManage && person.role !== 'OWNER' && (person.role === 'ANALISTA' || isOwner) && (
-                  <button onClick={() => handleRemove(person)} title="Remover da equipe" style={{ background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-feb2b2, #feb2b2)', color: 'var(--fg-e53e3e, #e53e3e)', borderRadius: 8, padding: 8, cursor: 'pointer' }}>
+                  <button onClick={() => handleRemove(person)} title="Remover da equipe" style={{ background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-feb2b2, #feb2b2)', color: 'var(--fg-e53e3e, #c53030)', borderRadius: 8, padding: 8, cursor: 'pointer' }}>
                     <Trash2 size={16} />
                   </button>
                 )}

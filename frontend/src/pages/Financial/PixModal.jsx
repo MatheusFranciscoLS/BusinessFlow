@@ -45,7 +45,7 @@ export default function PixModal({ transaction, isClient, onClose, onSent }) {
             <div style={{ background: 'var(--bg-f0fff4, #f0fff4)', color: 'var(--fg-22543d, #22543d)', padding: 16, borderRadius: 12, marginBottom: 24, display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
               <PixIcon style={{ fontSize: 24 }} /> Pagamento Rápido via PIX
             </div>
-            <p style={{ color: 'var(--fg-718096, #718096)', marginBottom: 16, fontSize: 14 }}>Pague <strong>{transaction.title || transaction.description}</strong> copiando o código abaixo e colando no app do seu banco (Pix copia e cola), ou escaneie o QR de outro aparelho.</p>
+            <p style={{ color: 'var(--fg-718096, #5a6678)', marginBottom: 16, fontSize: 14 }}>Pague <strong>{transaction.title || transaction.description}</strong> copiando o código abaixo e colando no app do seu banco (Pix copia e cola), ou escaneie o QR de outro aparelho.</p>
 
             <h3 style={{ fontSize: 28, color: 'var(--fg-2d3748, #2d3748)', margin: '0 0 16px', fontWeight: 700 }}>{formatCurrency(transaction.amount || transaction.price)}</h3>
             <div style={{ marginBottom: 24 }}><PixPayment transactionId={transaction.id} /></div>

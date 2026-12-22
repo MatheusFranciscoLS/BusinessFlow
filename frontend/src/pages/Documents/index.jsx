@@ -139,11 +139,11 @@ export default function Documents() {
       {/* FILTROS QUE ESTICAM NO MOBILE */}
       <FilterContainer>
         <SearchBar>
-          <Search size={18} color="var(--fg-a0aec0, #a0aec0)" style={{ marginRight: 8 }} />
+          <Search size={18} color="var(--fg-a0aec0, #66748a)" style={{ marginRight: 8 }} />
           <input placeholder="Procurar por nome do documento ou cliente..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
         </SearchBar>
         <div className="select-wrapper">
-          <Filter size={18} color="var(--fg-718096, #718096)" style={{ marginRight: 8 }} />
+          <Filter size={18} color="var(--fg-718096, #5a6678)" style={{ marginRight: 8 }} />
           <SelectFilter value={filterCategory} onChange={e => setFilterCategory(e.target.value)}>
             <option value="">Todas as Pastas</option>
             {FILTER_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -152,12 +152,12 @@ export default function Documents() {
       </FilterContainer>
 
       {!documents ? (
-        <Waiting error={documentsError}><p style={{ color: 'var(--fg-a0aec0, #a0aec0)', textAlign: 'center' }}>Abrindo o cofre...</p></Waiting>
+        <Waiting error={documentsError}><p style={{ color: 'var(--fg-a0aec0, #66748a)', textAlign: 'center' }}>Abrindo o cofre...</p></Waiting>
       ) : filteredDocs.length === 0 ? (
         <div style={{ textAlign: 'center', padding: 80, background: 'var(--bg-ffffff, white)', borderRadius: 12, border: '1px dashed var(--bd-cbd5e0, #cbd5e0)' }}>
           <Folder size={48} color="#cbd5e0" style={{ marginBottom: 16 }} />
           <h3 style={{ color: 'var(--fg-4a5568, #4a5568)', margin: '0 0 8px 0' }}>Cofre Vazio</h3>
-          <p style={{ color: 'var(--fg-a0aec0, #a0aec0)', margin: 0 }}>{isClient ? "O seu contador ainda não partilhou documentos consigo." : "Nenhum documento encontrado. Clique em Novo Documento para começar."}</p>
+          <p style={{ color: 'var(--fg-a0aec0, #66748a)', margin: 0 }}>{isClient ? "O seu contador ainda não partilhou documentos consigo." : "Nenhum documento encontrado. Clique em Novo Documento para começar."}</p>
         </div>
       ) : (
         <DocsGrid>
@@ -166,7 +166,7 @@ export default function Documents() {
             const isImage = doc.fileUrl?.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null || doc.name.toLowerCase().match(/\.(jpeg|jpg|gif|png)$/) != null;
 
             const iconBg = isPdf ? 'var(--bg-fff5f5, #fff5f5)' : isImage ? 'var(--bg-faf5ff, #faf5ff)' : 'var(--bg-ebf8ff, #ebf8ff)';
-            const iconColor = isPdf ? 'var(--fg-e53e3e, #e53e3e)' : isImage ? 'var(--fg-805ad5, #805ad5)' : 'var(--fg-3182ce, #2563eb)';
+            const iconColor = isPdf ? 'var(--fg-e53e3e, #c53030)' : isImage ? 'var(--fg-805ad5, #805ad5)' : 'var(--fg-3182ce, #2563eb)';
             const IconComponent = isImage ? ImageIcon : FileText;
 
             return (
@@ -195,7 +195,7 @@ export default function Documents() {
                             <CheckCircle size={10} /> Lido
                           </span>
                         ) : (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'var(--bg-fffff0, #fffff0)', color: 'var(--fg-d69e2e, #d69e2e)', padding: '2px 8px', borderRadius: 12, fontWeight: 700, fontSize: 10, border: '1px solid var(--bd-fbd38d, #fbd38d)' }} title="O cliente ainda não confirmou leitura">
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'var(--bg-fffff0, #fffff0)', color: 'var(--fg-d69e2e, #8a5d0a)', padding: '2px 8px', borderRadius: 12, fontWeight: 700, fontSize: 10, border: '1px solid var(--bd-fbd38d, #fbd38d)' }} title="O cliente ainda não confirmou leitura">
                             <Clock size={10} /> Não lido
                           </span>
                         )
@@ -224,7 +224,7 @@ export default function Documents() {
                     </button>
 
                     {!isClient && (
-                      <button onClick={() => handleDelete(doc.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: 8, borderRadius: 6, color: 'var(--fg-e53e3e, #e53e3e)', cursor: 'pointer', transition: '0.2s' }} title="Excluir Documento">
+                      <button onClick={() => handleDelete(doc.id)} style={{ background: 'var(--bg-fff5f5, #fff5f5)', border: '1px solid var(--bd-fed7d7, #fed7d7)', padding: 8, borderRadius: 6, color: 'var(--fg-e53e3e, #c53030)', cursor: 'pointer', transition: '0.2s' }} title="Excluir Documento">
                         <Trash2 size={18} />
                       </button>
                     )}

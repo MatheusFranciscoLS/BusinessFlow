@@ -11,7 +11,7 @@ export default createGlobalStyle`
 
   /* Quem navega pelo teclado precisa ver onde está. */
   *:focus-visible {
-    outline: 2px solid #3182ce !important;
+    outline: 2px solid #2563eb !important;
     outline-offset: 2px;
   }
 
@@ -51,6 +51,6 @@ export default createGlobalStyle`
     border-radius: 10px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--bg-a0aec0, #a0aec0);
+    background: var(--bg-a0aec0, #66748a);
   }
 `;
